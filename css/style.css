@@ -10,7 +10,13 @@
   --serif:'Instrument Serif',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --hand:'Caveat',cursive;
   --gutter:clamp(20px,5vw,56px);
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink,#f3eee3) 24%,transparent) transparent}
+/* Sleek custom scrollbars (horizontal & vertical) */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink,#f3eee3) 22%,transparent);border-radius:99px;border:1px solid transparent;background-clip:padding-box;transition:background .2s ease}
+::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--ink,#f3eee3) 45%,transparent)}
+::-webkit-scrollbar-corner{background:transparent}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background-color .9s ease,color .6s ease}
 body.lock{overflow:hidden}

@@ -146,22 +146,16 @@
       <button class="chooser-close" aria-label="Close" type="button" style="position:absolute;top:20px;right:24px;background:none;border:0;color:#f3eee3;font-size:28px;cursor:pointer;line-height:1;z-index:10;opacity:.7;transition:opacity .2s">&times;</button>
       <p class="hi">qusai.</p>
       <h2>Choose your <i>perspective.</i></h2>
-      <p class="c-intro">Welcome to my portfolio. Inside are 12 shipped software products, AI-powered business solutions, and 40 original hand-drawn artworks. Select how you would like to explore the work:</p>
+      <p class="c-intro">I engineer AI-powered software, business platforms, and production systems that streamline operations. Select how you would like to explore my work and capabilities:</p>
 
       <div class="opts">
         <button class="opt opt-pro" data-m="pro" data-video="media/preview-pro.mp4" type="button">
-          <span class="opt-ribbon">Direct &amp; Fast</span>
           <svg class="opt-svg" viewBox="0 0 44 44" fill="none" stroke="#f3eee3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="13" width="34" height="24" rx="3"/><path d="M16 13V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M5 23h34M20 23v4h4v-4"/></svg>
           <div class="opt-head">
             <b>Professional</b>
             <span class="opt-sub">Direct &amp; structured · 2-min read</span>
           </div>
-          <span class="opt-desc">Shipped enterprise platforms, AI business automation, system architecture, security credentials, and résumé.</span>
-          <ul class="opt-pts">
-            <li>12 shipped products</li>
-            <li>AI business solutions</li>
-            <li>Architecture decisions &amp; CV</li>
-          </ul>
+          <span class="opt-desc">Production systems, architecture decisions, technical stack, verified credentials, and résumé. Engineered for fast, clear evaluation.</span>
           <div class="opt-foot">
             <em>Open view →</em>
             <span class="opt-hint">Preview ↑</span>
@@ -169,57 +163,42 @@
         </button>
 
         <button class="opt opt-voyage" data-m="voyage" data-video="media/preview-voyage.mp4" type="button">
-          <span class="opt-ribbon">Interactive</span>
           <svg class="opt-svg" viewBox="0 0 44 44" fill="none" stroke="#f3eee3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 28h36l-7 9H11z" fill="#f2b01e" stroke="#f3eee3"/><path d="M22 6v22H9zM22 6v22h13z"/></svg>
           <div class="opt-head">
             <b>The Voyage</b>
-            <span class="opt-sub">Interactive story · Hand-drawn</span>
+            <span class="opt-sub">Modern visual journey</span>
           </div>
-          <span class="opt-desc">The portfolio told as a hand-drawn river journey. Follow the paper boat through project islands, milestones, and a 3D build sphere.</span>
-          <ul class="opt-pts">
-            <li>Illustrated river route</li>
-            <li>3D project polyhedron</li>
-            <li>Milestones &amp; interactive story</li>
-          </ul>
+          <span class="opt-desc">A visually appealing, graphic approach to my work. Explores software architecture through interactive design and creative storytelling.</span>
           <div class="opt-foot">
-            <em>Sail the river →</em>
+            <em>Open view →</em>
             <span class="opt-hint">Preview ↑</span>
           </div>
         </button>
 
         <button class="opt opt-gallery" data-m="gallery" data-video="media/preview-gallery.mp4" type="button">
-          <span class="opt-ribbon">Art Exhibition</span>
           <svg class="opt-svg" viewBox="0 0 44 44" fill="none" stroke="#f3eee3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="6" y="8" width="32" height="28" rx="2"/><circle cx="16" cy="18" r="3"/><path d="M6 31l9-8 8 6 6-5 9 7"/></svg>
           <div class="opt-head">
             <b>Art Gallery</b>
-            <span class="opt-sub">Original artwork · Museum tour</span>
+            <span class="opt-sub">Original artwork</span>
           </div>
-          <span class="opt-desc">Step onto a museum wall. Forty physical sketchbook pages in ink, watercolor, and marker under track lighting. No tech history, just art.</span>
-          <ul class="opt-pts">
-            <li>40 sketchbook drawings</li>
-            <li>Curated wall exhibition</li>
-            <li>Relaxed guided tour</li>
-          </ul>
+          <span class="opt-desc">Step into a quiet virtual exhibition. Curated original artworks in ink, watercolor, and marker under soft museum lighting.</span>
           <div class="opt-foot">
-            <em>Enter gallery →</em>
+            <em>Open view →</em>
             <span class="opt-hint">Preview ↑</span>
           </div>
         </button>
       </div>
 
-      <div class="c-proof">
-        <span>12 Products Shipped</span>
-        <i>•</i>
-        <span>Live on Microsoft Store &amp; Web</span>
-        <i>•</i>
-        <span>40 Sketchbook Artworks</span>
-      </div>
-
       <div class="c-foot">
-        <small>Switch views anytime from the navigation</small>
-        <button class="chooser-play" type="button">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 11h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.2 2L14.5 16h-5L7.2 19A3 3 0 0 1 2 17v-2a4 4 0 0 1 4-4z"/><path d="M7 14v4M5 16h4"/><circle cx="16" cy="15" r="1" fill="currentColor"/></svg>
-          Quick break: Defend the Island →
+        <small>You can switch perspectives anytime from the navigation.</small>
+        <button class="chooser-play" type="button" aria-label="Play Defend the Island mini-game">
+          <svg viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="7" y="12" width="34" height="24" rx="8"/>
+            <path d="M16 19v10M11 24h10"/>
+            <circle cx="31" cy="21" r="1.8" fill="currentColor"/>
+            <circle cx="36" cy="26" r="1.8" fill="currentColor"/>
+          </svg>
+          <span>Take a quick break: Defend the Island →</span>
         </button>
       </div>
 

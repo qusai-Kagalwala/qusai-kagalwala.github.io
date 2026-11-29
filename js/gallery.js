@@ -11,7 +11,7 @@
   const FAN = new Set([4, 16, 18, 22, 31]);          // tributes to other people's characters
   const bays = [
     `<div class="g-text"><p class="k">Qusai Kagalwala</p><h2>The <i>Sketchbook</i></h2>
-       <p>Forty pages of ink, marker, watercolour and pencil, hung in the order they were drawn. Each one gets the wall to itself.</p>
+       <p>Original sketchbook artworks in ink, marker, watercolour and pencil, hung in sequence. Each one gets the wall to itself.</p>
        <p class="hint">walk this way →</p></div>`,
     ...PAGES.map((p, i) => `<figure class="g-frame"><img data-src="art/${pad(p)}.jpg" alt="Sketchbook page ${p}" decoding="async" draggable="false"></figure>
        <div class="g-plaque"><b>No. ${i + 1}</b>Sketchbook, page ${p}${FAN.has(p) ? ' · fan art' : ''}<br><em>Qusai Kagalwala${i === 0 ? ' · the first page' : i === 39 ? ' · the newest page' : ''}</em></div>`),
