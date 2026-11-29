@@ -53,11 +53,12 @@
       F.push(nrm([0,1,2].map(a => V[i][a] + V[j][a] + V[k][a])));
   const centres = [...V, ...F];                                 // first 12 = pentagons, next 20 = hexagons
   const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  // flat tile outlines as SVG (a 200-unit box = 2 tile-lengths): cheaper to draw in 3D than CSS clip-paths
   const poly = (r, off) => Array.from({ length: r === 'p' ? 5 : 6 }, (_, k) => {
-    const a = (off + k * (r === 'p' ? 72 : 60)) * Math.PI / 180, rad = r === 'p' ? 42.53 : 50;
-    return `${(50 + rad * Math.cos(a)).toFixed(2)}% ${(50 + rad * Math.sin(a)).toFixed(2)}%`;
-  }).join(',');
-  const PENT = `polygon(${poly('p', 36)})`, HEX = `polygon(${poly('h', 30)})`;
+    const a = (off + k * (r === 'p' ? 72 : 60)) * Math.PI / 180, rad = (r === 'p' ? 85.07 : 100) * .965;
+    return `${(rad * Math.cos(a)).toFixed(2)},${(rad * Math.sin(a)).toFixed(2)}`;
+  }).join(' ');
+  const PENT = poly('p', 36), HEX = poly('h', 30);
 
   const tiles = [];
   items.forEach((it, i) => {
@@ -67,9 +68,8 @@
     const dp = nb[0]*c[0] + nb[1]*c[1] + nb[2]*c[2], u = nrm([nb[0]-dp*c[0], nb[1]-dp*c[1], nb[2]-dp*c[2]]), v = cross(c, u);
     const b = document.createElement('button'); b.type = 'button'; b.className = 'otile ' + it.type;
     b.style.setProperty('--m', `matrix3d(${u[0].toFixed(5)},${u[1].toFixed(5)},${u[2].toFixed(5)},0,${v[0].toFixed(5)},${v[1].toFixed(5)},${v[2].toFixed(5)},0,${c[0].toFixed(5)},${c[1].toFixed(5)},${c[2].toFixed(5)},0,0,0,0,1)`);
-    b.style.setProperty('--shape', it.type === 'pent' ? PENT : HEX);
     b.setAttribute('aria-label', `${it.name}: ${it.text}`);
-    b.innerHTML = `<span class="face"><span class="lab"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[it.icon] || IC.globe}</svg><b>${cap(it.name.replace(/^An? /, ''))}</b></span></span>`;
+    b.innerHTML = `<svg class="shape" viewBox="-100 -100 200 200" aria-hidden="true"><polygon points="${it.type === 'pent' ? PENT : HEX}"/></svg><span class="lab"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[it.icon] || IC.globe}</svg><b>${cap(it.name.replace(/^An? /, ''))}</b></span>`;
     b.addEventListener('click', () => { if (moved) return; focus(i); });
     sphere.appendChild(b);
     tiles.push({ b, lab: b.querySelector('.lab'), x: c[0], y: c[1], z: c[2], u });

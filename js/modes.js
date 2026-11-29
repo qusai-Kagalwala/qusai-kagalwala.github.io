@@ -203,7 +203,7 @@
           <div class="cp-bar">
             <span class="cp-dots"><i></i><i></i><i></i></span>
             <span class="cp-title">Actual Site · Preview</span>
-            <span class="cp-tag">Live</span>
+            <span class="cp-tag">Loop</span>
           </div>
           <div class="cp-media">
             <video muted loop playsinline></video>

@@ -24,21 +24,22 @@
 .orbit-stage::after{content:'';position:absolute;width:calc(var(--a)*5.5);height:calc(var(--a)*5.5);border-radius:50%;border:1px dashed var(--line);pointer-events:none}
 .orbit-sphere{position:relative;width:0;height:0;transform-style:preserve-3d;will-change:transform}
 /* every tile is a flat pentagon or hexagon on its own face of the ball; --m turns it to face outwards, --d pushes it out */
-.otile{position:absolute;left:calc(var(--a)*-1);top:calc(var(--a)*-1);width:calc(var(--a)*2);height:calc(var(--a)*2);padding:0;border:0;background:color-mix(in srgb,var(--ink) 22%,var(--bg));color:var(--ink);font:inherit;cursor:pointer;
-  -webkit-clip-path:var(--shape);clip-path:var(--shape);-webkit-backface-visibility:hidden;backface-visibility:hidden;
+.otile{position:absolute;left:calc(var(--a)*-1);top:calc(var(--a)*-1);width:calc(var(--a)*2);height:calc(var(--a)*2);padding:0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;pointer-events:none;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
   transform:var(--m) translateZ(calc(var(--d) + var(--lift,0px))) scale(var(--sc,1));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .otile.pent{--d:calc(var(--a)*2.327)}.otile.hex{--d:calc(var(--a)*2.267)}
-.face{position:absolute;inset:0;display:block;-webkit-clip-path:var(--shape);clip-path:var(--shape);transform:scale(.955);background:color-mix(in srgb,var(--ink) 9%,var(--bg));transition:background .25s}
-.otile.pent .face{background:color-mix(in srgb,var(--accent) 24%,color-mix(in srgb,var(--ink) 8%,var(--bg)))}
-.lab{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:calc(var(--a)*.06);text-align:center;width:calc(var(--a)*1.32);transform:translate(-50%,-50%)}
+.shape{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.shape polygon{pointer-events:auto;fill:color-mix(in srgb,var(--ink) 9%,var(--bg));stroke:color-mix(in srgb,var(--ink) 22%,var(--bg));stroke-width:2;stroke-linejoin:round;transition:fill .25s}
+.otile.pent .shape polygon{fill:color-mix(in srgb,var(--accent) 24%,color-mix(in srgb,var(--ink) 8%,var(--bg)))}
+.lab{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:calc(var(--a)*.06);text-align:center;width:calc(var(--a)*1.32);transform:translate(-50%,-50%);pointer-events:none}
 .otile.hex .lab{width:calc(var(--a)*1.5)}
-.otile svg{width:calc(var(--a)*.24);height:calc(var(--a)*.24);fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:stroke .8s}
+.otile svg:not(.shape){width:calc(var(--a)*.24);height:calc(var(--a)*.24);fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:stroke .8s}
 .otile b{display:block;font-family:var(--serif);font-weight:400;font-size:calc(var(--a)*.15);line-height:1.1;letter-spacing:-.005em;overflow-wrap:anywhere}
 .otile.pent b{font-size:calc(var(--a)*.155)}
-.otile:hover .face,.otile:focus-visible .face{background:color-mix(in srgb,var(--accent) 30%,var(--bg))}
+.otile:hover .shape polygon,.otile:focus-visible .shape polygon{fill:color-mix(in srgb,var(--accent) 30%,var(--bg))}
 .otile:focus-visible{outline:none}
-.otile.sel{--lift:46px;--sc:1.06;background:var(--accent)}
-.otile.sel .face{background:color-mix(in srgb,var(--accent) 34%,var(--bg))}
+.otile.sel{--lift:46px;--sc:1.06}
+.otile.sel .shape polygon{fill:color-mix(in srgb,var(--accent) 36%,var(--bg));stroke:var(--accent)}
 
 /* the same list, in the Professional page: simple pills */
 ul.caps{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
