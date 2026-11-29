@@ -46,6 +46,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/island.css">
 <link rel="stylesheet" href="css/modes.css">
+<link rel="stylesheet" href="css/sphere.css">
 
 </head>
 <body>
@@ -293,19 +294,36 @@
     <div class="marquee reveal" style="--dur:56s"><div class="track" data-row="0"></div></div>
     <div class="marquee rev reveal" style="--dur:62s"><div class="track" data-row="1"></div></div>
     <div class="wrap">
-      <p class="sub reveal" style="margin-top:64px">Built so far</p>
-      <ol class="built reveal">
-        <li><b>An AI tutor</b><span>Cue — ten stages of prompt practice with instant, AI-scored feedback</span><em>React · Gemini</em></li>
-        <li><b>An API</b><span>Rate-limited, IP-restricted data API over a scheduled SQL Server → PostgreSQL sync</span><em>Node · Express</em></li>
-        <li><b>A progressive web app</b><span>Helpdesk with AI troubleshooting, roles, inventory and push notifications</span><em>React · PostgreSQL</em></li>
-        <li><b>A web app</b><span>Assessment platform with six user roles, from setup to results</span><em>React · Node · OAuth</em></li>
-        <li><b>A desktop app</b><span>Docly — on the Microsoft Store; portal-ready photos, signatures and PDFs</span><em>.exe</em></li>
-        <li><b>An Android app</b><span>Hisaab — offline-first money tracker with an AI assistant, released as an APK</span><em>APK · Gemini</em></li>
-        <li><b>A VS Code extension</b><span>Runs DeepSeek R1 locally inside the editor</span><em>TypeScript · Ollama</em></li>
-        <li><b>A dApp</b><span>DBank — a bank on the Internet Computer blockchain</span><em>React · Motoko</em></li>
-        <li><b>Automation</b><span>A certificate generator that turns a CSV into hundreds of PDFs</span><em>Python · OpenCV</em></li>
-        <li><b>Websites</b><span>Including this one — drawn, coded and shipped by hand</span><em>HTML · CSS · JS</em></li>
+      <p class="sub reveal pro-only" style="margin-top:64px">Built so far</p>
+      <ol class="built reveal pro-only">
+        <li data-icon="ai"><b>An AI-powered app</b><span>Cue — ten stages of prompt practice with instant, AI-scored feedback</span><em>React · Gemini</em></li>
+        <li data-icon="api"><b>An API</b><span>Rate-limited, IP-restricted data API over a scheduled SQL Server → PostgreSQL sync</span><em>Node · Express</em></li>
+        <li data-icon="pwa"><b>A progressive web app</b><span>Helpdesk with AI troubleshooting, roles, inventory and push notifications</span><em>React · PostgreSQL</em></li>
+        <li data-icon="web"><b>A web app</b><span>Assessment platform with six user roles, from setup to results</span><em>React · Node · OAuth</em></li>
+        <li data-icon="desktop"><b>A desktop app</b><span>Docly — on the Microsoft Store; portal-ready photos, signatures and PDFs</span><em>.exe</em></li>
+        <li data-icon="phone"><b>An Android app</b><span>Hisaab — offline-first money tracker with an AI assistant, released as an APK</span><em>APK · Gemini</em></li>
+        <li data-icon="code"><b>A VS Code extension</b><span>Runs DeepSeek R1 locally inside the editor</span><em>TypeScript · Ollama</em></li>
+        <li data-icon="chain"><b>A dApp</b><span>DBank — a bank on the Internet Computer blockchain</span><em>React · Motoko</em></li>
+        <li data-icon="key"><b>A sign-in gateway</b><span>One login for several web apps, with roles deciding who sees what</span><em>React · Node · PostgreSQL</em></li>
+        <li data-icon="gear"><b>Automation</b><span>A certificate generator that turns a CSV into hundreds of PDFs</span><em>Python · OpenCV</em></li>
+        <li data-icon="globe"><b>Websites</b><span>Including this one — drawn, coded and shipped by hand</span><em>HTML · CSS · JS</em></li>
       </ol>
+      <div class="orbit voy-only reveal" id="orbit" hidden>
+        <div class="orbit-info">
+          <p class="sub">Built so far</p>
+          <p class="orbit-count" aria-live="polite"><b>01</b><small>/ 11</small></p>
+          <h3 class="orbit-title"></h3>
+          <p class="orbit-desc"></p>
+          <p class="orbit-stack"></p>
+          <div class="orbit-ctrl">
+            <button class="btn" type="button" id="orbPrev" aria-label="Previous">←</button>
+            <button class="btn fill" type="button" id="orbNext" aria-label="Next">→</button>
+            <span class="orbit-bar" aria-hidden="true"><i></i></span>
+          </div>
+          <p class="orbit-hint"><span class="hov">Drag the sphere to spin it.</span><span class="tap">Swipe the sphere to spin it.</span> Tap a card to bring it forward.</p>
+        </div>
+        <div class="orbit-stage" role="group" aria-label="Things I've built, arranged on a sphere. Drag to spin; the arrow keys step through them." tabindex="0"><div class="orbit-sphere"></div></div>
+      </div>
     </div>
   </section>
 
@@ -334,14 +352,17 @@
       <p class="label reveal"><b>05</b> Sketchbook</p>
       <div class="desk reveal">
         <div class="bookwrap" id="bookwrap">
-          <div class="book" id="book" role="region" aria-label="Sketchbook. Use the arrow keys to turn pages." tabindex="0">
-            <div class="pg under"><img alt="" decoding="async"></div>
-            <div class="pg top"><img alt="" decoding="async"><div class="shade"></div></div>
+          <div class="book" id="book" role="region" aria-label="Sketchbook. Drag a page up, tap it, or use the arrow keys to turn pages." tabindex="0">
+            <div class="edge edge-t" aria-hidden="true"></div>
+            <div class="pg base"><img alt="" decoding="async"><div class="cast"></div></div>
+            <div class="leaf" aria-hidden="true"></div>
+            <div class="edge edge-b" aria-hidden="true"></div>
+            <div class="coil" aria-hidden="true"></div>
           </div>
         </div>
         <div class="bookside">
           <h2 style="margin-bottom:14px">The <i>sketchbook.</i></h2>
-          <p class="lede">All forty pages, as they are. Ink, marker, watercolour and pencil. Tap the page or swipe to turn it.</p>
+          <p class="lede">All forty pages, as they are. Ink, marker, watercolour and pencil. Grab a page and pull it up over the spiral, or just tap it.</p>
           <p class="booknote">Page 40 is the first drawing in this book; page 1 is the newest.</p>
           <div class="ctrl">
             <button class="btn" id="prev" aria-label="Previous page">←</button>
@@ -418,6 +439,9 @@
 <script src="js/modes.js" defer></script>
 <script src="js/tech.js" defer></script>
 <script src="js/island.js" defer></script>
+<script src="js/book.js" defer></script>
+<script src="js/sphere.js" defer></script>
+<script src="js/words.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/pirates.js" defer></script>
 

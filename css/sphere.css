@@ -1,0 +1,46 @@
+/* "Built so far" as a sphere of cards (Voyage mode). The Professional list keeps the plain rows. */
+.orbit{--tw:200px;--th:128px;--R:204px;display:grid;grid-template-columns:minmax(250px,.78fr) 1.22fr;gap:clamp(24px,4vw,64px);align-items:center;margin-top:72px}
+.orbit[hidden]{display:none}
+.orbit-info{position:relative;z-index:2}
+.orbit-count{font-family:var(--serif);line-height:1;margin:6px 0 18px;display:flex;align-items:baseline;gap:8px}
+.orbit-count b{font-weight:400;font-size:clamp(54px,6vw,76px);color:var(--accent);transition:color .8s}
+.orbit-count small{font-size:22px;color:var(--mute)}
+.orbit-title{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,44px);line-height:1.05;margin-bottom:12px;min-height:1.2em;letter-spacing:-.01em}
+.orbit-desc{color:var(--mute);font-size:16px;max-width:38ch;min-height:4.4em}
+.orbit-stack{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:12px 0 22px;min-height:1.2em;transition:color .8s}
+.orbit-title,.orbit-desc,.orbit-stack{transition:opacity .28s ease,transform .28s ease}
+.orbit-info.swap .orbit-title,.orbit-info.swap .orbit-desc,.orbit-info.swap .orbit-stack{opacity:0;transform:translateY(6px)}
+.orbit-ctrl{display:flex;align-items:center;gap:10px}
+.orbit-ctrl .btn{width:52px;justify-content:center;padding:0;font-size:20px}
+.orbit-bar{flex:1;max-width:150px;height:2px;background:var(--line);border-radius:2px;margin-left:8px;overflow:hidden}
+.orbit-bar i{display:block;height:100%;width:9%;background:var(--accent);border-radius:2px;transition:width .5s ease,background .8s}
+.orbit-hint{margin-top:22px;font-family:var(--hand);font-size:20px;color:var(--mute);line-height:1.25;max-width:30ch}
+
+.orbit-stage{position:relative;height:clamp(440px,52vw,620px);perspective:1250px;display:grid;place-items:center;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
+.orbit-stage.drag{cursor:grabbing}
+.orbit-stage:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:24px}
+.orbit-stage::before{content:'';position:absolute;width:calc(var(--R)*2 + 40px);height:calc(var(--R)*2 + 40px);border-radius:50%;
+  background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 68%);pointer-events:none}
+.orbit-stage::after{content:'';position:absolute;width:calc(var(--R)*2 + 40px);height:calc(var(--R)*2 + 40px);border-radius:50%;border:1px dashed var(--line);pointer-events:none}
+.orbit-sphere{position:relative;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.otile{position:absolute;left:calc(var(--tw)/-2);top:calc(var(--th)/-2);width:var(--tw);height:var(--th);padding:14px 16px 12px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;color:var(--ink);font:inherit;
+  background:color-mix(in srgb,var(--ink) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:16px;cursor:pointer;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  transform:rotateY(var(--lon)) rotateX(var(--lat)) translateZ(calc(var(--R) + var(--lift,0px))) scale(var(--sc,1));
+  transition:transform .6s cubic-bezier(.2,.8,.2,1),border-color .25s,background .25s,box-shadow .4s;
+  box-shadow:0 18px 40px -22px rgba(0,0,0,.65)}
+.otile svg{width:26px;height:26px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .8s}
+.otile b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.08;letter-spacing:-.005em}
+.otile em{display:block;font-style:normal;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.otile:hover,.otile:focus-visible{border-color:var(--accent);background:color-mix(in srgb,var(--ink) 15%,var(--bg));outline:none}
+.otile.sel{--lift:70px;--sc:1.2;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--bg));box-shadow:0 30px 60px -20px rgba(0,0,0,.75),0 0 0 1px var(--accent)}
+
+@media (max-width:900px){
+  .orbit{grid-template-columns:1fr;gap:6px;margin-top:56px;--tw:136px;--th:92px;--R:156px}
+  .orbit-title{min-height:0}.orbit-desc{min-height:0}
+  .orbit-stage{height:min(112vw,480px);order:2}
+  .otile{padding:11px 12px 10px;border-radius:13px}.otile b{font-size:17px}.otile svg{width:22px;height:22px}.otile em{font-size:9.5px}
+  .orbit-info{order:1}
+  .orbit-hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){.otile{transition:none}.orbit-info.swap .orbit-title,.orbit-info.swap .orbit-desc,.orbit-info.swap .orbit-stack{transform:none}}

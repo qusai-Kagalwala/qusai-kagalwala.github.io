@@ -1,7 +1,8 @@
 // "Defend the island": a 45-second arcade mini-game, opened from the island at the end of the Voyage.
 // Pirate ships cross the sea after the coconuts. Tap the water to fire the cannon; shots take time to land, so aim ahead.
 (() => {
-  const btn = document.getElementById('playBtn'); if (!btn) return;
+  const btn = document.getElementById('playBtn');   // the island at the end of the Voyage; the mode picker opens the game too (window.__playGame)
+  let opener = btn;
 
   // Clean hand-drawn nautical vector sloop — no loose sticks or detached paths
   const SHIP = `<svg viewBox="0 0 104 92"><g stroke="#16120e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
@@ -100,8 +101,9 @@
     } catch (e) {}
   }
 
-  function open(){
+  function open(from){
     if (g) return;
+    opener = from && from.nodeType === 1 ? from : btn;
     g = document.createElement('div'); g.id = 'game'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-label', 'Defend the island mini-game');
     g.innerHTML = `<div class="gm-sky"><i class="gm-sun"></i><i class="gm-cloud c1"></i><i class="gm-cloud c2"></i></div>
       <div class="gm-sea"><i class="gm-w w1"></i><i class="gm-w w2"></i><i class="gm-w w3"></i><div class="gm-layer"></div></div>
@@ -129,7 +131,7 @@
       <div class="acts"><button class="btn fill" data-a="start">Start Game</button><button class="btn" data-a="close">Not now</button></div>${best() ? `<small>Your personal best: <b>${best()} pts</b></small>` : ''}`);
   }
   const esc = e => { if (e.key === 'Escape') close(); };
-  function close(){ cancelAnimationFrame(raf); removeEventListener('keydown', esc); if (g) g.remove(); g = null; S = null; document.documentElement.classList.remove('gaming'); btn.focus({preventScroll: true}); }
+  function close(){ cancelAnimationFrame(raf); removeEventListener('keydown', esc); if (g) g.remove(); g = null; S = null; document.documentElement.classList.remove('gaming'); if (opener && opener.isConnected) opener.focus({preventScroll: true}); }
   function card(html){ const c = g.querySelector('.gm-card'); c.innerHTML = html; c.classList.add('on');
     c.onclick = e => { const a = e.target.closest('[data-a]'); if (!a) return; if (a.dataset.a === 'start') start(); else close(); }; }
 
@@ -287,5 +289,6 @@
     `);
   }
 
-  btn.addEventListener('click', open);
+  if (btn) btn.addEventListener('click', () => open(btn));
+  window.__playGame = from => open(from);
 })();

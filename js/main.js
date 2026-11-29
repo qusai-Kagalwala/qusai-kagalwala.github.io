@@ -164,61 +164,6 @@
   navLinks.forEach(a => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-  /* ---------- sketchbook ---------- */
-  const N = 40, LAND = new Set([12,26,32,34,36,37]), pad = n => String(n).padStart(2, '0');
-  const src = n => `art/${pad(n)}${LAND.has(n) ? '-book' : ''}.jpg`;
-  const wrap = document.getElementById('bookwrap'), book = document.getElementById('book');
-  const top = book.querySelector('.top'), under = book.querySelector('.under');
-  const topImg = top.querySelector('img'), underImg = under.querySelector('img'), shade = top.querySelector('.shade');
-  const pn = document.getElementById('pn'), reel = document.getElementById('reel');
-  let page = 1, busy = false;
-  const cache = {};
-  const load = n => { if (n < 1 || n > N) return Promise.resolve(); if (!cache[n]) { const i = new Image(); i.src = src(n); cache[n] = i.decode().catch(() => {}); } return cache[n]; };
-  // reel: all forty thumbnails drifting past, twice over for a seamless loop
-  const thumbs = [];
-  for (let r = 0; r < 2; r++) for (let n = 1; n <= N; n++) {
-    const b = document.createElement('button'); b.setAttribute('aria-label', 'Go to page ' + n); if (r) b.tabIndex = -1, b.setAttribute('aria-hidden', 'true');
-    b.innerHTML = `<img src="art/t/${pad(n)}.jpg" alt="" loading="lazy">`; b.onclick = () => go(n); reel.appendChild(b); thumbs.push([n, b]);
-  }
-  function paint(){
-    topImg.src = src(page); topImg.alt = `Sketchbook page ${page} of ${N}`; underImg.src = src(Math.min(N, page + 1));
-    pn.textContent = pad(page); thumbs.forEach(([n, b]) => b.classList.toggle('on', n === page));
-    wrap.classList.toggle('land', LAND.has(page));
-    wrap.classList.add('loaded');
-    load(page + 1); load(page + 2); load(page - 1);
-  }
-  const ease = 'cubic-bezier(.45,.05,.2,1)', D = 850;
-  async function flip(dir){
-    if (busy) return; const to = page + dir; if (to < 1 || to > N) return;
-    busy = true;
-    await load(to);
-    if (reduce) { page = to; paint(); busy = false; return; }
-    if (dir > 0) {                                   // lift the page up and over the spiral
-      underImg.src = src(to);
-      const a = top.animate([{transform:'rotateX(0deg)'},{transform:'rotateX(180deg)'}], {duration:D, easing:ease});
-      shade.animate([{opacity:0},{opacity:1, offset:.45},{opacity:0}], {duration:D});
-      await a.finished;
-    } else {                                         // bring the previous page back down
-      underImg.src = src(page); topImg.src = src(to);
-      await topImg.decode().catch(() => {});
-      const a = top.animate([{transform:'rotateX(180deg)'},{transform:'rotateX(0deg)'}], {duration:D, easing:ease});
-      shade.animate([{opacity:0},{opacity:1, offset:.55},{opacity:0}], {duration:D});
-      await a.finished;
-    }
-    page = to; paint(); busy = false;
-  }
-  async function go(n){ if (busy || n === page) return; if (Math.abs(n - page) === 1) return flip(n - page);
-    busy = true; await load(n); page = n; paint(); busy = false; }
-  document.getElementById('next').onclick = () => flip(1);
-  document.getElementById('prev').onclick = () => flip(-1);
-  book.addEventListener('click', () => flip(1));
-  book.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); flip(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); flip(-1); } });
-  let sx = 0, sy0 = 0, swiped = false;
-  book.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy0 = e.touches[0].clientY; swiped = false; }, {passive:true});
-  book.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy0;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { swiped = true; e.preventDefault(); flip(dx < 0 ? 1 : -1); } });
-  if (voyage) paint();
-
   /* ---------- hover to peek at certificates (tap on phones) ---------- */
   const peek = document.getElementById('peek'), peekImg = peek.querySelector('img');
   let px = 0, py = 0, tx = 0, ty = 0, showing = false;
@@ -291,10 +236,6 @@
   document.querySelectorAll('.filters button').forEach(btn => { const rows = [...document.querySelectorAll('.certs .row')];
     const n = btn.dataset.f === 'all' ? rows.length : rows.filter(r => (r.dataset.cat || '').split(' ').includes(btn.dataset.f)).length;
     btn.insertAdjacentHTML('beforeend', ` <i>${n}</i>`); });
-
-  /* ---------- sketchbook: surprise me ---------- */
-  const rnd = document.getElementById('rnd');
-  if (rnd) rnd.addEventListener('click', () => { let n; do n = 1 + Math.floor(Math.random() * N); while (n === page); go(n); });
 
   /* ---------- the intro (js/island.js) holds the page until the boat sets sail ---------- */
   if (root.classList.contains('loading')) addEventListener('intro:done', startReveal, {once:true});

@@ -40,6 +40,8 @@
 
   function initChooser(c) {
     c.addEventListener('click', e => {
+      const play = e.target.closest('.chooser-play');
+      if (play) { if (window.__playGame) window.__playGame(play); return; }
       const b = e.target.closest('.opt');
       if (b) setMode(b.dataset.m);
       if (e.target.closest('.chooser-close')) {
@@ -119,7 +121,7 @@
 
     // Keyboard shortcuts
     window.addEventListener('keydown', e => {
-      if (!root.classList.contains('choosing')) return;
+      if (!root.classList.contains('choosing') || root.classList.contains('gaming')) return;   // the game has its own Esc
       const k = e.key.toLowerCase();
       if (k === 'escape') {
         root.classList.remove('choosing');
@@ -186,6 +188,12 @@
           </div>
         </button>
       </div>
+
+      <button class="chooser-play" type="button">
+        <svg viewBox="0 0 44 44" width="30" height="30" fill="none" stroke="#f2b01e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 30h34l-6 8H11z"/><path d="M22 6v24M22 8l12 8-12 6"/><circle cx="36" cy="13" r="2" fill="#f2b01e"/></svg>
+        <span><b>Or play first</b><i>Defend the island — a 45-second arcade game</i></span>
+        <em>Play →</em>
+      </button>
 
       <small>Switch any time from the navigation · Press <kbd>1</kbd> for Pro, <kbd>2</kbd> for Voyage, <kbd>3</kbd> for Gallery</small>
 
