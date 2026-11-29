@@ -34,7 +34,7 @@
     items.forEach(it => {
       if (!it.on) return;
       const r = it.p.getBoundingClientRect(), n = it.words.length;
-      const prog = Math.max(0, Math.min(1, (vh * .9 - r.top) / (vh * .38 + r.height * .5)));   // 0 as it enters at the bottom, 1 once it is near the middle
+      const prog = Math.max(0, Math.min(1, (vh * .95 - r.top) / (vh * .25)));   // 0 as the top edge enters at the bottom, fully lit once it reaches the upper-middle of the screen
       const lead = prog * (n + 6);
       it.words.forEach((w, i) => { w.style.opacity = (.18 + .82 * Math.max(0, Math.min(1, (lead - i) / 6))).toFixed(2); });
     });

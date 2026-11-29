@@ -18,7 +18,7 @@
     document.querySelector('meta[name=theme-color]').content = d.bg;
     navLinks.forEach(a => a.classList.toggle('on', a.hash === '#' + s.id));
     const i = sections.indexOf(s), stage = i < 2 ? 0 : i < 5 ? 1 : 2;   // paper boat → sailboat → ship
-    if (boat.dataset.stage != stage) boat.dataset.stage = stage;
+    if (boat.dataset.stage != stage) { boat.dataset.stage = stage; sizeUntil = performance.now() + 800; }   // the boat resizes over ~0.6s; keep measuring until it settles
     if (withSplash && !reduce) burst(d.accent);
   }
   function burst(color){
@@ -40,14 +40,14 @@
   }
 
   /* ---------- the river (it keeps going past the end of the page) ---------- */
-  const svg = document.getElementById('route'), ghost = document.getElementById('r-ghost'),
+  const svg = document.getElementById('route'), svg2 = document.getElementById('route2'), ghost = document.getElementById('r-ghost'),
         wash = document.getElementById('r-wash'), ink = document.getElementById('r-ink'), bar = document.getElementById('bar');
-  let LUT = [], total = 1, docH = 0, cur = null, tilt = 0, face = 1;
+  let LUT = [], total = 1, docH = 0, builtW = 0, cur = null, tilt = 0, face = 1, barP = -1, sizeUntil = 0, boatW = 66, boatH = 58, offV = -1;
   const isletBox = document.getElementById('islets');
   function build(){
     if (!voyage) return;
-    const W = root.clientWidth; docH = root.scrollHeight;
-    svg.setAttribute('width', W); svg.setAttribute('height', docH); svg.setAttribute('viewBox', `0 0 ${W} ${docH}`);
+    const W = root.clientWidth; docH = root.scrollHeight; builtW = W;
+    [svg, svg2].forEach(v => { v.setAttribute('width', W); v.setAttribute('height', docH); v.setAttribute('viewBox', `0 0 ${W} ${docH}`); });
     const mobile = W <= 720, m = mobile ? 24 : Math.max(34, (W - 1060)/4 + 12), pts = [];
     sections.forEach((s, i) => {
       const top = s.offsetTop, h = s.offsetHeight, x = mobile ? m : (s.dataset.side === 'L' ? m : W - m), wob = mobile ? 5 : 18;
@@ -64,14 +64,24 @@
       const last = pts[pts.length-1]; if (end[1] - last[1] > 160) pts.push([last[0], end[1] - 110]);
       pts.push(end);
     } else pts.push([pts[pts.length-1][0], docH + 60]);
-    let d = `M${pts[0][0]},${pts[0][1]}`;
+    let d = `M${pts[0][0]},${pts[0][1]}`; const segs = [];
     for (let i = 0; i < pts.length - 1; i++) {
       const p0 = pts[i-1] || pts[i], p1 = pts[i], p2 = pts[i+1], p3 = pts[i+2] || p2;
-      d += ` C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2[0]},${p2[1]}`;
+      const c1 = [p1[0]+(p2[0]-p0[0])/6, p1[1]+(p2[1]-p0[1])/6], c2 = [p2[0]-(p3[0]-p1[0])/6, p2[1]-(p3[1]-p1[1])/6];
+      d += ` C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${p2[0]},${p2[1]}`; segs.push([p1, c1, c2, p2]);
     }
     [ghost, wash, ink].forEach(p => p.setAttribute('d', d));
     total = ink.getTotalLength(); ink.style.strokeDasharray = wash.style.strokeDasharray = total;
-    LUT = []; for (let l = 0; l <= total; l += 5) { const q = ink.getPointAtLength(l); LUT.push([l, q.x, q.y]); }
+    // Walk the curve ourselves instead of calling getPointAtLength thousands of times (that call is slow on a long path)
+    const S = [[0, pts[0][0], pts[0][1]]]; let acc = 0, px = pts[0][0], py = pts[0][1];
+    segs.forEach(([a, b, c, e]) => { for (let k = 1; k <= 36; k++) { const t = k / 36, m = 1 - t, w0 = m*m*m, w1 = 3*m*m*t, w2 = 3*m*t*t, w3 = t*t*t;
+      const x = w0*a[0] + w1*b[0] + w2*c[0] + w3*e[0], y = w0*a[1] + w1*b[1] + w2*c[1] + w3*e[1]; acc += Math.hypot(x - px, y - py); px = x; py = y; S.push([acc, x, y]); } });
+    const sc = acc / total; LUT = []; let j = 0;
+    for (let l = 0; l <= total; l += 5) {
+      const target = l * sc; while (j < S.length - 2 && S[j+1][0] < target) j++;
+      const A = S[j], B = S[j+1], u = B[0] > A[0] ? Math.min(1, Math.max(0, (target - A[0]) / (B[0] - A[0]))) : 0;
+      LUT.push([l, A[1] + (B[1] - A[1]) * u, A[2] + (B[2] - A[2]) * u]);
+    }
     update(true);
   }
   // every section is an island on the route, flying a flag with its name
@@ -90,7 +100,7 @@
           <g transform="translate(-6 -48)"><path d="M0 0C12-16 36-16 50-2 34-8 18-6 0 0z" fill="#1f9a50"/><path d="M0 0C-12-16-36-16-50-2-34-8-18-6 0 0z" fill="#46a83f"/><path d="M0 0C-4-18 4-30 16-36 10-22 8-10 0 0z" fill="#7cc043"/>
             <path d="M0 0C10 4 24 16 26 32 16 20 8 10 0 0z" fill="#c9dc3c"/><path d="M0 0C-10 4-24 16-26 32-16 20-8 10 0 0z" fill="#1f9a50"/><circle cx="-3" cy="4" r="4" fill="#8d6640"/><circle cx="4" cy="5" r="4" fill="#7a5634"/></g></g>
         <g transform="translate(56 80)"><path d="M0 0V-34" stroke="#7a5230" stroke-width="3.4" stroke-linecap="round"/>
-          <g transform="rotate(-4 0 -30)"><rect x="-30" y="-44" width="60" height="18" rx="3" fill="#c79a5e" stroke="#7a5230" stroke-width="1.6"/><path d="M-26-38h52" stroke="#a97c44" stroke-width=".8"/>
+          <g transform="rotate(-4 0 -30)"><rect x="-37" y="-44" width="74" height="18" rx="3" fill="#c79a5e" stroke="#7a5230" stroke-width="1.6"/><path d="M-33-38h66" stroke="#a97c44" stroke-width=".8"/>
           <text x="0" y="-31" text-anchor="middle">${label}</text></g></g></svg>`; isletBox.appendChild(el); }
     el.style.left = x + 'px'; el.style.top = y + 'px';
   }
@@ -107,7 +117,7 @@
   function update(snap){
     if (!LUT.length) return;
     const vh = innerHeight, sy = scrollY, p = Math.min(1, sy / Math.max(1, docH - vh));
-    bar.style.width = p*100 + '%';
+    if (Math.abs(p - barP) > .0005) { barP = p; bar.style.transform = `scaleX(${p})`; }
     const [len, x, y] = LUT[at(sy + vh*(.4 + .45*p))];
     if (!cur || snap || reduce || navJumping) {
       cur = {len, x, y};
@@ -122,8 +132,10 @@
     const dx = LUT[j][1]-LUT[k][1], dy = (LUT[j][2]-LUT[k][2]) || 1;
     if (Math.abs(dx) > 4) face = dx > 0 ? 1 : -1;
     tilt += (Math.max(-14, Math.min(14, dx/dy*11)) - tilt)*.2;
-    boat.style.transform = `translate3d(${cur.x - boat.offsetWidth/2}px,${cur.y - boat.offsetHeight*.82}px,0) rotate(${tilt}deg) scaleX(${face})`;
-    ink.style.strokeDashoffset = wash.style.strokeDashoffset = Math.max(0, total - cur.len);
+    if (!update.sized || snap || performance.now() < sizeUntil) { boatW = boat.offsetWidth; boatH = boat.offsetHeight; update.sized = true; }
+    boat.style.transform = `translate3d(${cur.x - boatW/2}px,${cur.y - boatH*.82}px,0) rotate(${tilt}deg) scaleX(${face})`;
+    const off = Math.max(0, total - cur.len);
+    if (Math.abs(off - offV) > .6) { offV = off; ink.style.strokeDashoffset = wash.style.strokeDashoffset = off; }
     
     // Viewport-based section detection for instant responsiveness
     const viewCenter = sy + vh * 0.45;
@@ -137,7 +149,7 @@
   }
   if (voyage) (function loop(){ update(false); requestAnimationFrame(loop); })();
   else {   // Professional: no boat, just a progress line and the current section in the nav
-    const onScroll = () => { bar.style.width = Math.min(1, scrollY / Math.max(1, root.scrollHeight - innerHeight)) * 100 + '%'; };
+    const onScroll = () => { bar.style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, root.scrollHeight - innerHeight))})`; };
     addEventListener('scroll', onScroll, {passive: true}); onScroll();
     const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), {rootMargin: '-45% 0px -50% 0px'});
     sections.forEach(s => spy.observe(s));
@@ -243,7 +255,7 @@
 
   /* ---------- keep the river in sync with the layout ---------- */
   let t, lastW = innerWidth;
-  const rebuild = () => { clearTimeout(t); t = setTimeout(build, 120); };
+  const rebuild = () => { clearTimeout(t); t = setTimeout(() => { if (Math.abs(root.scrollHeight - docH) > 3 || Math.abs(root.clientWidth - builtW) > 2) build(); }, 220); };
   addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; rebuild(); } });
   addEventListener('load', rebuild);
   if (document.fonts) document.fonts.ready.then(rebuild);

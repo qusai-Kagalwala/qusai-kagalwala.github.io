@@ -248,7 +248,7 @@
           const isCombo = now - S.lastHitTime < 2400;
           S.combo = isCombo ? S.combo + 1 : 1;
           S.lastHitTime = now;
-          const comboBonus = (S.combo - 1) * 10;
+          const comboBonus = Math.min(S.combo - 1, 5) * 10;   // capped, or a long chain snowballs into five-digit scores
           const earned = hit.pts + comboBonus;
           S.score += earned;
           hud();
@@ -281,7 +281,7 @@
       ${record && sc ? `${TROPHY_SVG}<span class="record-pill">New Personal Best</span>` : ''}
       <p class="k">${survived ? 'Island Defended' : 'The Coconuts Were Taken'}</p>
       <h3>${sc} <i>points</i></h3>
-      <p>${record && sc ? 'Incredible accuracy. You set a brand-new high score record.' : survived ? 'Splendid shooting. The coconuts and island remain safe.' : 'They grabbed the haul. Aim slightly ahead of moving ships to lead your shots.'}${prev && !record ? ` Your all-time record is <b>${prev} pts</b>.` : ''}</p>
+      <p>${record && sc && survived ? 'Incredible accuracy. You set a brand-new high score record.' : record && sc ? 'A new personal best, even though the coconuts got away.' : survived ? 'Splendid shooting. The coconuts and island remain safe.' : 'They grabbed the haul. Aim slightly ahead of moving ships to lead your shots.'}${prev && !record ? ` Your all-time record is <b>${prev} pts</b>.` : ''}</p>
       <div class="acts">
         <button class="btn fill" data-a="start">Play Again</button>
         <button class="btn" data-a="close">Back to Portfolio</button>

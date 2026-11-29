@@ -23,7 +23,8 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* ---- route, vessel, splash ---- */
-#route{position:absolute;left:0;top:0;pointer-events:none;z-index:2;overflow:visible}
+#route,#route2{position:absolute;left:0;top:0;pointer-events:none;z-index:2;overflow:visible;will-change:transform}
+#route2{z-index:3}
 #route path{transition:stroke .8s}
 #boat{position:absolute;left:0;top:0;width:66px;height:58px;z-index:6;pointer-events:none;will-change:transform;transition:width .6s cubic-bezier(.3,1.4,.5,1),height .6s cubic-bezier(.3,1.4,.5,1)}
 #boat[data-stage="1"]{width:84px;height:72px}
@@ -53,7 +54,7 @@ nav{display:flex;gap:24px;font-size:13.5px}
 nav a{color:var(--mute);transition:color .2s}
 nav a:hover,nav a.on{color:var(--ink)}
 nav .n,nav .menu-foot{display:none}
-#bar{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--accent);transition:background .8s}
+#bar{position:absolute;left:0;bottom:0;height:2px;width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform;background:var(--accent);transition:background .8s}
 #menuBtn{display:none;position:relative;z-index:2;background:none;border:0;cursor:pointer;width:44px;height:44px;margin-right:-10px}
 #menuBtn i{position:absolute;left:11px;right:11px;height:1.6px;background:var(--ink);border-radius:2px;transition:transform .45s cubic-bezier(.7,0,.2,1),top .45s cubic-bezier(.7,0,.2,1),background .8s}
 #menuBtn i:nth-child(1){top:17px}#menuBtn i:nth-child(2){top:26px}
@@ -214,12 +215,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 
 /* ---- built so far ---- */
 .built{list-style:none;counter-reset:b;border-top:1px solid var(--line)}
-.built li{counter-increment:b;display:grid;grid-template-columns:56px minmax(180px,.9fr) 1.6fr auto;gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.built li{counter-increment:b;display:grid;grid-template-columns:56px minmax(180px,.9fr) 1.6fr 200px;gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
 .built li::before{content:counter(b,decimal-leading-zero);font-size:12px;color:var(--mute)}
 .built b{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1.1}
 .built span{color:var(--mute);font-size:15px}
-.built em{font-style:normal;font-size:12px;color:var(--accent);white-space:nowrap;transition:color .8s}
-@media (max-width:720px){.built li{grid-template-columns:1fr;gap:3px}}
+.built em{font-style:normal;font-size:12px;color:var(--accent);white-space:nowrap;text-align:right;transition:color .8s}
+@media (max-width:720px){.built li{grid-template-columns:1fr;gap:3px}.built em{text-align:left}}
 
 
 

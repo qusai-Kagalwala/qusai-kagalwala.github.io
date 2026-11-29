@@ -135,7 +135,7 @@ html[data-mode=pro] .voy-only{display:none!important}
    ===================================================================== */
 html[data-mode=pro]{--bg:#fafaf8;--ink:#0e1116;--mute:rgba(14,17,22,.62);--line:rgba(14,17,22,.12);--accent:#1d4ed8;--hand:'Inter',system-ui,sans-serif}
 html[data-mode=pro] body{transition:none}
-html[data-mode=pro] body::before,html[data-mode=pro] #route,html[data-mode=pro] #boat,html[data-mode=pro] #splash,html[data-mode=pro] #intro,
+html[data-mode=pro] body::before,html[data-mode=pro] #route,html[data-mode=pro] #route2,html[data-mode=pro] #boat,html[data-mode=pro] #splash,html[data-mode=pro] #intro,
 html[data-mode=pro] .piece,html[data-mode=pro] .follow,html[data-mode=pro] #sketchbook,html[data-mode=pro] #shore,html[data-mode=pro] #islets,html[data-mode=pro] #pirate-hud,
 html[data-mode=pro] nav a[href="#sketchbook"],html[data-mode=pro] .label b{display:none!important}
 html[data-mode=pro] .split,html[data-mode=pro] .split.rev{grid-template-columns:1fr}
@@ -206,7 +206,7 @@ html:not([data-mode=voyage]) #islets{display:none}
 #gallery{display:none}
 html[data-mode=gallery]{overflow:hidden;background:#17130f}
 html[data-mode=gallery] body{background:#17130f;overflow:hidden}
-html[data-mode=gallery] body::before,html[data-mode=gallery] header,html[data-mode=gallery] main,html[data-mode=gallery] footer,html[data-mode=gallery] #route,
+html[data-mode=gallery] body::before,html[data-mode=gallery] header,html[data-mode=gallery] main,html[data-mode=gallery] footer,html[data-mode=gallery] #route,html[data-mode=gallery] #route2,
 html[data-mode=gallery] #boat,html[data-mode=gallery] #splash,html[data-mode=gallery] #intro,html[data-mode=gallery] #peek,html[data-mode=gallery] #islets{display:none!important}
 html[data-mode=gallery] #gallery{display:block;position:fixed;inset:0;overflow:hidden;color:#efe8da;--ink:#efe8da;--bg:#17130f;--mute:rgba(239,232,218,.6);--line:rgba(239,232,218,.2);--accent:#f2b01e;
   user-select:none;-webkit-user-select:none;touch-action:pan-y}

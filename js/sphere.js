@@ -24,7 +24,7 @@
     globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.500 3.300 3.500 14.700 0 18M12 3c-3.500 3.300-3.500 14.700 0 18"/>'
   };
   const items = [...list].map(li => ({ icon: li.dataset.icon, name: li.querySelector('b').textContent, text: li.querySelector('span').textContent, tech: li.querySelector('em').textContent }));
-  const n = items.length;
+  const cap = t => t.charAt(0).toUpperCase() + t.slice(1), n = items.length;
   tot.textContent = '/ ' + String(n).padStart(2, '0');
 
   /* ---------- spread the cards over a sphere (Fibonacci spiral) ---------- */
@@ -34,7 +34,7 @@
     const b = document.createElement('button'); b.type = 'button'; b.className = 'otile';
     b.style.setProperty('--lat', (lat * 180 / Math.PI).toFixed(2) + 'deg'); b.style.setProperty('--lon', (lon * 180 / Math.PI).toFixed(2) + 'deg');
     b.setAttribute('aria-label', `${it.name}: ${it.text}`);
-    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[it.icon] || IC.globe}</svg><span><b>${it.name.replace(/^An? /, '')}</b><em>${it.tech}</em></span>`;
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[it.icon] || IC.globe}</svg><span><b>${cap(it.name.replace(/^An? /, ''))}</b><em>${it.tech}</em></span>`;
     b.addEventListener('click', () => { if (moved) return; focus(i); });
     sphere.appendChild(b);
     const x = Math.sin(lon) * Math.cos(lat), y = -Math.sin(lat), z = Math.cos(lon) * Math.cos(lat);
