@@ -23,8 +23,8 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* ---- route, vessel, splash ---- */
-#route,#route2{position:absolute;left:0;top:0;pointer-events:none;z-index:2;overflow:visible;will-change:transform}
-#route2{z-index:3}
+#route,#route2{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible;will-change:transform}
+#route2{z-index:0}
 #route path{transition:stroke .8s}
 #boat{position:absolute;left:0;top:0;width:66px;height:58px;z-index:6;pointer-events:none;will-change:transform;transition:width .6s cubic-bezier(.3,1.4,.5,1),height .6s cubic-bezier(.3,1.4,.5,1)}
 #boat[data-stage="1"]{width:84px;height:72px}

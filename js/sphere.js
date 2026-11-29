@@ -117,7 +117,7 @@
   function focus(i) {
     const t = tiles[i];
     const toY = Math.atan2(-t.x, t.z), z1 = Math.hypot(t.x, t.z), toX = Math.max(-1.1, Math.min(1.1, Math.atan2(t.y, z1)));
-    const from = { y: ry, x: rx }, dy = wrapPi(toY - ry), dx = toX - rx, ms = reduce ? 0 : 900, t0 = performance.now();
+    const from = { y: ry, x: rx }, dy = wrapPi(toY - ry), dx = toX - rx, ms = reduce ? 0 : 1500, t0 = performance.now();
     vy = vx = 0; idle = 0;
     tiles.forEach(o => o.b.classList.remove('sel')); sel = i; t.b.classList.add('sel');
     tw = { t0, ms, from, dy, dx };
@@ -145,7 +145,7 @@
     }
     if (!moved) return;
     const dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY;
-    const k = .0085;
+    const k = .006;
     ry += dx * k; vy = dx * k;
     if (e.pointerType === 'mouse') { rx = Math.max(-1.1, Math.min(1.1, rx - dy * k)); vx = -dy * k; }
     draw();
@@ -166,12 +166,12 @@
       ry = tw.from.y + tw.dy * e; rx = tw.from.x + tw.dx * e; if (t >= 1) tw = null;
       draw();
     } else if (!dragging) {
-      if (Math.abs(vy) > 1e-4 || Math.abs(vx) > 1e-4) { ry += vy; rx = Math.max(-1.1, Math.min(1.1, rx + vx)); vy *= .94; vx *= .94; draw(); idle = 0; }
+      if (Math.abs(vy) > 1e-4 || Math.abs(vx) > 1e-4) { ry += vy; rx = Math.max(-1.1, Math.min(1.1, rx + vx)); vy *= .92; vx *= .92; draw(); idle = 0; }
       else {
         idle += dt;
-        if (!reduce && idle > 2600) {           // after a pause, drift again, and ease back to a gentle tilt
+        if (!reduce && idle > 3600) {           // after a pause, drift again, and ease back to a gentle tilt
           if (sel >= 0) { tiles[sel].b.classList.remove('sel'); sel = -1; }
-          ry += dt * .00032; rx += (TILT - rx) * .02; draw();
+          ry += dt * .00014; rx += (TILT - rx) * .02; draw();
         }
       }
     }
