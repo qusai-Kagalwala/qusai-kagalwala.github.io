@@ -145,43 +145,83 @@
     c.innerHTML = `
       <button class="chooser-close" aria-label="Close" type="button" style="position:absolute;top:20px;right:24px;background:none;border:0;color:#f3eee3;font-size:28px;cursor:pointer;line-height:1;z-index:10;opacity:.7;transition:opacity .2s">&times;</button>
       <p class="hi">qusai.</p>
-      <h2>Pick how you'd like to <i>look around.</i></h2>
-      <p class="c-intro">Same person, same work, shown two ways: a quick, direct version for people short on time, and creative ones for people who like to see how I think.</p>
-
-      <button class="opt opt-pro" data-m="pro" data-video="media/preview-pro.mp4" type="button">
-        <span class="opt-ribbon">Best for most visitors</span>
-        <svg class="opt-svg" viewBox="0 0 44 44" fill="none" stroke="#f3eee3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="13" width="34" height="24" rx="3"/><path d="M16 13V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M5 23h34M20 23v4h4v-4"/></svg>
-        <div class="opt-body">
-          <div class="opt-head"><b>Professional</b><span class="opt-sub">I respect your time</span></div>
-          <span class="opt-desc">What I build, the problems it solves, and how I can help your team, in plain language. Includes my résumé and certificates.</span>
-          <ul class="opt-pts"><li>Real products, AI-powered</li><li>Secure and reliable</li><li>Résumé and contact</li></ul>
-        </div>
-        <span class="opt-go">Open <b>→</b></span>
-      </button>
-
-      <p class="c-split"><span>Or see the creative side</span><i>In a world of AI-made sameness, how something is made still matters. These three show mine.</i></p>
+      <h2>Choose your <i>perspective.</i></h2>
+      <p class="c-intro">Welcome to my portfolio. Inside are 12 shipped software products, AI-powered business solutions, and 40 original hand-drawn artworks. Select how you would like to explore the work:</p>
 
       <div class="opts">
-        <button class="opt opt-minor opt-voyage" data-m="voyage" data-video="media/preview-voyage.mp4" type="button">
+        <button class="opt opt-pro" data-m="pro" data-video="media/preview-pro.mp4" type="button">
+          <span class="opt-ribbon">Direct &amp; Fast</span>
+          <svg class="opt-svg" viewBox="0 0 44 44" fill="none" stroke="#f3eee3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="13" width="34" height="24" rx="3"/><path d="M16 13V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M5 23h34M20 23v4h4v-4"/></svg>
+          <div class="opt-head">
+            <b>Professional</b>
+            <span class="opt-sub">Direct &amp; structured · 2-min read</span>
+          </div>
+          <span class="opt-desc">Shipped enterprise platforms, AI business automation, system architecture, security credentials, and résumé.</span>
+          <ul class="opt-pts">
+            <li>12 shipped products</li>
+            <li>AI business solutions</li>
+            <li>Architecture decisions &amp; CV</li>
+          </ul>
+          <div class="opt-foot">
+            <em>Open view →</em>
+            <span class="opt-hint">Preview ↑</span>
+          </div>
+        </button>
+
+        <button class="opt opt-voyage" data-m="voyage" data-video="media/preview-voyage.mp4" type="button">
+          <span class="opt-ribbon">Interactive</span>
           <svg class="opt-svg" viewBox="0 0 44 44" fill="none" stroke="#f3eee3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 28h36l-7 9H11z" fill="#f2b01e" stroke="#f3eee3"/><path d="M22 6v22H9zM22 6v22h13z"/></svg>
-          <div class="opt-head"><b>Voyage</b><span class="opt-sub">A story, start to finish</span></div>
-          <span class="opt-desc">Sail down a hand-drawn river on a paper boat. The same work, told as a journey.</span>
+          <div class="opt-head">
+            <b>The Voyage</b>
+            <span class="opt-sub">Interactive story · Hand-drawn</span>
+          </div>
+          <span class="opt-desc">The portfolio told as a hand-drawn river journey. Follow the paper boat through project islands, milestones, and a 3D build sphere.</span>
+          <ul class="opt-pts">
+            <li>Illustrated river route</li>
+            <li>3D project polyhedron</li>
+            <li>Milestones &amp; interactive story</li>
+          </ul>
+          <div class="opt-foot">
+            <em>Sail the river →</em>
+            <span class="opt-hint">Preview ↑</span>
+          </div>
         </button>
 
-        <button class="opt opt-minor opt-gallery" data-m="gallery" data-video="media/preview-gallery.mp4" type="button">
+        <button class="opt opt-gallery" data-m="gallery" data-video="media/preview-gallery.mp4" type="button">
+          <span class="opt-ribbon">Art Exhibition</span>
           <svg class="opt-svg" viewBox="0 0 44 44" fill="none" stroke="#f3eee3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="6" y="8" width="32" height="28" rx="2"/><circle cx="16" cy="18" r="3"/><path d="M6 31l9-8 8 6 6-5 9 7"/></svg>
-          <div class="opt-head"><b>Gallery</b><span class="opt-sub">My drawings</span></div>
-          <span class="opt-desc">Forty sketchbook pages on a museum wall, shown one at a time. No work history, just the art.</span>
-        </button>
-
-        <button class="opt opt-minor chooser-play" type="button">
-          <svg class="opt-svg" viewBox="0 0 44 44" fill="none" stroke="#f2b01e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 14h18a8 8 0 0 1 8 8v4a6 6 0 0 1-10.5 4L26 27.5h-8L15.5 30A6 6 0 0 1 5 26v-4a8 8 0 0 1 8-8z"/><path d="M14 20v6M11 23h6"/><circle cx="28" cy="21" r="1.4" fill="#f2b01e"/><circle cx="32" cy="25" r="1.4" fill="#f2b01e"/></svg>
-          <div class="opt-head"><b>Game</b><span class="opt-sub">A quick break</span></div>
-          <span class="opt-desc">Defend the island in a 45-second arcade game I built. Play first, then pick a view.</span>
+          <div class="opt-head">
+            <b>Art Gallery</b>
+            <span class="opt-sub">Original artwork · Museum tour</span>
+          </div>
+          <span class="opt-desc">Step onto a museum wall. Forty physical sketchbook pages in ink, watercolor, and marker under track lighting. No tech history, just art.</span>
+          <ul class="opt-pts">
+            <li>40 sketchbook drawings</li>
+            <li>Curated wall exhibition</li>
+            <li>Relaxed guided tour</li>
+          </ul>
+          <div class="opt-foot">
+            <em>Enter gallery →</em>
+            <span class="opt-hint">Preview ↑</span>
+          </div>
         </button>
       </div>
 
-      <small>You can switch views at any time from the top of the page.</small>
+      <div class="c-proof">
+        <span>12 Products Shipped</span>
+        <i>•</i>
+        <span>Live on Microsoft Store &amp; Web</span>
+        <i>•</i>
+        <span>40 Sketchbook Artworks</span>
+      </div>
+
+      <div class="c-foot">
+        <small>Switch views anytime from the navigation</small>
+        <button class="chooser-play" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 11h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.2 2L14.5 16h-5L7.2 19A3 3 0 0 1 2 17v-2a4 4 0 0 1 4-4z"/><path d="M7 14v4M5 16h4"/><circle cx="16" cy="15" r="1" fill="currentColor"/></svg>
+          Quick break: Defend the Island →
+        </button>
+      </div>
 
       <!-- Floating video peek popover (shows actual site on hover, direct video) -->
       <div id="chooser-peek" aria-hidden="true">
