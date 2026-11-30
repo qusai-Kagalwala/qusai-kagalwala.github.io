@@ -143,7 +143,7 @@
     c.setAttribute('role', 'dialog');
     c.setAttribute('aria-label', 'Choose how to look around');
     c.innerHTML = `
-      <button class="chooser-close" aria-label="Close" type="button" style="position:absolute;top:20px;right:24px;background:none;border:0;color:#f3eee3;font-size:28px;cursor:pointer;line-height:1;z-index:10;opacity:.7;transition:opacity .2s">&times;</button>
+      <button class="chooser-close" aria-label="Close" type="button" style="position:absolute;top:16px;right:20px;background:none;border:0;color:#f3eee3;font-size:26px;cursor:pointer;line-height:1;z-index:10;opacity:.7;transition:opacity .2s">&times;</button>
       <p class="hi">qusai.</p>
       <h2>Choose your <i>perspective.</i></h2>
       <p class="c-intro">Welcome to my portfolio. Inside is a versatile body of work: from enterprise software and AI tools built for industry teams, to creative visual storytelling and original art. Select the perspective you would like to explore:</p>
@@ -151,11 +151,13 @@
       <div class="opts">
         <button class="opt opt-pro" data-m="pro" data-video="media/preview-pro.mp4" type="button">
           <svg class="opt-svg" viewBox="0 0 44 44" fill="none" stroke="#f3eee3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="13" width="34" height="24" rx="3"/><path d="M16 13V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M5 23h34M20 23v4h4v-4"/></svg>
-          <div class="opt-head">
-            <b>Professional</b>
-            <span class="opt-sub">Engineering versatility · Fast read</span>
+          <div class="opt-body">
+            <div class="opt-head">
+              <b>Professional</b>
+              <span class="opt-sub">Technical Depth · Direct Evaluation</span>
+            </div>
+            <span class="opt-desc">Enterprise platforms, AI automation, native desktop software, and system architecture. Evaluates technical breadth and production discipline.</span>
           </div>
-          <span class="opt-desc">Enterprise platforms, AI automation, native desktop software, and system architecture. Built for direct evaluation of technical depth and industry skills.</span>
           <div class="opt-foot">
             <em>Open view →</em>
             <span class="opt-hint">Preview ↑</span>
@@ -164,11 +166,13 @@
 
         <button class="opt opt-voyage" data-m="voyage" data-video="media/preview-voyage.mp4" type="button">
           <svg class="opt-svg" viewBox="0 0 44 44" fill="none" stroke="#f3eee3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 28h36l-7 9H11z" fill="#f2b01e" stroke="#f3eee3"/><path d="M22 6v22H9zM22 6v22h13z"/></svg>
-          <div class="opt-head">
-            <b>The Voyage</b>
-            <span class="opt-sub">Creative engineering · Visual journey</span>
+          <div class="opt-body">
+            <div class="opt-head">
+              <b>The Voyage</b>
+              <span class="opt-sub">Creative Engineering · Canvas &amp; 3D</span>
+            </div>
+            <span class="opt-desc">Software architecture told through interactive Canvas physics, Three.js, and storytelling. Demonstrates creative coding beyond CRUD dashboards.</span>
           </div>
-          <span class="opt-desc">A visually rich, graphic approach to my work. Combines software architecture with modern interactive design and creative storytelling.</span>
           <div class="opt-foot">
             <em>Open view →</em>
             <span class="opt-hint">Preview ↑</span>
@@ -177,11 +181,13 @@
 
         <button class="opt opt-gallery" data-m="gallery" data-video="media/preview-gallery.mp4" type="button">
           <svg class="opt-svg" viewBox="0 0 44 44" fill="none" stroke="#f3eee3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="6" y="8" width="32" height="28" rx="2"/><circle cx="16" cy="18" r="3"/><path d="M6 31l9-8 8 6 6-5 9 7"/></svg>
-          <div class="opt-head">
-            <b>Art Gallery</b>
-            <span class="opt-sub">Original sketchbook art</span>
+          <div class="opt-body">
+            <div class="opt-head">
+              <b>Art Gallery</b>
+              <span class="opt-sub">Spatial Reasoning · 40 Original Artworks</span>
+            </div>
+            <span class="opt-desc">Virtual exhibition of hand-drawn ink and pencil studies demonstrating visual craft, composition patience, and spatial precision in UI design.</span>
           </div>
-          <span class="opt-desc">Step into a quiet virtual exhibition. Curated original artworks in ink, watercolor, and pencil under soft museum lighting.</span>
           <div class="opt-foot">
             <em>Open view →</em>
             <span class="opt-hint">Preview ↑</span>
@@ -192,13 +198,13 @@
       <div class="c-foot">
         <small>You can switch perspectives anytime from the navigation.</small>
         <button class="chooser-play" type="button" aria-label="Play Defend the Island mini-game">
-          <svg viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="7" y="12" width="34" height="24" rx="8"/>
             <path d="M16 19v10M11 24h10"/>
             <circle cx="31" cy="21" r="1.8" fill="currentColor"/>
             <circle cx="36" cy="26" r="1.8" fill="currentColor"/>
           </svg>
-          <span>Take a quick break: Defend the Island →</span>
+          <span>Quick break: Defend the Island →</span>
         </button>
       </div>
 

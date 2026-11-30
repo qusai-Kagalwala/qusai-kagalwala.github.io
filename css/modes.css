@@ -455,17 +455,199 @@ html.choosing #game{z-index:320}
 #chooser .chooser-play:hover{background:rgba(242,176,30,.2);border-color:#f2b01e;transform:translateY(-1px)}
 
 @media (max-width:880px){
-  #chooser{justify-content:flex-start;padding:52px 16px 32px}
-  #chooser .opts{grid-template-columns:1fr;max-width:480px}
-  #chooser .opt{padding:22px 20px}
+  #chooser{justify-content:center;padding:clamp(16px,2.5vh,26px) 16px 16px}
+  #chooser .hi{font-size:22px;margin-bottom:2px}
+  #chooser h2{font-size:clamp(26px,5.2vw,34px);margin-bottom:6px}
+  #chooser .c-intro{font-size:12.5px;line-height:1.42;margin-bottom:12px;max-width:46ch}
+  #chooser .opts{grid-template-columns:1fr;max-width:440px;gap:8px}
+  #chooser .opt{
+    padding:10px 14px;border-radius:14px;display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;
+  }
+  #chooser .opt-svg{width:30px;height:30px;margin-bottom:0}
+  #chooser .opt-body{min-width:0}
+  #chooser .opt-head b{font-size:18px}
+  #chooser .opt-sub{font-size:10px;margin-top:2px}
+  #chooser .opt-desc{font-size:11.5px;line-height:1.35;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #chooser .opt-foot{margin-top:0;padding-top:0;border-top:0;display:flex;align-items:center}
+  #chooser .opt-foot em{font-size:13px}
+  #chooser .opt-hint{display:none}
+  #chooser .c-foot{margin-top:10px;gap:6px}
+  #chooser .c-foot small{font-size:11px}
+  #chooser .chooser-play{padding:7px 16px;font-size:11.5px;gap:8px}
+  #chooser .chooser-play svg{width:18px;height:18px}
+}
+@media (max-height:680px){
+  #chooser{justify-content:flex-start}
+  #chooser .opt-desc{display:none}
 }
 
-/* ---------- Professional: plain-language "how I can help" card and 4-up stats ---------- */
-.helpcard{background:rgba(243,238,227,.07);border:1px solid rgba(243,238,227,.2);border-radius:18px;padding:28px 28px 22px}
-.helpcard h2{font-family:var(--serif);font-weight:400;font-size:30px;margin:0 0 14px;color:var(--accent)}
-.helpcard ul{list-style:none;display:grid;gap:16px}
-.helpcard b{display:block;font:600 16px var(--sans);color:var(--ink);margin-bottom:3px}
-.helpcard span{font-size:14.5px;line-height:1.5;color:var(--mute)}
+/* ---------- Professional: elevated "Versatile engineering solutions" card ---------- */
+.helpcard{
+  background:rgba(243,238,227,.04);
+  border:1px solid rgba(243,238,227,.14);
+  border-radius:20px;
+  padding:24px 24px 20px;
+  cursor:default;
+}
+.helpcard-header{margin-bottom:18px}
+.help-badge{
+  display:inline-block;
+  font:600 11px var(--sans);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 12%,transparent);
+  padding:3px 9px;
+  border-radius:99px;
+  margin-bottom:8px;
+}
+.helpcard h3.help-title{
+  font-family:var(--sans);
+  font-weight:600;
+  letter-spacing:-.02em;
+  font-size:clamp(20px,2vw,24px);
+  margin:0 0 4px;
+  color:var(--ink);
+}
+.help-sub{
+  font-size:13.5px;
+  color:var(--mute);
+  line-height:1.45;
+  margin:0;
+}
+.helpcard-grid{
+  display:grid;
+  gap:16px;
+}
+@media (min-width:901px){
+  .helpcard-grid{grid-template-columns:repeat(3,1fr);gap:18px}
+}
+.help-cell{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;
+  padding:16px 18px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  transition:border-color .2s,background-color .2s;
+}
+.help-cell:hover{
+  background:rgba(255,255,255,.05);
+  border-color:color-mix(in srgb,var(--accent) 35%,transparent);
+}
+.help-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.help-head svg{
+  width:20px;
+  height:20px;
+  flex:none;
+  color:var(--accent);
+}
+.help-head h4{
+  font:600 15px var(--sans);
+  color:var(--ink);
+  letter-spacing:-.01em;
+  margin:0;
+}
+.help-cell p{
+  font-size:13px;
+  line-height:1.5;
+  color:var(--mute);
+  margin:0;
+  flex:1;
+}
+.help-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:6px;
+  padding-top:8px;
+  border-top:1px solid rgba(255,255,255,.06);
+}
+.help-tags span{
+  font:500 11px var(--sans);
+  color:var(--ink);
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.08);
+  padding:2px 8px;
+  border-radius:6px;
+  letter-spacing:.02em;
+}
+
+/* Core Engineering Disciplines: enforce single line title */
+html[data-mode=pro] .built b{
+  font-family:var(--sans)!important;
+  font-weight:600!important;
+  letter-spacing:-.015em;
+  font-size:15.5px!important;
+  line-height:1.35;
+  white-space:nowrap;
+  color:var(--ink);
+}
+@media (max-width:720px){
+  html[data-mode=pro] .built b{white-space:normal;font-size:15px!important}
+}
+
+/* Architectural capabilities grouped pills in Pro mode */
+html[data-mode=pro] .caps-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+  margin-top:20px;
+}
+@media (max-width:768px){
+  html[data-mode=pro] .caps-grid{grid-template-columns:1fr}
+}
+.caps-group{
+  background:rgba(255,255,255,.025);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;
+  padding:16px 18px;
+}
+.caps-group h4{
+  font:600 11.5px var(--sans);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin:0 0 12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.caps-group h4::before{
+  content:'';
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.caps-items{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+.cap-chip{
+  font:500 12.5px var(--sans);
+  color:var(--ink);
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  padding:5px 11px;
+  border-radius:7px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:all .18s ease;
+}
+.cap-chip:hover{
+  background:rgba(255,255,255,.1);
+  border-color:color-mix(in srgb,var(--accent) 45%,transparent);
+  transform:translateY(-1px);
+}
+
 @media (min-width:901px){
   html[data-mode=pro] .facts{grid-template-columns:repeat(4,1fr)}
   html[data-mode=pro] .facts>div:nth-child(n){padding-left:22px;border-left:1px solid var(--line);border-top:0}
@@ -473,6 +655,3 @@ html.choosing #game{z-index:320}
 }
 .facts small{line-height:1.4}
 html[data-mode=pro] #top .split{grid-template-columns:1fr}
-.helpcard{margin-top:8px}
-.helpcard h2{font-size:26px}
-@media (min-width:901px){.helpcard ul{grid-template-columns:repeat(3,1fr);gap:28px}}

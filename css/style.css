@@ -77,7 +77,11 @@ h1,h2{font-family:var(--serif);font-weight:400;line-height:1;letter-spacing:-.01
 h2{font-size:clamp(34px,4.4vw,56px);margin-bottom:18px}
 h2 i{color:var(--accent);transition:color .8s}
 .lede{font-size:clamp(15px,1.15vw,17.2px);line-height:1.65;color:var(--mute);max-width:58ch}
-.lede strong{color:var(--ink);font-weight:500}
+.lede strong{color:var(--ink);font-weight:600;transition:color .3s}
+.lede .w{display:inline;transition:opacity .35s ease,color .35s ease;will-change:opacity}
+.lede.scrub .w{opacity:.28}
+.lede.scrub .w.lit{opacity:1}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .note{font-family:var(--hand);font-size:22px;line-height:1.2;color:var(--accent);transition:color .8s}
 .split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5.5vw,76px);align-items:center}
 .split.rev{grid-template-columns:.9fr 1.1fr}
@@ -134,6 +138,8 @@ h1 em{color:var(--accent);transition:color .8s}
 .row h3{font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.9vw,25px);line-height:1.15}
 .row p{color:var(--mute);font-size:15px;margin-top:4px;max-width:60ch}
 .row .meta{font-size:12.5px;color:var(--mute);text-align:right;white-space:nowrap}
+.win-tag{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-top:3px;letter-spacing:0}
+.awards-rows .row{padding:12px 0}
 .tag{display:inline-block;font:500 10.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:2px 8px;margin-left:12px;vertical-align:middle}
 .roles .row{grid-template-columns:1fr auto;padding:15px 0}
 .roles .row h3{font:500 15.5px/1.4 var(--sans)}
@@ -221,7 +227,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 
 /* ---- built so far ---- */
 .built{list-style:none;counter-reset:b;border-top:1px solid var(--line)}
-.built li{counter-increment:b;display:grid;grid-template-columns:56px minmax(180px,.9fr) 1.6fr 200px;gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.built li{counter-increment:b;display:grid;grid-template-columns:44px minmax(230px,1.2fr) 2fr auto;gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
 .built li::before{content:counter(b,decimal-leading-zero);font-size:12px;color:var(--mute)}
 .built b{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1.1}
 .built span{color:var(--mute);font-size:15px}

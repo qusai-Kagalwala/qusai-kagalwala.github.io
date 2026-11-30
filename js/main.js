@@ -165,7 +165,14 @@
   /* ---------- reveal + rolling numbers ---------- */
   document.querySelectorAll('.odo').forEach(el => {
     const v = String(el.dataset.value);
-    el.setAttribute('aria-label', v + (el.dataset.suffix || ''));
+    el.setAttribute('aria-hidden', 'true');
+    if (!el.parentElement.querySelector('.sr-only')) {
+      const sr = document.createElement('span');
+      sr.className = 'sr-only';
+      sr.textContent = v + (el.dataset.suffix || '');
+      el.parentElement.insertBefore(sr, el);
+    }
+    el.innerHTML = '';
     [...v].forEach(ch => { const col = document.createElement('span'); col.className = 'col'; col.setAttribute('aria-hidden', 'true');
       col.innerHTML = Array.from({length: 30}, (_, i) => `<span>${i % 10}</span>`).join(''); col.dataset.t = 20 + +ch; el.appendChild(col); });
     if (el.dataset.suffix) { const s = document.createElement('span'); s.className = 'sfx'; s.setAttribute('aria-hidden', 'true'); s.textContent = el.dataset.suffix; el.appendChild(s); }
@@ -175,6 +182,68 @@
     e.target.classList.add('in'); e.target.querySelectorAll('.odo').forEach(roll); io.unobserve(e.target); }), {threshold:.12});
   let revealed = false;
   function startReveal(){ if (revealed) return; revealed = true; document.querySelectorAll('.reveal').forEach(el => io.observe(el)); }
+
+  /* ---------- scroll-scrubbed paragraph fade effect ---------- */
+  const scrubParas = document.querySelectorAll('.lede');
+  scrubParas.forEach(p => {
+    const nodes = Array.from(p.childNodes);
+    p.innerHTML = '';
+    p.classList.add('scrub');
+    nodes.forEach(node => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const words = node.textContent.split(/(\s+)/);
+        words.forEach(w => {
+          if (!w) return;
+          if (/^\s+$/.test(w)) {
+            p.appendChild(document.createTextNode(w));
+          } else {
+            const span = document.createElement('span');
+            span.className = 'w';
+            span.textContent = w;
+            p.appendChild(span);
+          }
+        });
+      } else if (node.nodeType === Node.ELEMENT_NODE) {
+        if (node.tagName === 'STRONG') {
+          const words = node.textContent.split(/(\s+)/);
+          words.forEach(w => {
+            if (!w) return;
+            if (/^\s+$/.test(w)) {
+              p.appendChild(document.createTextNode(w));
+            } else {
+              const span = document.createElement('span');
+              span.className = 'w';
+              const strong = document.createElement('strong');
+              strong.textContent = w;
+              span.appendChild(strong);
+              p.appendChild(span);
+            }
+          });
+        } else {
+          p.appendChild(node.cloneNode(true));
+        }
+      }
+    });
+  });
+
+  function updateScrub(){
+    const vh = window.innerHeight;
+    scrubParas.forEach(p => {
+      const rect = p.getBoundingClientRect();
+      const words = p.querySelectorAll('.w');
+      if (!words.length) return;
+      const start = vh * 0.90;
+      const end = vh * 0.30;
+      const progress = Math.max(0, Math.min(1, (start - rect.top) / (start - end)));
+      const litCount = Math.floor(progress * (words.length + 2));
+      words.forEach((w, i) => {
+        w.classList.toggle('lit', i <= litCount);
+      });
+    });
+  }
+  window.addEventListener('scroll', updateScrub, {passive: true});
+  window.addEventListener('resize', updateScrub, {passive: true});
+  updateScrub();
 
   /* ---------- mobile menu ---------- */
   const mb = document.getElementById('menuBtn'), body = document.body;

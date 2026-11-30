@@ -10,14 +10,14 @@
   const PAGES = Array.from({ length: 40 }, (_, i) => 40 - i);
   const FAN = new Set([4, 16, 18, 22, 31]);          // tributes to other people's characters
   const bays = [
-    `<div class="g-text"><p class="k">Qusai Kagalwala</p><h2>The <i>Sketchbook</i></h2>
-       <p>Original sketchbook artworks in ink, marker, watercolour and pencil, hung in sequence. Each one gets the wall to itself.</p>
+    `<div class="g-text"><p class="k">Qusai Kagalwala · Visual Craft</p><h2>The <i>Sketchbook</i></h2>
+       <p>Original hand-drawn studies in ink, marker and pencil. Drawing sharpens spatial reasoning, visual precision, and the patience for detail that directly shapes my software and UI architecture.</p>
        <p class="hint">walk this way →</p></div>`,
     ...PAGES.map((p, i) => `<figure class="g-frame"><img data-src="art/${pad(p)}.jpg" alt="Sketchbook page ${p}" decoding="async" draggable="false"></figure>
        <div class="g-plaque"><b>No. ${i + 1}</b>Sketchbook, page ${p}${FAN.has(p) ? ' · fan art' : ''}<br><em>Qusai Kagalwala${i === 0 ? ' · the first page' : i === 39 ? ' · the newest page' : ''}</em></div>`),
-    `<div class="g-text"><p class="k">End of the wall</p><h2>Thanks for <i>visiting.</i></h2>
-       <p>The same hands also build software. If you'd like to see that side, or just say hello:</p>
-       <div class="acts"><button class="btn fill" data-go="voyage">Take the voyage</button><button class="btn" data-go="pro">See the work</button><a class="btn" href="mailto:qusai.kagalwala53@gmail.com">Write to me</a></div></div>`,
+    `<div class="g-text"><p class="k">End of the wall</p><h2>Engineering &amp; <i>Code.</i></h2>
+       <p>The same hands build AI-powered business software, desktop platforms, and mobile apps. Select how you would like to explore:</p>
+       <div class="acts"><button class="btn fill" data-go="pro">See technical work</button><button class="btn" data-go="voyage">Take the voyage</button><a class="btn" href="mailto:qusai.kagalwala53@gmail.com">Write to me</a></div></div>`,
   ];
   const N = bays.length;
 
