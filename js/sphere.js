@@ -1,6 +1,6 @@
-// "Built so far" as a football you can spin. Voyage mode only; the Professional lists are plain rows.
-// 12 pentagons = the builds (ol.built), 20 hexagons = what they took (ul.caps): a truncated icosahedron,
-// so the tiles meet edge to edge and the ball is fully covered. Both lists live in the page: one place to edit.
+// System Architecture & Technical Breadth Sphere (Voyage mode).
+// 12 pentagons = Core Engineering Disciplines (ol.built), 20 hexagons = Architectural Patterns (ul.caps):
+// a truncated icosahedron meeting edge to edge, mapping full-stack engineering versatility.
 (() => {
   const root = document.documentElement;
   if ((root.dataset.mode || 'voyage') !== 'voyage') return;
@@ -102,8 +102,8 @@
   function fill(i) {
     const it = items[i], hex = it.type === 'hex';
     cnt.textContent = String(i + 1).padStart(2, '0'); title.textContent = it.name; desc.textContent = it.text;
-    stack.textContent = hex ? 'Proven in ' + it.tech : it.tech;
-    kind.textContent = hex ? 'What it took' : "What I've built";
+    stack.textContent = hex ? 'Applied in ' + it.tech : it.tech;
+    kind.textContent = hex ? 'Architectural Pattern' : 'Core Discipline';
     bar.style.width = ((i + 1) / n * 100).toFixed(1) + '%';
   }
   function show(i) {

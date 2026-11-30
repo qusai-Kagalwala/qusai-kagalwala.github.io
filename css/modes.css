@@ -12,9 +12,10 @@ nav .modes{display:none}
 @media (max-width:1060px){header nav{gap:16px;font-size:13px}}
 @media (max-width:860px) and (min-width:721px){header .modes button{padding:0 8px;font-size:12px}}
 @media (max-width:720px){
-  header>.modes{display:inline-flex;padding:2px;gap:2px;border-radius:99px;background:color-mix(in srgb,var(--bg) 90%,var(--ink) 10%);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-  header>.modes button{height:25px;padding:0 9px;font-size:11.5px;font-weight:600}
-  nav .modes{display:flex;width:100%;max-width:280px;margin:28px 0 10px;align-self:flex-start;padding:4px;gap:3px;border-radius:14px;background:color-mix(in srgb,var(--bg) 84%,var(--ink) 16%);opacity:0;transform:translateY(12px);transition:opacity .4s .45s,transform .4s .45s cubic-bezier(.2,.8,.2,1)}
+  header>.modes{display:inline-flex;padding:2px;gap:2px;border-radius:99px;background:color-mix(in srgb,var(--bg) 90%,var(--ink) 10%);box-shadow:0 1px 3px rgba(0,0,0,.08);transition:opacity .2s ease}
+  header>.modes button{height:25px;padding:0 8px;font-size:11px;font-weight:600}
+  body.menu header>.modes{display:none!important}
+  nav .modes{display:flex;width:100%;max-width:320px;margin:28px 0 10px;align-self:flex-start;padding:4px;gap:3px;border-radius:14px;background:color-mix(in srgb,var(--bg) 84%,var(--ink) 16%);opacity:0;transform:translateY(12px);transition:opacity .4s .45s,transform .4s .45s cubic-bezier(.2,.8,.2,1)}
   body.menu nav .modes{opacity:1;transform:none}
   nav .modes button{flex:1;height:38px;padding:0 12px;font-size:13px;font-weight:600;border-radius:10px;text-align:center}
 }
@@ -126,12 +127,14 @@ html.choosing{overflow:hidden}
 /* ---------- copy that differs by mode ---------- */
 .pro-only{display:none!important}
 html[data-mode=pro] .pro-only{display:revert!important}
+html[data-mode=pro] span.pro-only{display:inline!important}
+html[data-mode=pro] span.n.pro-only{display:inline-block!important}
 html[data-mode=pro] a.btn.pro-only{display:inline-flex!important}
 html[data-mode=pro] .prokpis{display:grid!important}
 html[data-mode=pro] .voy-only{display:none!important}
 
 /* =====================================================================
-   PROFESSIONAL — the work, nothing else
+   PROFESSIONAL: the work, nothing else
    ===================================================================== */
 html[data-mode=pro]{--bg:#fafaf8;--ink:#0e1116;--mute:rgba(14,17,22,.62);--line:rgba(14,17,22,.12);--accent:#1d4ed8;--hand:'Inter',system-ui,sans-serif}
 html[data-mode=pro] body{transition:none}
@@ -169,10 +172,87 @@ html[data-mode=pro] .eyebrow .pill{color:#fff}
 .prokpis{display:grid;grid-template-columns:repeat(4,auto);gap:14px 44px;justify-content:start;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
 .prokpis b{display:block;font:600 15px var(--sans);color:var(--ink)}
 .prokpis span{font-size:13px;color:var(--mute)}
-@media (max-width:720px){html[data-mode=pro] .wrap{padding-left:20px}html[data-mode=pro] #top{padding:120px 0 64px}.prokpis{grid-template-columns:1fr 1fr;gap:16px 20px}}
+@media (max-width:720px){
+  html[data-mode=pro] .wrap{padding-left:20px}
+  html[data-mode=pro] #top{padding:120px 0 64px}
+  .prokpis{grid-template-columns:1fr 1fr;gap:16px 20px}
+  html[data-mode=pro] header{
+    padding:12px 20px;
+    transition:background-color .3s ease, border-color .3s ease;
+  }
+  html[data-mode=pro] header:not(.scrolled){
+    background:rgba(10,15,28,.92)!important;
+    backdrop-filter:blur(14px)!important;
+    -webkit-backdrop-filter:blur(14px)!important;
+    border-bottom:1px solid rgba(255,255,255,.08)!important;
+  }
+  html[data-mode=pro] header.scrolled{
+    background:color-mix(in srgb,var(--bg) 92%,transparent)!important;
+    backdrop-filter:blur(14px)!important;
+    -webkit-backdrop-filter:blur(14px)!important;
+    border-bottom:1px solid var(--line)!important;
+  }
+  body.menu html[data-mode=pro] header{
+    background:#0a0f1c!important;
+    border-bottom:1px solid rgba(255,255,255,.08)!important;
+  }
+  html[data-mode=pro] header:not(.scrolled) .mark{color:#fff}
+  html[data-mode=pro] header:not(.scrolled) #menuBtn i{background:#fff}
+  html[data-mode=pro] header:not(.scrolled) > .modes{
+    background:rgba(255,255,255,.1);
+    box-shadow:none;
+    border:1px solid rgba(255,255,255,.14);
+  }
+  html[data-mode=pro] header:not(.scrolled) > .modes button{color:rgba(255,255,255,.75)}
+  html[data-mode=pro] header:not(.scrolled) > .modes button.on{background:#fff;color:#0a0f1c}
+  html[data-mode=pro] nav{
+    background:#0a0f1c!important;
+    color:#fff!important;
+    padding:86px 28px 40px;
+  }
+  html[data-mode=pro] nav a{
+    font-family:var(--sans)!important;
+    font-weight:600!important;
+    font-size:clamp(28px,7.5vw,36px)!important;
+    letter-spacing:-.03em!important;
+    line-height:1.2!important;
+    color:#fff!important;
+    padding:8px 0!important;
+    gap:18px!important;
+  }
+  html[data-mode=pro] nav a .n{
+    font-family:var(--sans)!important;
+    font-weight:500!important;
+    font-size:13px!important;
+    letter-spacing:.08em!important;
+    color:#8fb0ff!important;
+    min-width:24px!important;
+    display:inline-block!important;
+  }
+  html[data-mode=pro] nav a:hover,
+  html[data-mode=pro] nav a.on{color:#8fb0ff}
+  html[data-mode=pro] nav .menu-foot{
+    color:rgba(255,255,255,.6);
+    border-top:1px solid rgba(255,255,255,.1);
+    padding-top:20px;
+    margin-top:28px;
+  }
+  html[data-mode=pro] nav .menu-foot a{
+    color:#8fb0ff;
+    border-bottom:1px solid rgba(143,176,255,.4);
+  }
+  html[data-mode=pro] nav .modes{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.12);
+  }
+  html[data-mode=pro] nav .modes button{color:rgba(255,255,255,.7)}
+  html[data-mode=pro] nav .modes button.on{background:#8fb0ff;color:#0a0f1c}
+  body.menu html[data-mode=pro] .mark{color:#fff!important}
+  body.menu html[data-mode=pro] #menuBtn i{background:#fff!important}
+}
 
 /* =====================================================================
-   VOYAGE extras — section islets, pirates and a cannon
+   VOYAGE extras: section islets, pirates and a cannon
    ===================================================================== */
 #islets{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
 .islet{position:absolute;width:150px;height:110px;margin:-86px 0 0 -75px}
@@ -201,7 +281,7 @@ html:not([data-mode=voyage]) #islets{display:none}
 .tag.cap{color:var(--accent);border-color:currentColor}
 
 /* =====================================================================
-   GALLERY — a museum wall, one drawing at a time
+   GALLERY: a museum wall, one drawing at a time
    ===================================================================== */
 #gallery{display:none}
 html[data-mode=gallery]{overflow:hidden;background:#17130f}

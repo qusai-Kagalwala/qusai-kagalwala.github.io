@@ -146,7 +146,7 @@
       <button class="chooser-close" aria-label="Close" type="button" style="position:absolute;top:20px;right:24px;background:none;border:0;color:#f3eee3;font-size:28px;cursor:pointer;line-height:1;z-index:10;opacity:.7;transition:opacity .2s">&times;</button>
       <p class="hi">qusai.</p>
       <h2>Choose your <i>perspective.</i></h2>
-      <p class="c-intro">Welcome to my portfolio. Inside is a versatile body of work—from enterprise software and AI tools built for industry teams, to creative visual storytelling and original art. Select the perspective you would like to explore:</p>
+      <p class="c-intro">Welcome to my portfolio. Inside is a versatile body of work: from enterprise software and AI tools built for industry teams, to creative visual storytelling and original art. Select the perspective you would like to explore:</p>
 
       <div class="opts">
         <button class="opt opt-pro" data-m="pro" data-video="media/preview-pro.mp4" type="button">

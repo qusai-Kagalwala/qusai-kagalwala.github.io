@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Qusai Kagalwala | Résumé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@page {
+  size: A4;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  width: 595pt;
+  height: 842pt;
+  padding: 22pt 33.75pt 20pt 33.75pt;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #2c2d3a;
+  background: #fff;
+  font-size: 8pt;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8pt;
+}
+.header-left h1 {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 28pt;
+  font-weight: 400;
+  color: #13213f;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  margin-bottom: 3pt;
+}
+.header-left .subtitle {
+  font-size: 9.2pt;
+  font-weight: 500;
+  color: #1f4fa3;
+}
+.header-right {
+  text-align: right;
+  font-size: 8.2pt;
+  color: #3c3d4a;
+  line-height: 1.45;
+  padding-top: 2pt;
+}
+.summary {
+  font-size: 8.0pt;
+  color: #2c2d3a;
+  line-height: 1.38;
+  margin-bottom: 7pt;
+}
+.sec-title {
+  font-size: 7.4pt;
+  font-weight: 600;
+  color: #1f4fa3;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-bottom: 0.5pt solid rgba(31, 79, 163, 0.22);
+  padding-bottom: 1.5pt;
+  margin-top: 5pt;
+  margin-bottom: 4pt;
+}
+.skills-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8pt;
+  margin-bottom: 2pt;
+}
+.skills-table td {
+  padding: 1.1pt 0;
+  vertical-align: top;
+}
+.skills-table td.sk-label {
+  width: 110pt;
+  font-weight: 600;
+  color: #1b1c29;
+}
+.skills-table td.sk-val {
+  color: #1b1c29;
+}
+.proj-item {
+  margin-bottom: 3.2pt;
+}
+.proj-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 8.1pt;
+}
+.proj-head b {
+  font-weight: 600;
+  color: #1b1c29;
+}
+.proj-head .stack {
+  color: #1f4fa3;
+  font-weight: 400;
+}
+.proj-head .meta {
+  color: #5c5d6a;
+  font-size: 7.8pt;
+  white-space: nowrap;
+}
+.proj-bullet {
+  font-size: 7.8pt;
+  color: #2c2d3a;
+  line-height: 1.32;
+  padding-left: 10pt;
+  position: relative;
+}
+.proj-bullet::before {
+  content: '•';
+  position: absolute;
+  left: 2pt;
+  color: #5c5d6a;
+}
+.also-built {
+  font-size: 7.8pt;
+  line-height: 1.34;
+  margin-top: 3pt;
+  padding-left: 10pt;
+  position: relative;
+}
+.also-built::before {
+  content: '•';
+  position: absolute;
+  left: 2pt;
+  color: #5c5d6a;
+}
+.also-built b {
+  color: #1b1c29;
+}
+.lead-item {
+  margin-bottom: 2.8pt;
+}
+.lead-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 8.1pt;
+}
+.lead-head b {
+  font-weight: 600;
+  color: #1b1c29;
+}
+.lead-head .meta {
+  color: #5c5d6a;
+  font-size: 7.8pt;
+}
+.lead-bullet {
+  font-size: 7.8pt;
+  color: #2c2d3a;
+  line-height: 1.32;
+  padding-left: 10pt;
+  position: relative;
+}
+.lead-bullet::before {
+  content: '•';
+  position: absolute;
+  left: 2pt;
+  color: #5c5d6a;
+}
+.columns {
+  display: flex;
+  gap: 24pt;
+  margin-top: 2pt;
+}
+.col-left {
+  flex: 1.05;
+}
+.col-right {
+  flex: 1;
+}
+.row-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 7.7pt;
+  line-height: 1.38;
+  color: #2c2d3a;
+}
+.row-item b {
+  font-weight: 600;
+  color: #1b1c29;
+}
+.row-item .val {
+  color: #5c5d6a;
+  white-space: nowrap;
+  padding-left: 6pt;
+}
+.cert-list {
+  font-size: 7.6pt;
+  line-height: 1.36;
+}
+.cert-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.2pt;
+}
+.cert-item span {
+  color: #2c2d3a;
+}
+.cert-item .yr {
+  color: #5c5d6a;
+  white-space: nowrap;
+  padding-left: 6pt;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>Qusai Kagalwala</h1>
+    <div class="subtitle">Full-Stack Developer · Secure, Production-Ready Systems</div>
+  </div>
+  <div class="header-right">
+    Mumbai, India · qusai.kagalwala53@gmail.com<br>
+    qusai-kagalwala.github.io · linkedin.com/in/qusai-kagalwala<br>
+    github.com/qusai-Kagalwala
+  </div>
+</div>
+
+<div class="summary">
+  Software engineer building AI-powered applications, business platforms, and internal tools that eliminate operational bottlenecks and automate team workflows. Proven track record delivering reliable software across the Microsoft Store, Windows Server, Android, and the web, backed by defensive software engineering, role-based access control, and offline-first resilience. Four first-place championship finishes in AI, UI/UX and prompt-engineering competitions; core team lead of a 79-member tech-festival team.
+</div>
+
+<div class="sec-title">T E C H N I C A L &nbsp; S K I L L S</div>
+<table class="skills-table">
+  <tr><td class="sk-label">Languages</td><td class="sk-val">JavaScript, TypeScript, Python, SQL, HTML, CSS</td></tr>
+  <tr><td class="sk-label">Frontend</td><td class="sk-val">React, Three.js, Tailwind CSS, Bootstrap, Chart.js, responsive design, PWAs (service workers, Web Push)</td></tr>
+  <tr><td class="sk-label">Backend &amp; data</td><td class="sk-val">Node.js, Express, Flask, REST APIs, PostgreSQL, SQL Server, MongoDB, SQLite, Socket.IO, role-based access control, single sign-on, auth (OAuth, bcrypt)</td></tr>
+  <tr><td class="sk-label">AI / ML</td><td class="sk-val">Gemini and Claude APIs, Ollama (local LLMs), prompt engineering, NLP, Pandas, NumPy, scikit-learn, OpenCV, Streamlit</td></tr>
+  <tr><td class="sk-label">Security &amp; networking</td><td class="sk-val">Networking basics and device setup (Cisco), cybersecurity (ISC2, Cisco), access control</td></tr>
+  <tr><td class="sk-label">Apps &amp; tools</td><td class="sk-val">Expo / React Native, Android APKs, Windows desktop apps · Git, GitHub, Vercel, Node on Windows Server (IIS), Linux, Figma, Claude Code</td></tr>
+</table>
+
+<div class="sec-title">P R O J E C T S</div>
+
+<div class="proj-item">
+  <div class="proj-head">
+    <span><b>Cue: AI prompt-practice web app</b> · <span class="stack">React 19, Tailwind, Gemini, Vercel</span></span>
+    <span class="meta">Capstone · solo</span>
+  </div>
+  <div class="proj-bullet">Ten-stage prompt-literacy trainer with AI-scored feedback, an on-device scoring fallback and a key-safe serverless proxy; each new stage ships as one data file; 21 unit tests.</div>
+</div>
+
+<div class="proj-item">
+  <div class="proj-head">
+    <span><b>Helpdesk &amp; operations platform: progressive web app</b> · <span class="stack">React, Node.js, PostgreSQL, Socket.IO, Web Push</span></span>
+    <span class="meta">solo</span>
+  </div>
+  <div class="proj-bullet">AI first-level troubleshooting, full ticket lifecycle, inventory and workflows; three-role RBAC with department scoping, live notifications, installable PWA, hosted on IIS.</div>
+</div>
+
+<div class="proj-item">
+  <div class="proj-head">
+    <span><b>Assessment platform: web app</b> · <span class="stack">React, Node.js, Express, PostgreSQL</span></span>
+    <span class="meta">primary developer</span>
+  </div>
+  <div class="proj-bullet">Six-role RBAC platform (staff, students, parents): question banks, scoring, per-student analytics, bilingual PDF export; 246 automated tests; SRS, UML and documentation.</div>
+</div>
+
+<div class="proj-item">
+  <div class="proj-head">
+    <span><b>Data bridge &amp; API</b> · <span class="stack">Node.js, Express, SQL Server, PostgreSQL</span></span>
+    <span class="meta">solo</span>
+  </div>
+  <div class="proj-bullet">Scheduled SQL Server → PostgreSQL sync behind a rate-limited, IP-restricted API, plus a React console that copies schemas and data; a dashboard controls the cron jobs.</div>
+</div>
+
+<div class="proj-item">
+  <div class="proj-head">
+    <span><b>Sign-in gateway: single sign-on</b> · <span class="stack">React, Node.js, PostgreSQL</span></span>
+    <span class="meta">solo</span>
+  </div>
+  <div class="proj-bullet">One login across several web apps, with audience-group access, an admin console and server-side sessions.</div>
+</div>
+
+<div class="proj-item">
+  <div class="proj-head">
+    <span><b>AI voice coach</b> · <span class="stack">Node.js, Python, PostgreSQL</span></span>
+    <span class="meta">led the rebuild</span>
+  </div>
+  <div class="proj-bullet">Rebuilt a team project from scratch: live speech evaluation, word-level scoring calibrated on 27 real recordings, analytics dashboard; pre-trained model integrated, not retrained.</div>
+</div>
+
+<div class="proj-item">
+  <div class="proj-head">
+    <span><b>Docly: Windows desktop app</b> · <span class="stack">Python, PySide6, OpenCV</span></span>
+    <span class="meta">Microsoft Store</span>
+  </div>
+  <div class="proj-bullet">Offline photo, signature, background-removal and PDF tools sized to exam and government portals; a small AI model runs on the PC and nothing is uploaded.</div>
+</div>
+
+<div class="proj-item">
+  <div class="proj-head">
+    <span><b>Hisaab: Android app</b> · <span class="stack">React Native, SQLite, Gemini</span></span>
+    <span class="meta">Released · v1.4</span>
+  </div>
+  <div class="proj-bullet">Offline-first money tracker: 3-tap logging, voice entry, widgets, goals and an AI assistant on the user's own key; money stored as integer paise, ~325 unit tests.</div>
+</div>
+
+<div class="also-built">
+  <b>Also built:</b> DeepSeek R1 for VS Code (TypeScript, Ollama): local LLM assistant in the editor · DBank (React, Motoko, ICP): on-chain banking dApp · Certificate generator (Python, OpenCV): regex-cleaned CSV to hundreds of PDFs · 60+ learning projects in DevVault.
+</div>
+
+<div class="sec-title">L E A D E R S H I P</div>
+<div class="lead-item">
+  <div class="lead-head">
+    <b>Core Team Lead: Fiestron Tech Festival, KC College</b>
+    <span class="meta">Dec 2024 – Present</span>
+  </div>
+  <div class="lead-bullet">One of a 4-member core team; coordinated 20+ events across 24+ departments with a 79-member team.</div>
+</div>
+<div class="lead-item">
+  <div class="lead-head">
+    <b>Event Head: Fiestron Hackathon</b>
+    <span class="meta">Nov – Dec 2024</span>
+  </div>
+  <div class="lead-bullet">Ran the hackathon end to end: theme, judges, hospitality, branding and live hosting.</div>
+</div>
+<div class="lead-head" style="font-size:7.8pt;margin-top:2pt;">
+  <span><b>Website Team:</b> KC Tech Club &nbsp;·&nbsp; <b>Secretary:</b> Interact Club, Rotary Club of Bombay</span>
+  <span class="meta">2024 · 2020 – 21</span>
+</div>
+
+<div class="columns">
+  <div class="col-left">
+    <div class="sec-title">A W A R D S</div>
+    <div class="row-item"><span><b>1st:</b> Design.exe, UI/UX (Fiestron)</span><span class="val">Dec 2025</span></div>
+    <div class="row-item"><span><b>1st:</b> Geocities.AI, AI + frontend (Fiestron)</span><span class="val">Dec 2025</span></div>
+    <div class="row-item"><span><b>1st:</b> Retro Rendered, AI art (Fiestron)</span><span class="val">Dec 2025</span></div>
+    <div class="row-item"><span><b>1st:</b> Prompt Craft (Cyberstrike'25)</span><span class="val">Jan 2025</span></div>
+    <div class="row-item"><span><b>2nd:</b> Pitch an App (Fiestron)</span><span class="val">Dec 2024</span></div>
+
+    <div class="sec-title" style="margin-top:5pt;">E D U C A T I O N</div>
+    <div class="row-item" style="align-items:flex-start">
+      <span><b>BSc Computer Science (honours track)</b><br>KC College (HSNC University), Mumbai</span>
+      <span class="val">2024 – 2028</span>
+    </div>
+    <div class="row-item" style="align-items:flex-start;margin-top:2.5pt">
+      <span><b>HSC, Computer Science</b><br>Elphinstone College, Mumbai</span>
+      <span class="val">2022 – 2024</span>
+    </div>
+
+    <div class="sec-title" style="margin-top:5pt;">L A N G U A G E S</div>
+    <div style="font-size:7.7pt;color:#2c2d3a">English, Hindi (fluent) · Marathi, Urdu (conversational)</div>
+  </div>
+
+  <div class="col-right">
+    <div class="sec-title">C E R T I F I C A T I O N S</div>
+    <div class="cert-list">
+      <div class="cert-item"><span>Certified in Cybersecurity course: ISC2</span><span class="yr">2026</span></div>
+      <div class="cert-item"><span>AI Foundation Course: Jio Institute</span><span class="yr">2026</span></div>
+      <div class="cert-item"><span>AI Tools &amp; Claude Workshop: be10x</span><span class="yr">2026</span></div>
+      <div class="cert-item"><span>Claude 101 · Claude Code 101 · AI Fluency: Anthropic</span><span class="yr">2026</span></div>
+      <div class="cert-item"><span>100 Days of Code: Python Pro Bootcamp: Udemy</span><span class="yr">2026</span></div>
+      <div class="cert-item"><span>Networking Basics · Data Science · Cybersecurity: Cisco</span><span class="yr">2025–26</span></div>
+      <div class="cert-item"><span>Full-Stack Web Dev Bootcamp · Figma UI/UX: Udemy</span><span class="yr">2024–25</span></div>
+      <div class="cert-item"><span>Gen AI, LLMs, Responsible AI, Vertex AI: Google Cloud</span><span class="yr">2024–25</span></div>
+      <div class="cert-item"><span>Soft Skills &amp; Time Management: TCS iON</span><span class="yr">2025</span></div>
+      <div class="cert-item"><span>Responsive Web Design: freeCodeCamp · Graphic Design: Canva</span><span class="yr">2024</span></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

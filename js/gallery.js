@@ -26,7 +26,7 @@
       <div class="g-wall"><div class="g-track">${bays.map((b, i) => `<section class="g-bay" data-i="${i}" aria-hidden="${i ? 'true' : 'false'}"><div class="g-glow"></div><div class="g-lamp"></div>${b}</section>`).join('')}</div></div>
       <div class="g-skirt"></div><div class="g-floor"></div><div class="g-shine"></div>
     </div>
-    <div class="g-top"><a class="mark" href="#top" aria-label="Qusai Kagalwala — home">qusai<span>.</span></a></div>
+    <div class="g-top"><a class="mark" href="#top" aria-label="Qusai Kagalwala | Home">qusai<span>.</span></a></div>
     <button class="g-side l" aria-label="Previous drawing">←</button><button class="g-side r" aria-label="Next drawing">→</button>
     <div class="g-hud">
       <div class="g-ticks" role="group" aria-label="Jump to a drawing">${PAGES.map((p, i) => `<button data-i="${i + 1}" aria-label="No. ${i + 1}"></button>`).join('')}</div>
@@ -83,5 +83,5 @@
     if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy)) dx < 0 ? next() : prev(); });
 
   need(1); need(2); paint();
-  document.title = 'The Sketchbook — Qusai Kagalwala';
+  document.title = 'The Sketchbook | Qusai Kagalwala';
 })();

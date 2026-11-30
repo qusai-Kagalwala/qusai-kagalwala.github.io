@@ -4,7 +4,7 @@
   const btn = document.getElementById('playBtn');   // the island at the end of the Voyage; the mode picker opens the game too (window.__playGame)
   let opener = btn;
 
-  // Clean hand-drawn nautical vector sloop — no loose sticks or detached paths
+  // Clean hand-drawn nautical vector sloop: no loose sticks or detached paths
   const SHIP = `<svg viewBox="0 0 104 92"><g stroke="#16120e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
       <!-- Wooden hull with curved bow and stern -->
       <path d="M12 58 C20 58 84 58 94 58 C90 74 80 84 68 84 L26 84 C16 84 12 74 12 58 Z" fill="#462715"/>

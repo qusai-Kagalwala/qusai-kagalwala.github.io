@@ -208,7 +208,7 @@
     setTimeout(() => fig.classList.add('peek'), reduce ? 0 : 700);
     setTimeout(() => {
       if (gone) return; placeBubble(b, fig, intro);
-      b.type("Need a break? Hop on the boat — let's sail through Qusai's journey.", () => {
+      b.type("Need a break? Hop on the boat: let's sail through Qusai's journey.", () => {
         const go = document.createElement('button'); go.className = 'go'; go.type = 'button'; go.textContent = 'Set sail →'; go.onclick = board;
         const hint = document.createElement('small'); hint.textContent = 'or click me for more';
         b.querySelector('.act').append(go, hint); go.focus({preventScroll: true});
@@ -243,7 +243,7 @@
     walker.classList.add('walking'); setX(30, reduce ? 0 : 1400);
     setTimeout(() => { walker.classList.remove('walking'); placeBubble(b, fig, shore);
       if (seen) return talk(); seen = true;
-      b.type('journey.complete() ✓  Thanks for sailing along — say hello?', () => {
+      b.type('journey.complete() ✓  Thanks for sailing along! Say hello?', () => {
         const a = document.createElement('a'); a.className = 'go'; a.href = 'mailto:qusai.kagalwala53@gmail.com'; a.textContent = 'Write to me →';
         const hint = document.createElement('small'); hint.textContent = 'drag me · tap the palm · tap the water';
         b.querySelector('.act').append(a, hint); }); }, reduce ? 0 : 1450);

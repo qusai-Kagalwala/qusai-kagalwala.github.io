@@ -147,9 +147,16 @@
     const allowSplash = !snap && !navJumping && curSec !== null && Math.abs(len - cur.len) < 160;
     setTheme(s, allowSplash);
   }
+  const hdr = document.querySelector('header');
+  const checkHeaderScroll = () => { if (hdr) hdr.classList.toggle('scrolled', scrollY > 60); };
+  addEventListener('scroll', checkHeaderScroll, {passive: true}); checkHeaderScroll();
+
   if (voyage) (function loop(){ update(false); requestAnimationFrame(loop); })();
   else {   // Professional: no boat, just a progress line and the current section in the nav
-    const onScroll = () => { bar.style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, root.scrollHeight - innerHeight))})`; };
+    const onScroll = () => {
+      checkHeaderScroll();
+      bar.style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, root.scrollHeight - innerHeight))})`;
+    };
     addEventListener('scroll', onScroll, {passive: true}); onScroll();
     const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), {rootMargin: '-45% 0px -50% 0px'});
     sections.forEach(s => spy.observe(s));
