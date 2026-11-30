@@ -181,20 +181,18 @@ html[data-mode=pro] .eyebrow .pill{color:#fff}
     transition:background-color .3s ease, border-color .3s ease;
   }
   html[data-mode=pro] header:not(.scrolled){
-    background:rgba(10,15,28,.92)!important;
-    backdrop-filter:blur(14px)!important;
-    -webkit-backdrop-filter:blur(14px)!important;
+    background:#0a0f1c!important;
     border-bottom:1px solid rgba(255,255,255,.08)!important;
   }
   html[data-mode=pro] header.scrolled{
-    background:color-mix(in srgb,var(--bg) 92%,transparent)!important;
-    backdrop-filter:blur(14px)!important;
-    -webkit-backdrop-filter:blur(14px)!important;
+    background:var(--bg)!important;
     border-bottom:1px solid var(--line)!important;
   }
   body.menu html[data-mode=pro] header{
     background:#0a0f1c!important;
     border-bottom:1px solid rgba(255,255,255,.08)!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
   }
   html[data-mode=pro] header:not(.scrolled) .mark{color:#fff}
   html[data-mode=pro] header:not(.scrolled) #menuBtn i{background:#fff}
@@ -232,14 +230,18 @@ html[data-mode=pro] .eyebrow .pill{color:#fff}
   html[data-mode=pro] nav a:hover,
   html[data-mode=pro] nav a.on{color:#8fb0ff}
   html[data-mode=pro] nav .menu-foot{
-    color:rgba(255,255,255,.6);
-    border-top:1px solid rgba(255,255,255,.1);
-    padding-top:20px;
-    margin-top:28px;
+    font-size:12.5px!important;
+    color:rgba(255,255,255,.6)!important;
+    border-top:1px solid rgba(255,255,255,.1)!important;
+    padding-top:16px!important;
+    margin-top:22px!important;
   }
   html[data-mode=pro] nav .menu-foot a{
-    color:#8fb0ff;
-    border-bottom:1px solid rgba(143,176,255,.4);
+    font-size:14px!important;
+    font-weight:500!important;
+    color:#8fb0ff!important;
+    border-bottom:1px solid rgba(143,176,255,.4)!important;
+    white-space:nowrap!important;
   }
   html[data-mode=pro] nav .modes{
     background:rgba(255,255,255,.08);
