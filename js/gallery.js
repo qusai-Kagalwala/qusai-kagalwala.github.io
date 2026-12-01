@@ -11,12 +11,12 @@
   const FAN = new Set([4, 16, 18, 22, 31]);          // tributes to other people's characters
   const bays = [
     `<div class="g-text"><p class="k">Qusai Kagalwala · Visual Craft</p><h2>The <i>Sketchbook</i></h2>
-       <p>Original hand-drawn studies in ink, marker and pencil. Drawing sharpens spatial reasoning, visual precision, and the patience for detail that directly shapes my software and UI architecture.</p>
+       <p>Original hand-drawn studies in ink, marker and pencil. Drawing away from the screen clears creative block and develops my eye for visuals, composition, and craft.</p>
        <p class="hint">walk this way →</p></div>`,
-    ...PAGES.map((p, i) => `<figure class="g-frame"><img data-src="art/${pad(p)}.jpg" alt="Sketchbook page ${p}" decoding="async" draggable="false"></figure>
-       <div class="g-plaque"><b>No. ${i + 1}</b>Sketchbook, page ${p}${FAN.has(p) ? ' · fan art' : ''}<br><em>Qusai Kagalwala${i === 0 ? ' · the first page' : i === 39 ? ' · the newest page' : ''}</em></div>`),
+    ...PAGES.map((p, i) => `<figure class="g-frame"><img data-src="art/${pad(p)}.jpg" alt="Sketchbook study ${pad(i + 1)} of 40" decoding="async" draggable="false"></figure>
+       <div class="g-plaque"><b>Study ${pad(i + 1)} / 40</b>Original sketchbook study${FAN.has(p) ? ' · fan art' : ''}<br><em>Qusai Kagalwala${i === 0 ? ' · earliest piece' : i === 39 ? ' · latest piece' : ''}</em></div>`),
     `<div class="g-text"><p class="k">End of the wall</p><h2>Engineering &amp; <i>Code.</i></h2>
-       <p>The same hands build AI-powered business software, desktop platforms, and mobile apps. Select how you would like to explore:</p>
+       <p>When back at the keyboard, I build full-stack web systems, desktop utilities, and practical AI tools. Select how you'd like to explore:</p>
        <div class="acts"><button class="btn fill" data-go="pro">See technical work</button><button class="btn" data-go="voyage">Take the voyage</button><a class="btn" href="mailto:qusai.kagalwala53@gmail.com">Write to me</a></div></div>`,
   ];
   const N = bays.length;

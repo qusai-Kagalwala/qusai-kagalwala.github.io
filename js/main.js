@@ -183,67 +183,79 @@
   let revealed = false;
   function startReveal(){ if (revealed) return; revealed = true; document.querySelectorAll('.reveal').forEach(el => io.observe(el)); }
 
-  /* ---------- scroll-scrubbed paragraph fade effect ---------- */
+  /* ---------- scroll-scrubbed paragraph fade effect (character-wise) ---------- */
   const scrubParas = document.querySelectorAll('.lede');
+  function wrapChars(str, isStrong) {
+    const frag = document.createDocumentFragment();
+    str.split(/(\s+)/).forEach(token => {
+      if (!token) return;
+      if (/^\s+$/.test(token)) {
+        frag.appendChild(document.createTextNode(token));
+      } else {
+        const wd = document.createElement('span');
+        wd.className = 'wd';
+        const target = isStrong ? document.createElement('strong') : wd;
+        for (const char of token) {
+          const ch = document.createElement('span');
+          ch.className = 'ch';
+          ch.textContent = char;
+          target.appendChild(ch);
+        }
+        if (isStrong) wd.appendChild(target);
+        frag.appendChild(wd);
+      }
+    });
+    return frag;
+  }
+
   scrubParas.forEach(p => {
     const nodes = Array.from(p.childNodes);
     p.innerHTML = '';
     p.classList.add('scrub');
     nodes.forEach(node => {
       if (node.nodeType === Node.TEXT_NODE) {
-        const words = node.textContent.split(/(\s+)/);
-        words.forEach(w => {
-          if (!w) return;
-          if (/^\s+$/.test(w)) {
-            p.appendChild(document.createTextNode(w));
-          } else {
-            const span = document.createElement('span');
-            span.className = 'w';
-            span.textContent = w;
-            p.appendChild(span);
-          }
-        });
+        p.appendChild(wrapChars(node.textContent, false));
       } else if (node.nodeType === Node.ELEMENT_NODE) {
         if (node.tagName === 'STRONG') {
-          const words = node.textContent.split(/(\s+)/);
-          words.forEach(w => {
-            if (!w) return;
-            if (/^\s+$/.test(w)) {
-              p.appendChild(document.createTextNode(w));
-            } else {
-              const span = document.createElement('span');
-              span.className = 'w';
-              const strong = document.createElement('strong');
-              strong.textContent = w;
-              span.appendChild(strong);
-              p.appendChild(span);
-            }
-          });
+          p.appendChild(wrapChars(node.textContent, true));
         } else {
           p.appendChild(node.cloneNode(true));
         }
       }
     });
+    p._chars = p.querySelectorAll('.ch');
   });
 
   function updateScrub(){
     const vh = window.innerHeight;
+    const isPro = document.documentElement.dataset.mode === 'pro';
     scrubParas.forEach(p => {
+      const chars = p._chars;
+      if (!chars || !chars.length) return;
       const rect = p.getBoundingClientRect();
-      const words = p.querySelectorAll('.w');
-      if (!words.length) return;
-      const start = vh * 0.90;
-      const end = vh * 0.30;
+      // In Professional mode, illuminate faster so recruiters never wait on fade
+      const start = isPro ? vh * 0.96 : vh * 0.88;
+      const end = isPro ? vh * 0.45 : vh * 0.28;
       const progress = Math.max(0, Math.min(1, (start - rect.top) / (start - end)));
-      const litCount = Math.floor(progress * (words.length + 2));
-      words.forEach((w, i) => {
-        w.classList.toggle('lit', i <= litCount);
-      });
+      const litCount = Math.floor(progress * (chars.length + 4));
+      for (let i = 0; i < chars.length; i++) {
+        chars[i].classList.toggle('lit', i <= litCount);
+      }
     });
   }
   window.addEventListener('scroll', updateScrub, {passive: true});
   window.addEventListener('resize', updateScrub, {passive: true});
   updateScrub();
+
+  /* ---------- toggle extra toolkit disciplines in Pro mode ---------- */
+  const discBtn = document.getElementById('moreDiscBtn');
+  const builtList = document.querySelector('ol.built');
+  if (discBtn && builtList) {
+    discBtn.addEventListener('click', () => {
+      const open = builtList.classList.toggle('expanded');
+      discBtn.innerHTML = open ? 'Show core 8 disciplines ↑' : 'View all 12 disciplines +';
+    });
+  }
 
   /* ---------- mobile menu ---------- */
   const mb = document.getElementById('menuBtn'), body = document.body;
