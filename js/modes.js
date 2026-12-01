@@ -107,7 +107,7 @@
       if (cShowing) {
         cpx += (ctx - cpx) * 0.25;
         cpy += (cty - cpy) * 0.25;
-        const w = cPeek.offsetWidth || 280, h = cPeek.offsetHeight || 175;
+        const w = cPeek.offsetWidth || 370, h = cPeek.offsetHeight || 232;
         let x = cpx - w / 2;
         let y = cpy - h - 18;
         if (y < 16) y = cpy + 22;
@@ -144,7 +144,7 @@
       <button class="chooser-close" aria-label="Close" type="button" style="position:absolute;top:16px;right:20px;background:none;border:0;color:#f3eee3;font-size:26px;cursor:pointer;line-height:1;z-index:10;opacity:.7;transition:opacity .2s">&times;</button>
       <p class="hi">qusai.</p>
       <h2>Choose your <i>perspective.</i></h2>
-      <p class="c-intro">Software developer building business systems and practical AI integrations. Select how you would like to explore my work:</p>
+      <p class="c-intro">Welcome to my portfolio. Inside is a range of work: from practical business software and AI tools built for teams, to interactive storytelling and original art. Select how you would like to explore:</p>
 
       <div class="opts">
         <button class="opt opt-pro" data-m="pro" data-video="media/preview-pro.mp4" type="button">
@@ -152,9 +152,9 @@
           <div class="opt-body">
             <div class="opt-head">
               <b>Professional</b>
-              <span class="opt-sub">Technical Depth · Fast Evaluation</span>
+              <span class="opt-sub">Clear overview · 2-min read</span>
             </div>
-            <span class="opt-desc">Business platforms, AI workflows, desktop tools, and architecture for fast review.</span>
+            <span class="opt-desc">Browse the software I have built, how each system works, and my résumé in one clean view.</span>
           </div>
           <div class="opt-foot">
             <em>Open view →</em>
@@ -167,9 +167,9 @@
           <div class="opt-body">
             <div class="opt-head">
               <b>The Voyage</b>
-              <span class="opt-sub">Creative Engineering · Canvas &amp; 3D</span>
+              <span class="opt-sub">Visual story · Interactive tour</span>
             </div>
-            <span class="opt-desc">Architecture told via interactive Canvas, Three.js, and motion storytelling.</span>
+            <span class="opt-desc">Sail a paper boat down an illustrated river through my projects, milestones, and creative craft.</span>
           </div>
           <div class="opt-foot">
             <em>Open view →</em>
@@ -182,9 +182,9 @@
           <div class="opt-body">
             <div class="opt-head">
               <b>Art Gallery</b>
-              <span class="opt-sub">Visual Eye · 40 Original Studies</span>
+              <span class="opt-sub">Original sketchbook art</span>
             </div>
-            <span class="opt-desc">Hand-drawn ink and pencil art that clears creative block and sharpens craft.</span>
+            <span class="opt-desc">Step into a quiet wall exhibition of my hand-drawn art that clears block and sharpens craft.</span>
           </div>
           <div class="opt-foot">
             <em>Open view →</em>
