@@ -50,11 +50,10 @@
       }
     });
 
-    /* ---------- floating hover peek logic (direct video on hover, 5-second loop) ---------- */
+    /* ---------- floating hover peek logic (minimal preview frame, 5-second loop) ---------- */
     const cPeek = c.querySelector('#chooser-peek');
     const cpVideo = cPeek.querySelector('video');
-    const cpTitle = cPeek.querySelector('.cp-title');
-    const cpTag = cPeek.querySelector('.cp-tag');
+    const cpCap = cPeek.querySelector('.cp-cap');
     let cpx = 0, cpy = 0, ctx = 0, cty = 0, cShowing = false;
     const LOOP_SECONDS = 5.0; // Snappy 5-second trimmed loop
 
@@ -71,8 +70,7 @@
         const m = opt.dataset.m;
         if (!m) return;
         const videoSrc = opt.dataset.video;
-        cpTitle.textContent = 'Preview · ' + (m === 'pro' ? 'Professional' : m === 'voyage' ? 'Voyage' : 'Gallery');
-        cpTag.textContent = m === 'voyage' ? 'Story' : m === 'pro' ? 'Work' : 'Art';
+        if (cpCap) cpCap.textContent = m === 'pro' ? 'Professional' : m === 'voyage' ? 'The Voyage' : 'Art Gallery';
 
         if (videoSrc) {
           if (cpVideo.dataset.src !== videoSrc) {
@@ -109,13 +107,13 @@
       if (cShowing) {
         cpx += (ctx - cpx) * 0.25;
         cpy += (cty - cpy) * 0.25;
-        const w = cPeek.offsetWidth || 400, h = cPeek.offsetHeight || 280;
+        const w = cPeek.offsetWidth || 280, h = cPeek.offsetHeight || 175;
         let x = cpx - w / 2;
-        let y = cpy - h - 22;
-        if (y < 20) y = cpy + 26;
+        let y = cpy - h - 18;
+        if (y < 16) y = cpy + 22;
         if (x < 16) x = 16;
         if (x + w > window.innerWidth - 16) x = window.innerWidth - w - 16;
-        cPeek.style.transform = `translate(${x}px,${y}px) rotate(${(ctx - cpx) * 0.035}deg)`;
+        cPeek.style.transform = `translate(${x}px,${y}px) rotate(${(ctx - cpx) * 0.02}deg)`;
       }
       requestAnimationFrame(cFollow);
     })();
@@ -146,7 +144,7 @@
       <button class="chooser-close" aria-label="Close" type="button" style="position:absolute;top:16px;right:20px;background:none;border:0;color:#f3eee3;font-size:26px;cursor:pointer;line-height:1;z-index:10;opacity:.7;transition:opacity .2s">&times;</button>
       <p class="hi">qusai.</p>
       <h2>Choose your <i>perspective.</i></h2>
-      <p class="c-intro">Full-stack software engineer focused on business systems and practical AI integration. Select how you would like to explore my work:</p>
+      <p class="c-intro">Software developer building business systems and practical AI integrations. Select how you would like to explore my work:</p>
 
       <div class="opts">
         <button class="opt opt-pro" data-m="pro" data-video="media/preview-pro.mp4" type="button">
@@ -215,16 +213,12 @@
         </div>
       </div>
 
-      <!-- Floating video peek popover (shows actual site on hover, direct video) -->
+      <!-- Floating minimal video peek popover -->
       <div id="chooser-peek" aria-hidden="true">
         <div class="cp-frame">
-          <div class="cp-bar">
-            <span class="cp-dots"><i></i><i></i><i></i></span>
-            <span class="cp-title">Actual Site · Preview</span>
-            <span class="cp-tag">Loop</span>
-          </div>
           <div class="cp-media">
             <video muted loop playsinline></video>
+            <span class="cp-cap">Preview</span>
           </div>
         </div>
       </div>`;

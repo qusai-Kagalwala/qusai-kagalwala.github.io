@@ -93,30 +93,24 @@ html.choosing{overflow:hidden}
 #chooser small{margin-top:28px;font-size:13px;color:rgba(243,238,227,.55);position:relative;z-index:2;text-align:center}
 #chooser small kbd{display:inline-block;padding:2px 7px;font-family:var(--sans);font-weight:600;font-size:11px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:4px;color:#fff;margin:0 2px}
 
-/* ---------- floating video peek popover (like cert hover) ---------- */
+/* ---------- floating video peek popover (minimal frame) ---------- */
 #chooser-peek{
-  position:fixed;left:0;top:0;width:min(440px,88vw);z-index:300;pointer-events:none;
-  opacity:0;transform:translate(-9999px,0);transition:opacity .22s cubic-bezier(.2,.8,.3,1);will-change:transform,opacity
+  position:fixed;left:0;top:0;width:min(280px,72vw);z-index:300;pointer-events:none;
+  opacity:0;transform:translate(-9999px,0);transition:opacity .18s ease;will-change:transform,opacity
 }
 #chooser-peek.on{opacity:1}
 #chooser-peek .cp-frame{
-  background:#0c1324;border:1px solid rgba(243,238,227,.26);border-radius:16px;overflow:hidden;
-  box-shadow:0 34px 70px -15px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)
+  background:#080f1d;border:1px solid rgba(243,238,227,.2);border-radius:12px;padding:3px;overflow:hidden;
+  box-shadow:0 20px 44px -10px rgba(0,0,0,.68);
 }
-#chooser-peek .cp-bar{
-  height:30px;background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.08);
-  display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:11px;color:rgba(243,238,227,.65);letter-spacing:.02em
-}
-#chooser-peek .cp-dots{display:flex;gap:5px}
-#chooser-peek .cp-dots i{width:7px;height:7px;border-radius:50%}
-#chooser-peek .cp-dots i:nth-child(1){background:#ff5f56}
-#chooser-peek .cp-dots i:nth-child(2){background:#ffbd2e}
-#chooser-peek .cp-dots i:nth-child(3){background:#27c93f}
-#chooser-peek .cp-tag{
-  font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#f2b01e;color:#13213f;padding:2px 7px;border-radius:99px
-}
-#chooser-peek .cp-media{position:relative;width:100%;aspect-ratio:16/10;background:#050a14;overflow:hidden}
+#chooser-peek .cp-media{position:relative;width:100%;aspect-ratio:16/10;border-radius:9px;background:#050a14;overflow:hidden}
 #chooser-peek video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:2;background:#080f1d}
+#chooser-peek .cp-cap{
+  position:absolute;left:7px;bottom:7px;z-index:3;
+  font:600 10px var(--sans);letter-spacing:.04em;color:#f3eee3;
+  background:rgba(7,12,24,.72);border:1px solid rgba(243,238,227,.14);backdrop-filter:blur(6px);
+  padding:2px 8px;border-radius:99px;
+}
 
 @media (max-width:880px){
   #chooser{justify-content:flex-start;padding:32px 16px}
@@ -493,8 +487,8 @@ html.choosing #game{z-index:320}
 }
 
 /* ---------- Professional: lighter character scrub so scanning stays effortless ---------- */
-html[data-mode=pro] .lede.scrub .ch{opacity:.66}
-html[data-mode=pro] .lede.scrub .ch.lit{opacity:1}
+html[data-mode=pro] .lede.scrub .ch{opacity:.68;color:var(--mute)}
+html[data-mode=pro] .lede.scrub .ch.lit{opacity:1;color:var(--ink)}
 
 /* ---------- Professional: elevated "Core engineering strengths" card ---------- */
 .helpcard{
