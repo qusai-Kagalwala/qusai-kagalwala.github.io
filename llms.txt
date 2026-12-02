@@ -1,0 +1,18 @@
+# Qusai Kagalwala
+
+> Software developer in Mumbai, India, and third-year BSc Computer Science student (honours track, 2024 to 2028). Builds business systems, web platforms, Windows desktop apps and offline-first Android apps, with practical AI integration. Open to internships, junior roles and freelance projects.
+
+## Facts
+- Name: Qusai Kagalwala
+- Role: Software developer (student)
+- Location: Mumbai, Maharashtra, India
+- Strongest stack: React, Node.js, PostgreSQL, Python, SQLite, Gemini and Claude APIs
+- Published work: Docly, a Windows desktop app on the Microsoft Store; Cue, a live web app; Hisaab, an Android app
+- Competitions: four first-place wins in AI, UI/UX and prompt-writing contests
+- Languages: English, Hindi, Marathi, Urdu
+
+## Links
+- Portfolio: https://qusai-kagalwala.github.io/
+- Resume (PDF): https://qusai-kagalwala.github.io/resume.pdf
+- GitHub: https://github.com/qusai-Kagalwala
+- LinkedIn: https://www.linkedin.com/in/qusai-kagalwala/

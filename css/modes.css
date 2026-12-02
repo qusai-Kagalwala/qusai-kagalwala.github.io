@@ -650,3 +650,18 @@ html[data-mode=pro] .caps-grid{
 }
 .facts small{line-height:1.4}
 html[data-mode=pro] #top .split{grid-template-columns:1fr}
+
+/* ---------- polish: how-it-works list, tag contrast, picker micro-interactions, scroll lock ---------- */
+.howto{list-style:none;counter-reset:s;display:grid;gap:12px;margin:20px 0 22px;padding:0;max-width:52ch}
+.howto li{counter-increment:s;position:relative;padding-left:38px;font-size:15px;line-height:1.5;color:var(--mute)}
+.howto li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font:600 13px var(--sans)}
+.howto b{color:var(--ink);font-weight:600}
+.tag{font-size:12.5px;color:var(--ink);opacity:.78;border-color:currentColor}
+html.choosing,html.choosing body{overflow:hidden;overscroll-behavior:none}
+#chooser{overscroll-behavior:contain}
+@keyframes boatbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+#chooser .opt-voyage .opt-svg{animation:boatbob 3.4s ease-in-out infinite;transform-origin:50% 80%}
+#chooser .opt-foot em{display:inline-block;transition:transform .22s ease}
+#chooser .opt:hover .opt-foot em,#chooser .opt:focus-visible .opt-foot em{transform:translateX(6px)}
+@media (prefers-reduced-motion:reduce){#chooser .opt-voyage .opt-svg{animation:none}#chooser .opt-foot em{transition:none}}
+html[data-mode=voyage] body{overflow-x:clip}

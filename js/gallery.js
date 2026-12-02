@@ -17,7 +17,7 @@
        <div class="g-plaque"><b>Study ${pad(i + 1)} / 40</b>${FAN.has(p) ? 'Fan-art tribute' : 'Original sketchbook study'}<br><em>Qusai Kagalwala${i === 0 ? ' · earliest piece' : i === 39 ? ' · latest piece' : ''}</em></div>`),
     `<div class="g-text"><p class="k">End of the wall</p><h2>Software &amp; <i>Code.</i></h2>
        <p>When back at the keyboard, I build web applications, desktop utilities, and practical AI integrations. Select how you'd like to explore:</p>
-       <div class="acts"><button class="btn fill" data-go="pro">See technical work</button><button class="btn" data-go="voyage">Take the voyage</button><a class="btn" href="mailto:qusai.kagalwala53@gmail.com">Write to me</a></div></div>`,
+       <div class="acts"><button class="btn fill" data-go="pro">Professional</button><button class="btn" data-go="voyage">The Voyage</button><a class="btn" href="mailto:qusai.kagalwala53@gmail.com">Write to me</a></div></div>`,
   ];
   const N = bays.length;
 
