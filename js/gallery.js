@@ -11,12 +11,12 @@
   const FAN = new Set([4, 16, 18, 22, 31]);          // tributes to other people's characters
   const bays = [
     `<div class="g-text"><p class="k">Qusai Kagalwala · Visual Craft</p><h2>The <i>Sketchbook</i></h2>
-       <p>Original hand-drawn studies in ink, marker and pencil. Drawing away from the screen clears creative block and develops my eye for visuals, composition, and craft.</p>
+       <p>Thirty-five original drawings and five labelled fan-art studies in ink, marker and pencil. Drawing away from the screen clears creative block and develops my eye for visuals, composition, and craft.</p>
        <p class="hint">walk this way →</p></div>`,
-    ...PAGES.map((p, i) => `<figure class="g-frame"><img data-src="art/${pad(p)}.jpg" alt="Sketchbook study ${pad(i + 1)} of 40" decoding="async" draggable="false"></figure>
-       <div class="g-plaque"><b>Study ${pad(i + 1)} / 40</b>Original sketchbook study${FAN.has(p) ? ' · fan art' : ''}<br><em>Qusai Kagalwala${i === 0 ? ' · earliest piece' : i === 39 ? ' · latest piece' : ''}</em></div>`),
-    `<div class="g-text"><p class="k">End of the wall</p><h2>Engineering &amp; <i>Code.</i></h2>
-       <p>When back at the keyboard, I build full-stack web systems, desktop utilities, and practical AI tools. Select how you'd like to explore:</p>
+    ...PAGES.map((p, i) => `<figure class="g-frame"><img data-src="art/${pad(p)}.webp" alt="Sketchbook study ${pad(i + 1)} of 40${FAN.has(p) ? ' (fan-art tribute)' : ''}" decoding="async" draggable="false"></figure>
+       <div class="g-plaque"><b>Study ${pad(i + 1)} / 40</b>${FAN.has(p) ? 'Fan-art tribute' : 'Original sketchbook study'}<br><em>Qusai Kagalwala${i === 0 ? ' · earliest piece' : i === 39 ? ' · latest piece' : ''}</em></div>`),
+    `<div class="g-text"><p class="k">End of the wall</p><h2>Software &amp; <i>Code.</i></h2>
+       <p>When back at the keyboard, I build web applications, desktop utilities, and practical AI integrations. Select how you'd like to explore:</p>
        <div class="acts"><button class="btn fill" data-go="pro">See technical work</button><button class="btn" data-go="voyage">Take the voyage</button><a class="btn" href="mailto:qusai.kagalwala53@gmail.com">Write to me</a></div></div>`,
   ];
   const N = bays.length;

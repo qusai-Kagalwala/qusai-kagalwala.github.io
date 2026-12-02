@@ -61,7 +61,8 @@ html.loading{overflow:hidden}
 @keyframes fronds{50%{transform:rotate(3deg)}}
 
 /* the stick figure peeks out from behind the trunk, then waves */
-.fig{transform:translateX(-32px);transition:transform .7s cubic-bezier(.3,1.4,.5,1);cursor:pointer;outline:none}
+.fig{transform:translateX(-32px);transition:transform .7s cubic-bezier(.3,1.4,.5,1);cursor:pointer}
+.fig:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:12px}
 .fig.peek{transform:none}
 .fig .arm{transform-box:fill-box;transform-origin:0% 100%}
 .fig.peek .arm{animation:wave .45s ease-in-out 4 alternate .5s}

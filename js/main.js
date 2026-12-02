@@ -186,10 +186,12 @@
   /* ---------- toggle extra toolkit disciplines in Pro mode ---------- */
   const discBtn = document.getElementById('moreDiscBtn');
   const builtList = document.querySelector('ol.built');
-  if (discBtn && builtList) {
+    if (discBtn && builtList) {
+    discBtn.setAttribute('aria-expanded', 'false');
     discBtn.addEventListener('click', () => {
       const open = builtList.classList.toggle('expanded');
-      discBtn.innerHTML = open ? 'Show core 8 disciplines ↑' : 'View all 12 disciplines +';
+      discBtn.setAttribute('aria-expanded', String(open));
+      discBtn.innerHTML = open ? 'Show top 6 disciplines ↑' : 'View all 12 disciplines +';
     });
   }
 
@@ -198,18 +200,61 @@
   const setMenu = o => { body.classList.toggle('menu', o); body.classList.toggle('lock', o); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); };
   mb.onclick = () => setMenu(!body.classList.contains('menu'));
   navLinks.forEach(a => a.addEventListener('click', () => setMenu(false)));
-  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && body.classList.contains('menu')) {
+      setMenu(false);
+      mb.focus({ preventScroll: true });
+    }
+  });
 
-  /* ---------- hover to peek at certificates (tap on phones) ---------- */
+  /* ---------- hover to peek at certificates (tap/keyboard on all devices, lazy on interaction) ---------- */
   const peek = document.getElementById('peek'), peekImg = peek.querySelector('img');
   let px = 0, py = 0, tx = 0, ty = 0, showing = false;
   document.querySelectorAll('.peekable .row[data-img]').forEach(r => {
     const name = r.querySelector('h3').textContent;
-    const inline = document.createElement('img'); inline.className = 'peek-inline'; inline.alt = name + ' certificate'; inline.loading = 'lazy'; r.appendChild(inline);
+    const inline = document.createElement('img'); inline.className = 'peek-inline'; inline.alt = name + ' certificate'; inline.loading = 'lazy'; inline.decoding = 'async'; r.appendChild(inline);
+    r.tabIndex = 0;
+    r.setAttribute('role', 'button');
+    r.setAttribute('aria-expanded', 'false');
+    const closeCert = (row = r) => {
+      row.classList.remove('open');
+      row.setAttribute('aria-expanded', 'false');
+      showing = false;
+      peek.classList.remove('on');
+    };
+    const toggleCert = (fromKb = false) => {
+      if (!inline.src) inline.src = r.dataset.img;
+      const open = r.classList.toggle('open');
+      r.setAttribute('aria-expanded', String(open));
+      if (fromKb && matchMedia('(hover:hover)').matches && innerWidth > 720) {
+        if (open) {
+          document.querySelectorAll('.peekable .row.open').forEach(o => { if (o !== r) { o.classList.remove('open'); o.setAttribute('aria-expanded', 'false'); } });
+          peekImg.src = r.dataset.img;
+          peekImg.alt = inline.alt;
+          const rect = r.getBoundingClientRect();
+          px = tx = Math.min(innerWidth - 400, rect.left + Math.min(rect.width * 0.55, 360));
+          py = ty = Math.max(80, Math.min(innerHeight - 160, rect.top + rect.height / 2));
+          showing = true;
+          peek.classList.add('on');
+        } else {
+          showing = false;
+          peek.classList.remove('on');
+        }
+      }
+    };
     r.addEventListener('mouseenter', e => { peekImg.src = r.dataset.img; peekImg.alt = inline.alt; showing = true; peek.classList.add('on'); px = tx = e.clientX; py = ty = e.clientY; });
     r.addEventListener('mouseleave', () => { showing = false; peek.classList.remove('on'); });
-    r.addEventListener('click', () => { if (!inline.src) inline.src = r.dataset.img; r.classList.toggle('open'); });
-    if (MODE !== 'gallery') (window.requestIdleCallback || setTimeout)(() => { new Image().src = r.dataset.img; });
+    r.addEventListener('click', () => toggleCert(false));
+    r.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleCert(true); }
+      else if (e.key === 'Escape' && (r.classList.contains('open') || showing)) {
+        closeCert(r);
+        r.focus({ preventScroll: true });
+      }
+    });
+    r.addEventListener('blur', () => {
+      if (r.classList.contains('open') && matchMedia('(hover:hover)').matches && innerWidth > 720) closeCert(r);
+    });
   });
   addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
   (function follow(){
@@ -248,10 +293,12 @@
   /* ---------- project cards open and close smoothly ---------- */
   document.querySelectorAll('.proj details').forEach(d => {
     const sum = d.querySelector('summary'), panel = d.querySelector('.pdetail'); let a = null;
+    sum.setAttribute('aria-expanded', String(d.open));
     sum.addEventListener('click', e => {
       e.preventDefault(); if (a) a.cancel();
       const opening = !d.classList.contains('is-open');
       d.classList.toggle('is-open', opening);
+      sum.setAttribute('aria-expanded', String(opening));
       if (reduce) { d.open = opening; return; }
       if (opening) { d.open = true; const h = panel.offsetHeight, pb = getComputedStyle(panel).paddingBottom;
         a = panel.animate([{height: '0px', paddingBottom: '0px', opacity: 0}, {height: h + 'px', paddingBottom: pb, opacity: 1}], {duration: 520, easing: 'cubic-bezier(.22,.9,.24,1)'}); }
@@ -266,7 +313,7 @@
   document.querySelectorAll('.filters button').forEach(btn => btn.addEventListener('click', () => {
     document.querySelectorAll('.filters button').forEach(b => b.classList.toggle('on', b === btn));
     const f = btn.dataset.f, list = document.querySelector('.certs');
-    if (!list.style.minHeight) list.style.minHeight = list.offsetHeight + 'px';   // keep the page from jumping
+    if (innerWidth > 720 && !list.style.minHeight) list.style.minHeight = list.offsetHeight + 'px';   // keep desktop page from jumping
     document.querySelectorAll('.certs .row').forEach(r => r.classList.toggle('hide', f !== 'all' && !(r.dataset.cat || '').split(' ').includes(f)));
   }));
   document.querySelectorAll('.filters button').forEach(btn => { const rows = [...document.querySelectorAll('.certs .row')];

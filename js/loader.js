@@ -1,4 +1,4 @@
-// Intentional Creative Asset Loader: Tracks exact site resources (fonts, images, SVGs, previews)
+// Intentional Creative Asset Loader: Tracks only the critical resources visible on initial view
 (() => {
   const loader = document.getElementById('loader');
   if (!loader) return;
@@ -14,17 +14,16 @@
   let currentProgress = 0;
   let finished = false;
 
+  const mode = document.documentElement.dataset.mode || 'pro';
   const CRITICAL_ASSETS = [
     { type: 'font', name: 'Instrument Serif' },
-    { type: 'font', name: 'Caveat' },
-    { type: 'img', src: 'art/40.jpg' },
-    { type: 'img', src: 'art/20.jpg' },
-    { type: 'img', src: 'art/10.jpg' },
-    { type: 'img', src: 'favicon.svg' },
-    { type: 'video', src: 'media/preview-pro.mp4' },
-    { type: 'video', src: 'media/preview-voyage.mp4' },
-    { type: 'video', src: 'media/preview-gallery.mp4' }
+    { type: 'font', name: 'Inter' },
+    { type: 'img', src: 'favicon.svg' }
   ];
+  // Only check the hero sketch when actually loading Voyage mode
+  if (mode === 'voyage' && !document.documentElement.classList.contains('choosing')) {
+    CRITICAL_ASSETS.push({ type: 'img', src: 'art/40.webp' });
+  }
 
   const total = CRITICAL_ASSETS.length;
 
@@ -35,15 +34,9 @@
     if (arcEl) arcEl.style.strokeDashoffset = (circumference - (circumference * val / 100)).toFixed(2);
 
     if (statusEl) {
-      if (val < 25) {
-        statusEl.textContent = 'Calibrating typography & symbols...';
-      } else if (val < 60) {
-        statusEl.textContent = 'Tracing 3D polyhedron & vector routes...';
-      } else if (val < 90) {
-        statusEl.textContent = 'Buffering field sketches & preview reels...';
-      } else {
-        statusEl.textContent = 'Ready to explore.';
-      }
+      if (val < 35) statusEl.textContent = 'Calibrating typography & layout...';
+      else if (val < 85) statusEl.textContent = 'Preparing workspace...';
+      else statusEl.textContent = 'Ready to explore.';
     }
   }
 
@@ -62,14 +55,13 @@
     setTimeout(() => {
       loader.classList.add('done');
       window.dispatchEvent(new CustomEvent('site:assets-ready'));
-      setTimeout(() => loader.remove(), 600);
-    }, 280);
+      setTimeout(() => loader.remove(), 450);
+    }, 180);
   }
 
-  // Smooth lerp loop for the progress bar
   function tick() {
     if (currentProgress < targetProgress) {
-      currentProgress += (targetProgress - currentProgress) * 0.18 + 0.6;
+      currentProgress += (targetProgress - currentProgress) * 0.24 + 1.2;
       if (currentProgress >= targetProgress) currentProgress = targetProgress;
       updateDisplay(currentProgress);
     }
@@ -81,17 +73,12 @@
   }
   tick();
 
-  // 1. Check fonts
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => {
-      step();
-      step();
-    }).catch(() => { step(); step(); });
+    document.fonts.ready.then(() => { step(); step(); }).catch(() => { step(); step(); });
   } else {
     step(); step();
   }
 
-  // 2. Preload critical images
   CRITICAL_ASSETS.filter(a => a.type === 'img').forEach(item => {
     const img = new Image();
     img.onload = () => step();
@@ -99,15 +86,5 @@
     img.src = item.src;
   });
 
-  // 3. Preload video preview buffers via byte-range fetch
-  CRITICAL_ASSETS.filter(a => a.type === 'video').forEach(item => {
-    fetch(item.src, { method: 'GET', headers: { Range: 'bytes=0-65536' } })
-      .then(() => step())
-      .catch(() => step());
-  });
-
-  // Hard safety timeout: max 2.2s so user is never trapped even on slow network
-  setTimeout(() => {
-    if (!finished) finish();
-  }, 2200);
+  setTimeout(() => { if (!finished) finish(); }, 1100);
 })();

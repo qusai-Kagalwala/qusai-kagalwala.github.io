@@ -73,8 +73,8 @@
       if (atBottom && r.top < vh) {
         prog = 1;
       } else {
-        const start = isPro ? vh * 0.94 : vh * 0.90;
-        const end = isPro ? vh * 0.56 : vh * 0.36;
+        const start = vh * 0.96;
+        const end = isPro ? vh * 0.72 : vh * 0.64;
         prog = Math.max(0, Math.min(1, (start - r.top) / (start - end)));
       }
       const litCount = Math.floor(prog * n) - 1;

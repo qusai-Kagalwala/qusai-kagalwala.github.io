@@ -7,8 +7,8 @@
   if (!wrap || !book) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const N = 40, LAND = new Set([12, 26, 32, 34, 36, 37]), pad = n => String(n).padStart(2, '0');
-  const src = n => `art/${pad(n)}${LAND.has(n) ? '-book' : ''}.jpg`;
+  const N = 40, LAND = new Set([12, 26, 32, 34, 36, 37]), FAN = new Set([4, 16, 18, 22, 31]), pad = n => String(n).padStart(2, '0');
+  const src = n => `art/${pad(n)}${LAND.has(n) ? '-book' : ''}.webp`;
   const baseImg = book.querySelector('.base img'), cast = book.querySelector('.cast'), leaf = book.querySelector('.leaf');
   const pn = document.getElementById('pn'), reel = document.getElementById('reel');
   const STRIPS = 14, CURL = 2.2;               // strips per page; degrees of bend between neighbouring strips at the peak
@@ -28,12 +28,12 @@
   for (let r = 0; r < 2; r++) for (let n = 1; n <= N; n++) {
     const b = document.createElement('button'); b.setAttribute('aria-label', 'Go to page ' + n);
     if (r) { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); }
-    b.innerHTML = `<img src="art/t/${pad(n)}.jpg" alt="" loading="lazy">`; b.onclick = () => go(n); reel.appendChild(b); thumbs.push([n, b]);
+    b.innerHTML = `<img src="art/t/${pad(n)}.webp" alt="" loading="lazy">`; b.onclick = () => go(n); reel.appendChild(b); thumbs.push([n, b]);
   }
 
   /* ---------- resting state ---------- */
   function paint() {
-    baseImg.src = src(page); baseImg.alt = `Sketchbook page ${page} of ${N}`;
+    baseImg.src = src(page); baseImg.alt = `Sketchbook page ${page} of ${N}${FAN.has(page) ? ' (fan-art tribute)' : ''}`;
     pn.textContent = pad(page); thumbs.forEach(([n, b]) => b.classList.toggle('on', n === page));
     wrap.classList.toggle('land', LAND.has(page)); wrap.classList.add('loaded');
     book.style.setProperty('--below', ((N - page) * 0.42).toFixed(1));   // pages still to come, thick edge underneath

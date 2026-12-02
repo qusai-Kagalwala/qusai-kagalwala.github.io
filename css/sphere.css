@@ -36,8 +36,8 @@
 .otile svg:not(.shape){width:calc(var(--a)*.24);height:calc(var(--a)*.24);fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:stroke .8s}
 .otile b{display:block;font-family:var(--serif);font-weight:400;font-size:calc(var(--a)*.15);line-height:1.1;letter-spacing:-.005em;overflow-wrap:anywhere}
 .otile.pent b{font-size:calc(var(--a)*.155)}
-.otile:hover .shape polygon,.otile:focus-visible .shape polygon{fill:color-mix(in srgb,var(--accent) 30%,var(--bg))}
-.otile:focus-visible{outline:none}
+.otile:hover .shape polygon,.otile:focus-visible .shape polygon{fill:color-mix(in srgb,var(--accent) 30%,var(--bg));stroke:var(--accent);stroke-width:3}
+.otile:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:12px}
 .otile.sel{--lift:46px;--sc:1.06}
 .otile.sel .shape polygon{fill:color-mix(in srgb,var(--accent) 36%,var(--bg));stroke:var(--accent)}
 

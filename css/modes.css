@@ -13,7 +13,7 @@ nav .modes{display:none}
 @media (max-width:860px) and (min-width:721px){header .modes button{padding:0 8px;font-size:12px}}
 @media (max-width:720px){
   header>.modes{display:inline-flex;padding:2px;gap:2px;border-radius:99px;background:color-mix(in srgb,var(--bg) 90%,var(--ink) 10%);box-shadow:0 1px 3px rgba(0,0,0,.08);transition:opacity .2s ease}
-  header>.modes button{height:25px;padding:0 8px;font-size:11px;font-weight:600}
+  header>.modes button{height:26px;padding:0 9px;font-size:12px;font-weight:600}
   body.menu header>.modes{display:none!important}
   nav .modes{display:flex;width:100%;max-width:320px;margin:28px 0 10px;align-self:flex-start;padding:4px;gap:3px;border-radius:14px;background:color-mix(in srgb,var(--bg) 84%,var(--ink) 16%);opacity:0;transform:translateY(12px);transition:opacity .4s .45s,transform .4s .45s cubic-bezier(.2,.8,.2,1)}
   body.menu nav .modes{opacity:1;transform:none}
@@ -42,7 +42,7 @@ html[data-mode=gallery] .g-hud .modes{
 html[data-mode=gallery] .g-hud .modes button{
   height:26px;
   padding:0 11px;
-  font-size:11.5px;
+  font-size:12px;
   color:rgba(239,232,218,.65);
 }
 html[data-mode=gallery] .g-hud .modes button:hover{
@@ -80,18 +80,18 @@ html.choosing{overflow:hidden}
 .opt-gallery:hover .opt-svg{color:#e2b17a}
 
 .opt-head b{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1;display:block;color:#f3eee3}
-.opt-sub{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:rgba(243,238,227,.55);margin-top:4px}
+.opt-sub{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:rgba(243,238,227,.62);margin-top:4px}
 .opt-desc{font-size:14.5px;line-height:1.55;color:rgba(243,238,227,.75);margin-top:2px}
 
 .opt-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px;border-top:1px solid rgba(243,238,227,.1)}
-.opt-foot em{font-style:normal;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#f2b01e;font-weight:600}
+.opt-foot em{font-style:normal;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#f2b01e;font-weight:600}
 .opt-hint{font-size:12px;font-weight:600;color:rgba(243,238,227,.6);display:inline-flex;align-items:center;gap:4px;transition:color .2s,transform .2s}
 .opt:hover .opt-hint{color:#f2b01e;transform:translateY(-2px)}
 
-.opt-ribbon{position:absolute;top:12px;right:12px;z-index:5;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#f2b01e;color:#13213f;padding:3px 9px;border-radius:99px;box-shadow:0 2px 8px rgba(242,176,30,.45)}
+.opt-ribbon{position:absolute;top:12px;right:12px;z-index:5;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#f2b01e;color:#13213f;padding:3px 9px;border-radius:99px;box-shadow:0 2px 8px rgba(242,176,30,.45)}
 
 #chooser small{margin-top:28px;font-size:13px;color:rgba(243,238,227,.55);position:relative;z-index:2;text-align:center}
-#chooser small kbd{display:inline-block;padding:2px 7px;font-family:var(--sans);font-weight:600;font-size:11px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:4px;color:#fff;margin:0 2px}
+#chooser small kbd{display:inline-block;padding:2px 7px;font-family:var(--sans);font-weight:600;font-size:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:4px;color:#fff;margin:0 2px}
 
 /* ---------- floating video peek popover (minimal frame) ---------- */
 #chooser-peek{
@@ -107,7 +107,7 @@ html.choosing{overflow:hidden}
 #chooser-peek video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:2;background:#080f1d}
 #chooser-peek .cp-cap{
   position:absolute;left:7px;bottom:7px;z-index:3;
-  font:600 10px var(--sans);letter-spacing:.04em;color:#f3eee3;
+  font:600 12px var(--sans);letter-spacing:.03em;color:#f3eee3;
   background:rgba(7,12,24,.72);border:1px solid rgba(243,238,227,.14);backdrop-filter:blur(6px);
   padding:2px 8px;border-radius:99px;
 }
@@ -147,7 +147,7 @@ html[data-mode=pro] h2 i{font-style:normal;color:inherit}
 html[data-mode=pro] .lede{max-width:64ch}
 html[data-mode=pro] .label{margin-bottom:18px}
 html[data-mode=pro] .btn{border-radius:10px}
-html[data-mode=pro] .pcols h4,html[data-mode=pro] .built em{font:600 11.5px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+html[data-mode=pro] .pcols h4,html[data-mode=pro] .built em{font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase}
 html[data-mode=pro] .pcols h4{margin-bottom:10px}
 html[data-mode=pro] .facts{margin:40px 0 44px}
 html[data-mode=pro] .odo{font-family:var(--sans);font-weight:600;letter-spacing:-.04em;font-size:clamp(38px,4.2vw,52px)}
@@ -168,6 +168,7 @@ html[data-mode=pro] .eyebrow .pill{color:#fff}
 .prokpis span{font-size:13px;color:var(--mute)}
 @media (max-width:720px){
   html[data-mode=pro] .wrap{padding-left:20px}
+  html[data-mode=pro] section{padding:52px 0}
   html[data-mode=pro] #top{padding:120px 0 64px}
   .prokpis{grid-template-columns:1fr 1fr;gap:16px 20px}
   html[data-mode=pro] header{
@@ -429,12 +430,12 @@ html.choosing #game{z-index:320}
 
 #chooser .opt-svg{width:42px;height:42px;margin-bottom:2px}
 #chooser .opt-head b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1;display:block;color:#f3eee3}
-#chooser .opt-sub{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#f2b01e;margin-top:4px;font-weight:600}
+#chooser .opt-sub{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:#f2b01e;margin-top:4px;font-weight:600}
 #chooser .opt-desc{font-size:13.5px;line-height:1.6;color:rgba(243,238,227,.75);margin-top:4px;flex:1}
 
 #chooser .opt-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid rgba(243,238,227,.1)}
 #chooser .opt-foot em{font-style:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#f2b01e;font-weight:700}
-#chooser .opt-hint{font-size:11.5px;font-weight:600;color:rgba(243,238,227,.5);display:inline-flex;align-items:center;gap:3px;transition:color .2s}
+#chooser .opt-hint{font-size:12px;font-weight:600;color:rgba(243,238,227,.55);display:inline-flex;align-items:center;gap:3px;transition:color .2s}
 #chooser .opt:hover .opt-hint{color:#f3eee3}
 
 /* Footer, Quick Social Links & Game button */
@@ -468,8 +469,8 @@ html.choosing #game{z-index:320}
   #chooser .opt-svg{width:28px;height:28px;margin-bottom:0}
   #chooser .opt-body{min-width:0}
   #chooser .opt-head b{font-size:17px}
-  #chooser .opt-sub{font-size:10px;margin-top:1px}
-  #chooser .opt-desc{font-size:11.5px;line-height:1.32;margin-top:2px}
+  #chooser .opt-sub{font-size:12px;margin-top:1px}
+  #chooser .opt-desc{font-size:12px;line-height:1.32;margin-top:2px}
   #chooser .opt-foot{margin-top:0;padding-top:0;border-top:0;display:flex;align-items:center}
   #chooser .opt-foot em{font-size:12.5px}
   #chooser .opt-hint{display:none}
@@ -477,8 +478,8 @@ html.choosing #game{z-index:320}
   #chooser .c-foot small{display:none}
   #chooser .c-actions{gap:8px}
   #chooser .c-links{padding:3px 6px;gap:4px}
-  #chooser .c-links a{font-size:11px;padding:3px 8px}
-  #chooser .chooser-play{padding:6px 14px;font-size:11.5px;gap:6px}
+  #chooser .c-links a{font-size:12px;padding:3px 8px}
+  #chooser .chooser-play{padding:6px 14px;font-size:12px;gap:6px}
   #chooser .chooser-play svg{width:16px;height:16px}
 }
 @media (max-height:680px){
@@ -487,7 +488,7 @@ html.choosing #game{z-index:320}
 }
 
 /* ---------- Professional: lighter character scrub so scanning stays effortless ---------- */
-html[data-mode=pro] .lede.scrub .ch{opacity:.68;color:var(--mute)}
+html[data-mode=pro] .lede.scrub .ch{opacity:.78;color:var(--mute)}
 html[data-mode=pro] .lede.scrub .ch.lit{opacity:1;color:var(--ink)}
 
 /* ---------- Professional: elevated "Core engineering strengths" card ---------- */
@@ -501,8 +502,8 @@ html[data-mode=pro] .lede.scrub .ch.lit{opacity:1;color:var(--ink)}
 .helpcard-header{margin-bottom:18px}
 .help-badge{
   display:inline-block;
-  font:700 11px var(--sans);
-  letter-spacing:.12em;
+  font:700 12px var(--sans);
+  letter-spacing:.1em;
   text-transform:uppercase;
   color:var(--accent);
   background:color-mix(in srgb,var(--accent) 12%,transparent);
@@ -578,7 +579,7 @@ html[data-mode=pro] .lede.scrub .ch.lit{opacity:1;color:var(--ink)}
   border-top:1px solid rgba(255,255,255,.06);
 }
 .help-tags span{
-  font:600 11px var(--sans);
+  font:600 12px var(--sans);
   color:var(--ink);
   background:rgba(255,255,255,.06);
   border:1px solid rgba(255,255,255,.08);
@@ -597,7 +598,7 @@ html[data-mode=pro] .built b{
   white-space:nowrap;
   color:var(--ink);
 }
-html[data-mode=pro] ol.built:not(.expanded) li:nth-child(n+9){display:none}
+html[data-mode=pro] ol.built:not(.expanded) li:nth-child(n+7){display:none}
 .more-disc-btn{
   margin-top:14px;
   background:rgba(255,255,255,.04);
@@ -634,7 +635,7 @@ html[data-mode=pro] .caps-grid{
   padding:16px 18px;
 }
 .caps-group h4{
-  font:700 11.5px var(--sans);
+  font:700 12px var(--sans);
   letter-spacing:.1em;
   text-transform:uppercase;
   color:var(--accent);

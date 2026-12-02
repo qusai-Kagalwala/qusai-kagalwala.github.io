@@ -26,7 +26,8 @@ a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%;height:auto}
 ::selection{background:var(--accent);color:#13213f}
 button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+:focus-visible,summary:focus-visible,.peekable .row[data-img]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+summary:focus-visible,.peekable .row[data-img]:focus-visible{border-radius:6px}
 
 /* ---- route, vessel, splash ---- */
 #route,#route2{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible;will-change:transform}
@@ -80,7 +81,7 @@ h2 i{color:var(--accent);transition:color .8s}
 .lede strong{color:inherit;font-weight:600}
 .lede .wd{display:inline;white-space:nowrap}
 .lede .ch{display:inline;color:var(--mute);transition:opacity .16s ease,color .22s ease;will-change:opacity,color}
-.lede.scrub .ch{opacity:.32}
+.lede.scrub .ch{opacity:.52}
 .lede.scrub .ch.lit{opacity:1;color:var(--ink)}
 .lede.scrub strong .ch.lit{font-weight:700;color:var(--ink)}
 #top .lede.scrub .ch{opacity:1;color:var(--ink)}
@@ -143,7 +144,7 @@ h1 em{color:var(--accent);transition:color .8s}
 .row .meta{font-size:12.5px;color:var(--mute);text-align:right;white-space:nowrap}
 .win-tag{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-top:3px;letter-spacing:0}
 .awards-rows .row{padding:12px 0}
-.tag{display:inline-block;font:500 10.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:2px 8px;margin-left:12px;vertical-align:middle}
+.tag{display:inline-block;font:500 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:2px 8px;margin-left:12px;vertical-align:middle}
 .roles .row{grid-template-columns:1fr auto;padding:15px 0}
 .roles .row h3{font:500 15.5px/1.4 var(--sans)}
 .roles .row p{font-size:14px;margin:0}
@@ -272,7 +273,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   nav .menu-foot a{display:inline;font:inherit;opacity:1;transform:none;color:var(--ink);border-bottom:1px solid var(--line);padding:0;word-break:break-all}
   body.menu nav .menu-foot{opacity:1}
   #boat{width:40px;height:35px}#boat[data-stage="1"]{width:50px;height:43px}#boat[data-stage="2"]{width:62px;height:52px}
-  section{padding:84px 0;min-height:auto}
+  section{padding:56px 0;min-height:auto}
   #top{min-height:auto;padding-top:120px}
   .split,.split.rev{grid-template-columns:1fr;gap:40px}
   .piece,.split.rev .piece,#top .piece{justify-self:start;max-width:280px}
@@ -365,9 +366,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .btn.ico svg{width:17px;height:17px}
 
 @media (max-width:720px){
-  .proj summary{grid-template-columns:1fr auto;gap:12px;padding:20px 10px;margin:0 -10px}
+  .proj summary{grid-template-columns:1fr;gap:12px;padding:20px 10px;margin:0 -10px}
   .proj .n{display:none}
-  .more-btn{padding:5px 12px;font-size:11.5px;gap:6px}
+  .more-btn{justify-self:start;padding:6px 14px;font-size:12px;gap:8px;margin-top:2px}
   .more-btn b{width:18px;height:18px;font-size:12px}
   .pdetail{padding:0 10px 24px}
   .pcols{grid-template-columns:1fr;gap:18px}
@@ -388,7 +389,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .shot{position:relative}
 .dots button{width:8px;height:8px;padding:0;border-radius:50%;border:0;background:rgba(19,33,63,.3);cursor:pointer;transition:all .25s}
 .dots button.on{background:#13213f;width:20px;border-radius:4px}
-@media (max-width:720px){.dots{display:none}.slides figcaption{font-size:11.5px}}
+@media (max-width:720px){.dots{display:none}.slides figcaption{font-size:12px}}
 
 /* ---- skeleton loading & progressive image fade ---- */
 @keyframes skeleton-shimmer {

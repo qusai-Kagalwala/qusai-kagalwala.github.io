@@ -31,12 +31,25 @@
   });
 
   // Clicking "qusai." logo opens the role/mode picker
+  let lastChooserOpener = null;
   document.querySelectorAll('.mark').forEach(el => {
     el.addEventListener('click', e => {
       e.preventDefault();
+      lastChooserOpener = el;
       openChooser();
     });
   });
+
+  function closeChooser(c) {
+    root.classList.remove('choosing');
+    c.remove();
+    if (lastChooserOpener && document.body.contains(lastChooserOpener)) {
+      lastChooserOpener.focus({ preventScroll: true });
+    } else {
+      const m = document.querySelector('header .mark, main a, main button');
+      if (m) m.focus({ preventScroll: true });
+    }
+  }
 
   function initChooser(c) {
     c.addEventListener('click', e => {
@@ -45,8 +58,7 @@
       const b = e.target.closest('.opt');
       if (b) setMode(b.dataset.m);
       if (e.target.closest('.chooser-close')) {
-        root.classList.remove('choosing');
-        c.remove();
+        closeChooser(c);
       }
     });
 
@@ -123,8 +135,7 @@
       if (!root.classList.contains('choosing') || root.classList.contains('gaming')) return;   // the game has its own Esc
       const k = e.key.toLowerCase();
       if (k === 'escape') {
-        root.classList.remove('choosing');
-        c.remove();
+        closeChooser(c);
       } else if (k === '1' || k === 'p') setMode('pro');
       else if (k === '2' || k === 'v') setMode('voyage');
       else if (k === '3' || k === 'g') setMode('gallery');
@@ -217,7 +228,7 @@
       <div id="chooser-peek" aria-hidden="true">
         <div class="cp-frame">
           <div class="cp-media">
-            <video muted loop playsinline></video>
+            <video muted loop playsinline preload="none"></video>
             <span class="cp-cap">Preview</span>
           </div>
         </div>
