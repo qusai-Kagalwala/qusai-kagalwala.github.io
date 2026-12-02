@@ -665,3 +665,4 @@ html.choosing,html.choosing body{overflow:hidden;overscroll-behavior:none}
 #chooser .opt:hover .opt-foot em,#chooser .opt:focus-visible .opt-foot em{transform:translateX(6px)}
 @media (prefers-reduced-motion:reduce){#chooser .opt-voyage .opt-svg{animation:none}#chooser .opt-foot em{transition:none}}
 html[data-mode=voyage] body{overflow-x:clip}
+html[data-mode=voyage],html[data-mode=voyage] body{overflow-x:hidden}
