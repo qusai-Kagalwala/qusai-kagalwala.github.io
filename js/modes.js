@@ -32,6 +32,7 @@
 
   // Clicking "qusai." logo opens the role/mode picker
   let lastChooserOpener = null;
+  let chooserAbort = null;
   document.querySelectorAll('.mark').forEach(el => {
     el.addEventListener('click', e => {
       e.preventDefault();
@@ -41,6 +42,7 @@
   });
 
   function closeChooser(c) {
+    if (chooserAbort) { chooserAbort.abort(); chooserAbort = null; }
     root.classList.remove('choosing');
     c.remove();
     if (lastChooserOpener && document.body.contains(lastChooserOpener)) {
@@ -52,6 +54,10 @@
   }
 
   function initChooser(c) {
+    if (chooserAbort) chooserAbort.abort();
+    chooserAbort = new AbortController();
+    const { signal } = chooserAbort;
+
     c.addEventListener('click', e => {
       const play = e.target.closest('.chooser-play');
       if (play) { if (window.__playGame) window.__playGame(play); return; }
@@ -66,7 +72,7 @@
     const cPeek = c.querySelector('#chooser-peek');
     const cpVideo = cPeek.querySelector('video');
     const cpCap = cPeek.querySelector('.cp-cap');
-    let cpx = 0, cpy = 0, ctx = 0, cty = 0, cShowing = false;
+    let cpx = 0, cpy = 0, ctx = 0, cty = 0, cShowing = false, cRaf = 0;
     const LOOP_SECONDS = 5.0; // Snappy 5-second trimmed loop
 
     // Seamless 5-second loop constraint
@@ -76,6 +82,20 @@
         cpVideo.play().catch(() => {});
       }
     });
+
+    function cFollow(){
+      if (!cShowing || !c.isConnected) { cRaf = 0; return; }
+      cpx += (ctx - cpx) * 0.25;
+      cpy += (cty - cpy) * 0.25;
+      const w = cPeek.offsetWidth || 370, h = cPeek.offsetHeight || 232;
+      let x = cpx - w / 2;
+      let y = cpy - h - 18;
+      if (y < 16) y = cpy + 22;
+      if (x < 16) x = 16;
+      if (x + w > window.innerWidth - 16) x = window.innerWidth - w - 16;
+      cPeek.style.transform = `translate(${x}px,${y}px) rotate(${(ctx - cpx) * 0.02}deg)`;
+      cRaf = requestAnimationFrame(cFollow);
+    }
 
     c.querySelectorAll('.opt').forEach(opt => {
       opt.addEventListener('mouseenter', e => {
@@ -98,11 +118,13 @@
         cPeek.classList.add('on');
         cpx = ctx = e.clientX;
         cpy = cty = e.clientY;
+        if (!cRaf) cRaf = requestAnimationFrame(cFollow);
       });
 
       opt.addEventListener('mouseleave', () => {
         cShowing = false;
         cPeek.classList.remove('on');
+        if (cRaf) { cancelAnimationFrame(cRaf); cRaf = 0; }
         try {
           cpVideo.pause();
           cpVideo.currentTime = 0;
@@ -110,25 +132,16 @@
       });
     });
 
+    signal.addEventListener('abort', () => {
+      cShowing = false;
+      if (cRaf) { cancelAnimationFrame(cRaf); cRaf = 0; }
+      try { cpVideo.pause(); } catch (e) {}
+    });
+
     window.addEventListener('mousemove', e => {
       ctx = e.clientX;
       cty = e.clientY;
-    });
-
-    (function cFollow(){
-      if (cShowing) {
-        cpx += (ctx - cpx) * 0.25;
-        cpy += (cty - cpy) * 0.25;
-        const w = cPeek.offsetWidth || 370, h = cPeek.offsetHeight || 232;
-        let x = cpx - w / 2;
-        let y = cpy - h - 18;
-        if (y < 16) y = cpy + 22;
-        if (x < 16) x = 16;
-        if (x + w > window.innerWidth - 16) x = window.innerWidth - w - 16;
-        cPeek.style.transform = `translate(${x}px,${y}px) rotate(${(ctx - cpx) * 0.02}deg)`;
-      }
-      requestAnimationFrame(cFollow);
-    })();
+    }, { signal });
 
     // Keyboard shortcuts
     window.addEventListener('keydown', e => {
@@ -139,7 +152,7 @@
       } else if (k === '1' || k === 'p') setMode('pro');
       else if (k === '2' || k === 'v') setMode('voyage');
       else if (k === '3' || k === 'g') setMode('gallery');
-    });
+    }, { signal });
 
     const first = c.querySelector('.opt'); if (first) first.focus({ preventScroll: true });
   }

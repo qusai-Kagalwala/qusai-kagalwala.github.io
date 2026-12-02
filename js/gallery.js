@@ -70,12 +70,13 @@
   el.querySelector('.g-wall').addEventListener('click', e => { if (e.target.closest('a,button')) return; const x = e.clientX / innerWidth; if (x > .62) next(); else if (x < .38) prev(); });
   el.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b && window.__setMode) window.__setMode(b.dataset.go); });
   addEventListener('keydown', e => {
+    if (root.classList.contains('choosing') || root.classList.contains('gaming')) return;
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); next(); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
     if (e.key === 'Home') go(0); if (e.key === 'End') go(N - 1);
   });
   let wheelAt = 0;
-  el.addEventListener('wheel', e => { e.preventDefault(); const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  el.addEventListener('wheel', e => { if (root.classList.contains('choosing') || root.classList.contains('gaming')) return; e.preventDefault(); const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
     if (Math.abs(d) < 18 || Date.now() - wheelAt < 900) return; wheelAt = Date.now(); d > 0 ? next() : prev(); }, { passive: false });
   let sx = 0, sy = 0;
   el.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });

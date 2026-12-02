@@ -2,6 +2,11 @@
 (() => {
   const loader = document.getElementById('loader');
   if (!loader) return;
+  if (document.documentElement.classList.contains('choosing')) {
+    loader.remove();
+    window.dispatchEvent(new CustomEvent('site:assets-ready'));
+    return;
+  }
 
   const pctEl = loader.querySelector('.loader-pct');
   const barEl = loader.querySelector('.loader-bar');
