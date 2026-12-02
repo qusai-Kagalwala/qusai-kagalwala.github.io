@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Heavy media is not useful to search crawlers
+Disallow: /media/*.mp4$
+
+Sitemap: https://qusai-kagalwala.github.io/sitemap.xml
