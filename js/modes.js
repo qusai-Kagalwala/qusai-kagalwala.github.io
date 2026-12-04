@@ -168,17 +168,17 @@
       <button class="chooser-close" aria-label="Close" type="button" style="position:absolute;top:16px;right:20px;background:none;border:0;color:#f3eee3;font-size:26px;cursor:pointer;line-height:1;z-index:10;opacity:.7;transition:opacity .2s">&times;</button>
       <p class="hi">qusai.</p>
       <h2>Choose your <i>perspective.</i></h2>
-      <p class="c-intro">Welcome to my portfolio. Inside is a range of work: from practical business software and AI tools built for teams, to interactive storytelling and original art. Select how you would like to explore:</p>
+      <p class="c-intro">Pick a view. Short on time? Start with Professional: it is the two-minute version.</p>
 
       <div class="opts">
         <button class="opt opt-pro" data-m="pro" data-video="media/preview-pro.mp4" type="button">
           <svg class="opt-svg" viewBox="0 0 44 44" fill="none" stroke="#f3eee3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="13" width="34" height="24" rx="3"/><path d="M16 13V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M5 23h34M20 23v4h4v-4"/></svg>
           <div class="opt-body">
             <div class="opt-head">
-              <b>Professional</b>
+              <b>Professional</b><span class="opt-badge">Recommended</span>
               <span class="opt-sub">Clear overview · 2-min read</span>
             </div>
-            <span class="opt-desc">Browse the software I have built, how each system works, and my résumé in one clean view.</span>
+            <span class="opt-desc">The software I have built, the results each one delivers, and my résumé, all in one clean view.</span>
           </div>
           <div class="opt-foot">
             <em>Open view →</em>
@@ -208,7 +208,7 @@
               <b>Art Gallery</b>
               <span class="opt-sub">Original sketchbook art</span>
             </div>
-            <span class="opt-desc">Step into a quiet wall exhibition of my hand-drawn art that clears block and sharpens craft.</span>
+            <span class="opt-desc">A quiet wall exhibition of my hand-drawn sketchbook.</span>
           </div>
           <div class="opt-foot">
             <em>Open view →</em>
@@ -252,6 +252,19 @@
     initChooser(c);
   }
   window.__openChooser = openChooser;
+
+  // Professional view: a slim Résumé / Email bar after the hero, hidden near the contact section
+  const probar = document.getElementById('probar');
+  if (probar && MODE === 'pro') {
+    const contact = document.getElementById('contact');
+    const upd = () => {
+      const y = window.scrollY, past = y > window.innerHeight * .7;
+      let near = false;
+      if (contact) { const r = contact.getBoundingClientRect(); near = r.top < window.innerHeight * .85; }
+      probar.classList.toggle('on', past && !near && !root.classList.contains('choosing'));
+    };
+    window.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+  }
 
   // first visit: ask
   if (root.classList.contains('choosing')) {

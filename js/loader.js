@@ -11,7 +11,6 @@
   const pctEl = loader.querySelector('.loader-pct');
   const barEl = loader.querySelector('.loader-bar');
   const arcEl = loader.querySelector('.loader-arc');
-  const statusEl = loader.querySelector('.loader-status');
   const circumference = 238.76;
 
   let loaded = 0;
@@ -38,11 +37,6 @@
     if (barEl) barEl.style.width = val + '%';
     if (arcEl) arcEl.style.strokeDashoffset = (circumference - (circumference * val / 100)).toFixed(2);
 
-    if (statusEl) {
-      if (val < 35) statusEl.textContent = 'Calibrating typography & layout...';
-      else if (val < 85) statusEl.textContent = 'Preparing workspace...';
-      else statusEl.textContent = 'Ready to explore.';
-    }
   }
 
   function step() {
@@ -60,8 +54,8 @@
     setTimeout(() => {
       loader.classList.add('done');
       window.dispatchEvent(new CustomEvent('site:assets-ready'));
-      setTimeout(() => loader.remove(), 450);
-    }, 180);
+      setTimeout(() => loader.remove(), 300);
+    }, 60);
   }
 
   function tick() {
@@ -91,5 +85,5 @@
     img.src = item.src;
   });
 
-  setTimeout(() => { if (!finished) finish(); }, 1100);
+  setTimeout(() => { if (!finished) finish(); }, 600);
 })();
