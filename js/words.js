@@ -39,6 +39,7 @@
 
   const items = paras.map(p => {
     const nodes = [...p.childNodes];
+    const full = p.textContent.replace(/\s+/g, ' ').trim();
     p.innerHTML = '';
     p.classList.add('scrub');
     nodes.forEach(node => {
@@ -57,7 +58,12 @@
         }
       }
     });
-    return { p, chars: [...p.querySelectorAll('.ch')] };
+    // screen readers get the plain sentence once; the letter-by-letter copy is decoration only
+    const vis = document.createElement('span'); vis.className = 'scrub-vis'; vis.setAttribute('aria-hidden', 'true');
+    while (p.firstChild) vis.appendChild(p.firstChild);
+    const sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = full;
+    p.appendChild(sr); p.appendChild(vis);
+    return { p, chars: [...vis.querySelectorAll('.ch')] };
   });
 
   let queued = false;

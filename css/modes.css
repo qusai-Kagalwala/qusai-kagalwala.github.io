@@ -719,3 +719,12 @@ html[data-mode=pro] .probar.on{opacity:1;transform:translate(-50%,0);pointer-eve
   #chooser .opt-sub{line-height:1.3}
 }
 #chooser .opt-desc{display:block}
+
+/* ---- tighter collapsed project cards ---- */
+.proj summary{padding-top:20px;padding-bottom:20px}
+.proj .pmain p:not(.result){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;margin-top:4px}
+.proj .result{margin-top:8px}
+.proj .pills{flex-wrap:nowrap;overflow:hidden;margin-top:10px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.proj .pills span{flex:none;white-space:nowrap}
+@media (max-width:720px){.proj .pmain p:not(.result){-webkit-line-clamp:3;line-clamp:3}.proj summary{padding-top:16px;padding-bottom:16px}}
+.proj .pmain{min-width:0}.proj .pills{max-width:100%}
