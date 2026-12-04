@@ -168,17 +168,17 @@
       <button class="chooser-close" aria-label="Close" type="button" style="position:absolute;top:16px;right:20px;background:none;border:0;color:#f3eee3;font-size:26px;cursor:pointer;line-height:1;z-index:10;opacity:.7;transition:opacity .2s">&times;</button>
       <p class="hi">qusai.</p>
       <h2>Choose your <i>perspective.</i></h2>
-      <p class="c-intro">Pick a view. Short on time? Start with Professional: it is the two-minute version.</p>
+      <p class="c-intro">This is my site, and it has a few ways in. Pick whichever suits your time.</p>
 
       <div class="opts">
         <button class="opt opt-pro" data-m="pro" data-video="media/preview-pro.mp4" type="button">
           <svg class="opt-svg" viewBox="0 0 44 44" fill="none" stroke="#f3eee3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="13" width="34" height="24" rx="3"/><path d="M16 13V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M5 23h34M20 23v4h4v-4"/></svg>
           <div class="opt-body">
             <div class="opt-head">
-              <b>Professional</b><span class="opt-badge">Recommended</span>
-              <span class="opt-sub">Clear overview · 2-min read</span>
+              <b>Professional</b><span class="opt-badge">Start here</span>
+              <span class="opt-sub">The 2-minute version</span>
             </div>
-            <span class="opt-desc">The software I have built, the results each one delivers, and my résumé, all in one clean view.</span>
+            <span class="opt-desc">What I have built, what it achieved, and my résumé. Straight to the point.</span>
           </div>
           <div class="opt-foot">
             <em>Open view →</em>
@@ -191,9 +191,9 @@
           <div class="opt-body">
             <div class="opt-head">
               <b>The Voyage</b>
-              <span class="opt-sub">Visual story · Interactive tour</span>
+              <span class="opt-sub">The scenic route</span>
             </div>
-            <span class="opt-desc">Sail a paper boat down an illustrated river through my projects, milestones, and creative craft.</span>
+            <span class="opt-desc">Ride a paper boat down a river of my projects. Slower, but worth it.</span>
           </div>
           <div class="opt-foot">
             <em>Open view →</em>
@@ -206,9 +206,9 @@
           <div class="opt-body">
             <div class="opt-head">
               <b>Art Gallery</b>
-              <span class="opt-sub">Original sketchbook art</span>
+              <span class="opt-sub">Hand-drawn art</span>
             </div>
-            <span class="opt-desc">A quiet wall exhibition of my hand-drawn sketchbook.</span>
+            <span class="opt-desc">A quiet room of my sketchbook pages.</span>
           </div>
           <div class="opt-foot">
             <em>Open view →</em>
@@ -218,7 +218,7 @@
       </div>
 
       <div class="c-foot">
-        <small>You can switch perspectives anytime from the navigation.</small>
+        <small>You can switch views anytime from the menu.</small>
         <div class="c-actions">
           <div class="c-links" aria-label="Quick links">
             <a href="https://github.com/qusai-Kagalwala" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> GitHub</a>

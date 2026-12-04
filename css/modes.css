@@ -692,12 +692,30 @@ html[data-mode=voyage],html[data-mode=voyage] body{overflow-x:hidden}
   #chooser .opt-pro .opt-foot em{font-size:12px;padding:6px 12px}
   #chooser .opt-badge{display:block;margin:3px 0 0;width:max-content;font-size:10px;padding:2px 8px}
 }
-
 /* ---- Professional view: slim Résumé / Email bar ---- */
 .probar{display:none}
-html[data-mode=pro] .probar{display:flex;position:fixed;left:50%;bottom:18px;z-index:60;gap:8px;padding:7px;border-radius:99px;background:rgba(19,33,63,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 14px 34px -12px rgba(0,0,0,.55);transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+html[data-mode=pro] .probar{display:flex;align-items:center;gap:8px;position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));z-index:60;padding:6px 6px 6px 20px;border-radius:99px;background:rgba(19,33,63,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(243,238,227,.14);box-shadow:0 16px 36px -14px rgba(0,0,0,.6);transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
 html[data-mode=pro] .probar.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.probar .btn{margin:0;padding:9px 18px;font-size:14px;color:#f3eee3;border-color:rgba(243,238,227,.35)}
-.probar .btn.fill{background:#f2b01e;color:#13213f;border-color:#f2b01e}
-@media (max-width:600px){html[data-mode=pro] .probar{left:12px;right:12px;bottom:12px;transform:translateY(24px);justify-content:center}html[data-mode=pro] .probar.on{transform:none}.probar .btn{flex:1;text-align:center;justify-content:center}}
-@media (max-width:880px){#chooser .opt-desc{flex:none;align-self:auto}}
+.probar .pb-text{font-size:13.5px;color:rgba(243,238,227,.78);margin-right:8px;white-space:nowrap}
+.probar .pb-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:99px;font:600 14px/1 var(--sans,inherit);text-decoration:none;white-space:nowrap;border:1px solid transparent;transition:background .2s,transform .2s,border-color .2s}
+.probar .pb-btn svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.probar .pb-ghost{color:#f3eee3;border-color:rgba(243,238,227,.3)}
+.probar .pb-ghost:hover{background:rgba(243,238,227,.12)}
+.probar .pb-fill{background:#f2b01e;color:#13213f}
+.probar .pb-fill:hover{background:#ffc43d;transform:translateY(-1px)}
+.probar .pb-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:720px){
+  html[data-mode=pro] .probar{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));padding:6px;transform:translateY(24px)}
+  html[data-mode=pro] .probar.on{transform:none}
+  .probar .pb-text{display:none}
+  .probar .pb-btn{flex:1;height:44px}
+}
+/* ---- picker: tidy spacing on the smaller cards ---- */
+#chooser .opt-voyage .opt-desc,#chooser .opt-gallery .opt-desc{font-size:14px;line-height:1.5;margin-top:6px}
+@media (max-width:880px){
+  #chooser .opt-voyage,#chooser .opt-gallery{padding:12px 14px;gap:12px}
+  #chooser .opt-voyage .opt-head b,#chooser .opt-gallery .opt-head b{font-size:19px}
+  #chooser .opt-voyage .opt-desc,#chooser .opt-gallery .opt-desc{font-size:12.5px;line-height:1.4;margin-top:3px}
+  #chooser .opt-sub{line-height:1.3}
+}
+#chooser .opt-desc{display:block}
