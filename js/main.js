@@ -269,6 +269,12 @@
 
   /* ---------- project screenshots: drop an image or short video into media/ and list it here ---------- */
   const SHOTS = {
+    helpdesk: [['media/atom-1.webp', 'A role-aware home: ask the AI first, or raise a ticket'], ['media/atom-4.webp', 'Raising a ticket, with working-hours guidance'],
+               ['media/atom-3.webp', 'Every ticket and request, searchable and filterable'], ['media/atom-2.webp', 'Admin overview of volume, response and resolution times']],
+    assessment: [['media/assess-1.webp', 'Sign in and pick one of several roles'], ['media/assess-2.webp', 'Admin dashboard with live counts'], ['media/assess-3.webp', 'Create a weekly assessment for a whole grade']],
+    gateway: [['media/gateway-1.webp', 'Admin view of every connected app'], ['media/gateway-2.webp', 'Onboarding a new app: name, launch URL, logo and token']],
+    data: [['media/bridge-1.webp', 'Scheduled sync jobs with status and last run'], ['media/bridge-2.webp', 'Every run kept, newest first'], ['media/bridge-3.webp', 'Browse source tables and views, read-only']],
+    voice: [['media/voice-1.webp', 'Personal progress analytics and score history'], ['media/voice-2.webp', 'Access control for who can sign in']],
     cue: [['media/cue-1.webp', 'A guided lesson: fill in the blanks, then check your prompt'], ['media/cue-2.webp', 'Ten stages, from everyday prompts to directing AI agents']],
     docly: [['media/docly-1.webp', 'Exact size and KB limit for any portal'], ['media/docly-2.webp', 'Swap the background in one click'],
             ['media/docly-3.webp', 'A clean signature from a phone photo'], ['media/docly-4.webp', 'Merge, reorder and shrink PDFs'],
@@ -278,7 +284,7 @@
   document.querySelectorAll('.shot[data-shot]').forEach(el => {
     const list = SHOTS[el.dataset.shot]; if (!list) return el.remove();
     el.classList.add('has');
-    el.innerHTML = `<div class="slides">${list.map(([s, c], i) => `<figure class="${i ? '' : 'on'}"><img src="${s}" alt="${c}" loading="lazy" decoding="async" width="960" height="540" onload="this.parentElement.classList.add('loaded')"><figcaption>${c}</figcaption></figure>`).join('')}</div>
+    el.innerHTML = `<div class="slides">${list.map(([s, c], i) => `<figure class="${i ? '' : 'on'}"><img src="${s}" alt="${c}" loading="lazy" decoding="async" width="1600" height="${el.classList.contains('wide') ? 800 : 900}" onload="this.parentElement.classList.add('loaded')"><figcaption>${c}</figcaption></figure>`).join('')}</div>
       ${list.length > 1 ? `<div class="dots">${list.map((_, i) => `<button aria-label="Screenshot ${i + 1}" class="${i ? '' : 'on'}"></button>`).join('')}</div>` : ''}`;
     el.querySelectorAll('figure img').forEach(im => { if (im.complete) im.parentElement.classList.add('loaded'); });
     const figs = el.querySelectorAll('figure'), dots = el.querySelectorAll('.dots button'); let k = 0, timer;

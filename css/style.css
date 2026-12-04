@@ -471,3 +471,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   .loader-vessel{animation:none}
   .loader-arc,.loader-bar{transition:none}
 }
+
+/* wide (2:1) screenshots for product cards */
+.shot.wide .slides{aspect-ratio:2/1}
+.shot.wide .slides img{object-position:top left}
+.shot.wide .dots{background:rgba(255,255,255,.82);padding:5px 8px;border-radius:99px;bottom:12px}

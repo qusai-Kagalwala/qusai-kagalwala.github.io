@@ -218,7 +218,7 @@
               <span class="more-btn" aria-hidden="true"><i><span class="m-open">View details</span><span class="m-close">Close</span></i><b>+</b></span>
             </summary>
             <div class="pdetail">
-              <div class="shot" data-shot="helpdesk"></div>
+              <div class="shot wide" data-shot="helpdesk"></div>
               <div class="pcols">
                 <div><h4>What I built</h4><ul><li>AI first-level troubleshooting before a ticket is ever raised</li><li>Service requests, tickets and an equipment inventory lifecycle</li><li>Three roles with department-level scoping</li><li>Live updates over WebSockets and push notifications, as an installable app</li><li>A full ticket lifecycle (accept, reject, delegate, close), workflows and admin analytics</li></ul></div>
                 <div><h4>Decisions I made</h4><ul><li>A real PWA wrapped as a trusted web activity (TWA), not a WebView, so notifications arrive even when the app is closed</li><li>Sign-in goes through the organisation's existing login, so no passwords are stored</li><li>Designed from day one for Windows Server / IIS hosting</li><li>Replaces a desktop-only legacy system that needed too much data entry</li></ul></div>
@@ -235,7 +235,7 @@
               <span class="more-btn" aria-hidden="true"><i><span class="m-open">View details</span><span class="m-close">Close</span></i><b>+</b></span>
             </summary>
             <div class="pdetail">
-              <div class="shot" data-shot="assessment"></div>
+              <div class="shot wide" data-shot="assessment"></div>
               <div class="pcols">
                 <div><h4>What I built</h4><ul><li>Six user roles, including students and parents, each with its own views and permissions</li><li>Question banks, scoring, and per-student, per-subject analytics</li><li>Invigilator assignment, student ordering and PDF export</li><li>Delivered with written system specifications, workflow diagrams, and full documentation</li><li>246 automated tests across 20 suites</li></ul></div>
                 <div><h4>Decisions I made</h4><ul><li>Role scope enforced on the server for every class, not just hidden in the interface</li><li>One PostgreSQL schema shared by every role, keeping reports consistent</li></ul></div>
@@ -252,6 +252,7 @@
               <span class="more-btn" aria-hidden="true"><i><span class="m-open">View details</span><span class="m-close">Close</span></i><b>+</b></span>
             </summary>
             <div class="pdetail">
+              <div class="shot wide" data-shot="gateway"></div>
               <div class="pcols">
                 <div><h4>What I built</h4><ul><li>One sign-in and a dashboard of the apps each person can open</li><li>Access by audience group: everyone, groups or named individuals</li><li>An admin console to onboard apps and manage rights</li></ul></div>
                 <div><h4>Decisions I made</h4><ul><li>Sessions are kept on the server, so signing out and changing permissions take effect at once</li><li>Compatible with the older sign-in scheme, so existing apps kept working</li><li>Designed for Windows Server / IIS hosting</li></ul></div>
@@ -268,7 +269,7 @@
               <span class="more-btn" aria-hidden="true"><i><span class="m-open">View details</span><span class="m-close">Close</span></i><b>+</b></span>
             </summary>
             <div class="pdetail">
-              <div class="shot" data-shot="data"></div>
+              <div class="shot wide" data-shot="data"></div>
               <div class="pcols">
                 <div><h4>What I built</h4><ul><li>Scheduled sync every few hours, keyed on a unique ID</li><li>Rate-limited, IP-restricted API for other internal apps</li><li>A dashboard to switch the scheduled job on and off</li><li>A React console that copies table and view schemas, constraints and data across, on demand or on a schedule</li></ul></div>
                 <div><h4>Decisions I made</h4><ul><li>Sync into PostgreSQL rather than querying the source live, so other apps never load the main database</li><li>Upserts on a stable key, so re-runs are safe</li></ul></div>
@@ -285,6 +286,7 @@
               <span class="more-btn" aria-hidden="true"><i><span class="m-open">View details</span><span class="m-close">Close</span></i><b>+</b></span>
             </summary>
             <div class="pdetail">
+              <div class="shot wide" data-shot="voice"></div>
               <div class="pcols">
                 <div><h4>What I built</h4><ul><li>Real-time evaluation while you speak, with word-level scoring and colour-coded feedback</li><li>An analytics dashboard and role-based access</li><li>A ground-up rebuild of an earlier team project, new stack and design</li></ul></div>
                 <div><h4>Decisions I made</h4><ul><li>Used a pre-trained speech-recognition model unchanged and put the effort into the scoring rules instead</li><li>Calibrated those rules against 27 real recordings, and tested one idea, measured it and dropped it when it made results worse</li><li>A Node API with an internal Python service, sized for a 12-core server</li></ul></div>
