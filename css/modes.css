@@ -745,3 +745,5 @@ html[data-mode=pro] .caps-grid.pro-only:not(.expanded){display:none!important}
 @keyframes eyeBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
 @keyframes eyeShine{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.35)}}
 @media (prefers-reduced-motion:reduce){#chooser .eye,#chooser .gl{animation:none}#chooser .iris{transition:none}}
+html[data-mode=voyage] h2.pfx-on{color:transparent!important}
+html[data-mode=voyage] h2.pfx-on i,html[data-mode=voyage] h2.pfx-on span{color:transparent!important}
