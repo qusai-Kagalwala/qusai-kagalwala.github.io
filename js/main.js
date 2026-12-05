@@ -195,6 +195,15 @@
     });
   }
 
+  const capsBtn = document.getElementById('moreCapsBtn'), capsGrid = document.getElementById('capsGrid');
+  if (capsBtn && capsGrid) {
+    capsBtn.addEventListener('click', () => {
+      const open = capsGrid.classList.toggle('expanded');
+      capsBtn.setAttribute('aria-expanded', String(open));
+      capsBtn.innerHTML = open ? 'Hide supporting capabilities ↑' : 'Show supporting capabilities +';
+    });
+  }
+
   /* ---------- mobile menu ---------- */
   const mb = document.getElementById('menuBtn'), body = document.body;
   const setMenu = o => { body.classList.toggle('menu', o); body.classList.toggle('lock', o); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); };

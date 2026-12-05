@@ -728,3 +728,6 @@ html[data-mode=pro] .probar.on{opacity:1;transform:translate(-50%,0);pointer-eve
 .proj .pills span{flex:none;white-space:nowrap}
 @media (max-width:720px){.proj .pmain p:not(.result){-webkit-line-clamp:3;line-clamp:3}.proj summary{padding-top:16px;padding-bottom:16px}}
 .proj .pmain{min-width:0}.proj .pills{max-width:100%}
+
+html[data-mode=pro] .caps-grid.pro-only:not(.expanded){display:none!important}
+#about .lede + .lede{margin-top:18px}

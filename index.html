@@ -58,7 +58,7 @@
 </script>
 <link rel="stylesheet" href="css/style.css?v=11">
 <link rel="stylesheet" href="css/island.css?v=9">
-<link rel="stylesheet" href="css/modes.css?v=15">
+<link rel="stylesheet" href="css/modes.css?v=17">
 <link rel="stylesheet" href="css/sphere.css?v=9">
 
 </head>
@@ -398,7 +398,8 @@
         <button class="more-disc-btn" id="moreDiscBtn" type="button">View all 12 disciplines +</button>
       </div>
       <p class="sub reveal pro-only" style="margin-top:44px">Supporting Capabilities</p>
-      <div class="caps-grid reveal pro-only">
+      <div class="pro-only"><button class="more-disc-btn" id="moreCapsBtn" type="button" aria-expanded="false">Show supporting capabilities +</button></div>
+      <div class="caps-grid reveal pro-only" id="capsGrid">
         <div class="caps-group">
           <h4>Applied AI &amp; Audio</h4>
           <div class="caps-items">
@@ -486,7 +487,7 @@
       <p class="label reveal"><b>03</b> Awards</p>
       <div class="split">
         <div class="reveal">
-          <h2>Competition <i>wins.</i></h2>
+          <h2>Competition <i>results.</i></h2>
           <p class="lede" style="margin-bottom:26px">Student contests where I was given a brief and judged on the result. Here is what each one asked me to do. <span class="hov">Hover over</span><span class="tap">Tap</span> a win to see the certificate.</p>
           <ul class="rows peekable awards-rows">
             <li class="row" data-img="awards/design-exe.jpg"><span class="n place">1st</span><div><h3>Design.exe <small class="win-tag">Designed a user interface from a live brief</small></h3></div><span class="meta">Dec 2025 · Fiestron, KC College</span></li>
@@ -510,13 +511,14 @@
           <h2>How I <i>work.</i></h2>
           <p class="lede voy-only">Most of my builds start with a real operational snag. When college volunteers were typing hundreds of certificates by hand, I automated the entire batch pipeline; when campus events needed coordination across 24 departments, I helped lead a 79-member team. Away from code, sketching by hand keeps my eye sharp on craft.</p>
           <p class="lede pro-only">Most of my work starts inside an operational bottleneck, from automating batch certificates for volunteers to coordinating technical events across a 79-person festival team. Alongside my BSc CS coursework and production tools, I study networking and security fundamentals through ISC2 and Cisco.</p>
+          <p class="lede">You may wonder why I haven't picked one specialty. Right now, in the age of AI, versatility is what counts, so I'd rather be a Swiss Army knife than a single blade. A jack of all trades may be a master of none, but the old line ends &ldquo;often better than a master of one.&rdquo;</p>
         </div>
       </div>
       <div class="facts reveal">
         <div><span class="sr-only">9 core software systems built across web, desktop, and mobile</span><span class="odo" data-value="9" aria-hidden="true"></span><small>major systems built across web, Windows desktop, and Android</small></div>
         <div><span class="sr-only">4 first-place wins in AI integration, prompt craft, and UI/UX</span><span class="odo" data-value="4" aria-hidden="true"></span><small>first-place wins in AI integration, prompt craft, and UI design</small></div>
         <div><a href="#work"><span class="sr-only">590+ automated unit and integration tests across web and mobile suites</span><span class="odo" data-value="590" data-suffix="+" aria-hidden="true"></span><small>automated unit and integration tests across core suites ↑</small></a></div>
-        <div><span class="sr-only">79+ team members coordinated across a 24-department tech festival</span><span class="odo" data-value="79" data-suffix="+" aria-hidden="true"></span><small>team members coordinated across a 24-department tech festival</small></div>
+        <div><span class="sr-only">79-member team across a 24-department tech festival</span><span class="odo" data-value="79" aria-hidden="true"></span><small>member festival team I was part of, across 24 departments</small></div>
         <div class="voy-only"><span class="sr-only">20+ flagship tech events and hackathons hosted for student communities</span><span class="odo" data-value="20" data-suffix="+" aria-hidden="true"></span><small>flagship tech events and hackathons hosted for student communities</small></div>
         <div class="voy-only"><a href="#sketchbook"><span class="sr-only">40 sketchbook drawings across 35 originals and 5 fan-art tributes</span><span class="odo" data-value="40" aria-hidden="true"></span><small>sketchbook pages (35 original, 5 tributes) ↓</small></a></div>
       </div>
@@ -634,7 +636,7 @@
 <script src="js/book.js?v=9" defer></script>
 <script src="js/sphere.js?v=9" defer></script>
 <script src="js/words.js?v=12" defer></script>
-<script src="js/main.js?v=11" defer></script>
+<script src="js/main.js?v=12" defer></script>
 <script src="js/pirates.js?v=9" defer></script>
 
 </body>
