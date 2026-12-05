@@ -166,7 +166,13 @@
     c.setAttribute('aria-label', 'Choose how to look around');
     c.innerHTML = `
       <button class="chooser-close" aria-label="Close" type="button" style="position:absolute;top:16px;right:20px;background:none;border:0;color:#f3eee3;font-size:26px;cursor:pointer;line-height:1;z-index:10;opacity:.7;transition:opacity .2s">&times;</button>
-      <p class="hi">qusai.</p>
+      <div class="c-top">
+        <p class="hi">qusai.</p>
+        <div class="eyes" aria-hidden="true">
+          <span class="eye"><span class="iris"><span class="gl g1"></span><span class="gl g2"></span></span></span>
+          <span class="eye"><span class="iris"><span class="gl g1"></span><span class="gl g2"></span></span></span>
+        </div>
+      </div>
       <h2>Choose your <i>perspective.</i></h2>
       <p class="c-intro">This is my site, and it has a few ways in. Pick whichever suits your time.</p>
 
@@ -246,6 +252,41 @@
           </div>
         </div>
       </div>`;
+
+    /* eyes that follow the pointer */
+    (function(){
+      const eyes = [...c.querySelectorAll('.eye')];
+      if (!eyes.length) return;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let idle = null, wander = null;
+      const look = (x, y) => eyes.forEach(e => {
+        const r = e.getBoundingClientRect();
+        const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
+        const d = Math.hypot(dx, dy) || 1, m = Math.min(1, d / 160);
+        e.style.setProperty('--px', (dx / d * m * 7).toFixed(2) + 'px');
+        e.style.setProperty('--py', (dy / d * m * 8).toFixed(2) + 'px');
+      });
+      const center = () => eyes.forEach(e => { e.style.setProperty('--px', '0px'); e.style.setProperty('--py', '0px'); });
+      const startWander = () => {
+        if (reduce) return;
+        clearInterval(wander);
+        wander = setInterval(() => {
+          if (!c.isConnected) { clearInterval(wander); return; }
+          const a = Math.random() * 6.28, r = 3 + Math.random() * 4;
+          eyes.forEach(e => { e.style.setProperty('--px', (Math.cos(a) * r).toFixed(2) + 'px'); e.style.setProperty('--py', (Math.sin(a) * r * .8).toFixed(2) + 'px'); });
+        }, 1800);
+      };
+      const move = ev => {
+        clearInterval(wander); clearTimeout(idle);
+        look(ev.clientX, ev.clientY);
+        idle = setTimeout(startWander, 2600);
+      };
+      c.addEventListener('pointermove', move);
+      c.addEventListener('pointerdown', move);
+      c.addEventListener('pointerleave', () => { center(); startWander(); });
+      startWander();
+    })();
+
 
     document.body.appendChild(c);
     root.classList.add('choosing');

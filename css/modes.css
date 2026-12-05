@@ -731,3 +731,17 @@ html[data-mode=pro] .probar.on{opacity:1;transform:translate(-50%,0);pointer-eve
 
 html[data-mode=pro] .caps-grid.pro-only:not(.expanded){display:none!important}
 #about .lede + .lede{margin-top:18px}
+
+/* picker: blinking eyes that follow the pointer */
+#chooser .c-top{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:6px;position:relative;z-index:2}
+#chooser .c-top .hi{margin-bottom:0}
+#chooser .eyes{display:inline-flex;gap:7px;align-items:center}
+#chooser .eye{--px:0px;--py:0px;position:relative;width:26px;height:32px;border-radius:50%;background:#f3eee3;display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 -3px 5px rgba(13,22,41,.18),0 0 0 1px rgba(243,238,227,.25);transform-origin:50% 55%;animation:eyeBlink 5.2s infinite}
+#chooser .eye + .eye{animation-delay:.06s}
+#chooser .iris{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#0d1629 0 34%,#d9930d 36% 70%,#f2b01e 72%);position:relative;transform:translate(var(--px),var(--py));transition:transform .14s cubic-bezier(.2,.8,.2,1)}
+#chooser .gl{position:absolute;border-radius:50%;background:#fff}
+#chooser .g1{width:5px;height:5px;left:2px;top:2px;animation:eyeShine 3.4s ease-in-out infinite}
+#chooser .g2{width:2.5px;height:2.5px;right:3px;bottom:3px;opacity:.8;animation:eyeShine 3.4s ease-in-out 1.1s infinite}
+@keyframes eyeBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes eyeShine{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){#chooser .eye,#chooser .gl{animation:none}#chooser .iris{transition:none}}
