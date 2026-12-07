@@ -405,6 +405,23 @@ html[data-mode=gallery] #gallery{display:block;position:fixed;inset:0;overflow:h
 .g-rooms button:hover{background:rgba(239,232,218,.12)}
 .g-rooms button i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.35);flex:none}
 .g-rooms button small{margin-left:auto;color:rgba(239,232,218,.55);font-size:12px}
+/* room doodles, drifting slowly across the whole room */
+.g-bay{--tile:25vw}
+.g-deco{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.g-deco::before,.g-deco::after{content:'';position:absolute;top:0;bottom:0;left:0;background:var(--dc,rgba(0,0,0,.15))}
+.g-deco::before{width:calc(100% + var(--tile));-webkit-mask:var(--m) 0 0/var(--tile) var(--tile) repeat;mask:var(--m) 0 0/var(--tile) var(--tile) repeat;animation:gdrift 70s linear infinite}
+.g-deco::after{right:0;-webkit-mask:var(--sp) 0 0/calc(var(--tile)*.7) calc(var(--tile)*.7) repeat;mask:var(--sp) 0 0/calc(var(--tile)*.7) calc(var(--tile)*.7) repeat;animation:gtwinkle 4.2s ease-in-out infinite alternate}
+@keyframes gdrift{to{transform:translateX(calc(var(--tile)*-1))}}
+@keyframes gtwinkle{from{opacity:.25}to{opacity:1}}
+/* text bays: keep the lamp glow soft so the words stay readable */
+.g-bay.tx .g-glow{opacity:.22!important;transition:none}
+.g-bay.tx .g-lamp::after{opacity:.35!important}
+.g-bay.tx .g-text{text-shadow:0 1px 18px color-mix(in srgb,var(--wall) 85%,transparent)}
+.g-bay.tx .g-text p{font-weight:450}
+/* wide pages get a wider frame so they hang level with the portrait ones */
+.g-frame.land img{max-width:min(78vw,880px);max-height:min(46vh,520px)}
+@media (max-width:720px){.g-bay{--tile:50vw}.g-frame.land img{max-width:84vw;max-height:36vh}}
+@media (prefers-reduced-motion:reduce){.g-deco::before,.g-deco::after{animation:none}}
 @media (max-width:720px){
   .g-frame img{max-width:72vw;max-height:42vh}
   .g-side{display:none}
