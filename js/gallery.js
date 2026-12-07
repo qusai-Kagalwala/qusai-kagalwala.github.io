@@ -8,13 +8,13 @@
 
   // hung in the order they were drawn: sketchbook page 40 is the first drawing, page 1 the newest
   const PAGES = Array.from({ length: 40 }, (_, i) => 40 - i);
-  const FAN = new Set([4, 16, 18, 22, 31]);          // tributes to other people's characters
+  const ART = window.ART || {};
   const bays = [
     `<div class="g-text"><p class="k">Qusai Kagalwala · Visual Craft</p><h2>The <i>Sketchbook</i></h2>
-       <p>Thirty-five original drawings and five labelled fan-art studies in ink, marker and pencil. Drawing away from the screen clears creative block and develops my eye for visuals, composition, and craft.</p>
+       <p>Forty drawings, mixing Posca, pencil colour, water marker and sketch pen. Some from my own head, some my take on things I love. Drawing away from the screen clears creative block and develops my eye for visuals, composition, and craft.</p>
        <p class="hint">walk this way →</p></div>`,
-    ...PAGES.map((p, i) => `<figure class="g-frame"><img data-src="art/${pad(p)}.webp" alt="Sketchbook study ${pad(i + 1)} of 40${FAN.has(p) ? ' (fan-art tribute)' : ''}" decoding="async" draggable="false"></figure>
-       <div class="g-plaque"><b>Study ${pad(i + 1)} / 40</b>${FAN.has(p) ? 'Fan-art tribute' : 'Original sketchbook study'}<br><em>Qusai Kagalwala${i === 0 ? ' · earliest piece' : i === 39 ? ' · latest piece' : ''}</em></div>`),
+    ...PAGES.map((p, i) => { const a = ART[p] || ['Sketchbook study ' + pad(i + 1), '']; return `<figure class="g-frame"><img data-src="art/${pad(p)}.webp" alt="${a[0]}: ${a[1]}" decoding="async" draggable="false"></figure>
+       <div class="g-plaque"><b>${a[0]}</b>${a[1]}<br><em>Qusai Kagalwala · No. ${pad(i + 1)} / 40${i === 0 ? ' · earliest piece' : i === 39 ? ' · latest piece' : ''}</em></div>`; }),
     `<div class="g-text"><p class="k">End of the wall</p><h2>Software &amp; <i>Code.</i></h2>
        <p>When back at the keyboard, I build web applications, desktop utilities, and practical AI integrations. Select how you'd like to explore:</p>
        <div class="acts"><button class="btn fill" data-go="pro">Professional</button><button class="btn" data-go="voyage">The Voyage</button><a class="btn" href="mailto:qusai.kagalwala53@gmail.com">Write to me</a></div></div>`,

@@ -7,10 +7,10 @@
   if (!wrap || !book) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const N = 40, LAND = new Set([12, 26, 32, 34, 36, 37]), FAN = new Set([4, 16, 18, 22, 31]), pad = n => String(n).padStart(2, '0');
+  const N = 40, LAND = new Set([12, 26, 32, 34, 36, 37]), pad = n => String(n).padStart(2, '0');
   const src = n => `art/${pad(n)}${LAND.has(n) ? '-book' : ''}.webp`;
   const baseImg = book.querySelector('.base img'), cast = book.querySelector('.cast'), leaf = book.querySelector('.leaf');
-  const pn = document.getElementById('pn'), reel = document.getElementById('reel');
+  const pn = document.getElementById('pn'), pt = document.getElementById('pt'), reel = document.getElementById('reel');
   const STRIPS = 14, CURL = 2.2;               // strips per page; degrees of bend between neighbouring strips at the peak
   const PAPER = '#ebe4d4', BACK = '#e3dac5';
   let page = 1, busy = false;
@@ -33,7 +33,7 @@
 
   /* ---------- resting state ---------- */
   function paint() {
-    baseImg.src = src(page); baseImg.alt = `Sketchbook page ${page} of ${N}${FAN.has(page) ? ' (fan-art tribute)' : ''}`;
+    baseImg.src = src(page); const a = (window.ART || {})[page] || ['', '']; baseImg.alt = a[0] ? `${a[0]}: ${a[1]}` : `Sketchbook page ${page} of ${N}`; if (pt) pt.textContent = a[0];
     pn.textContent = pad(page); thumbs.forEach(([n, b]) => b.classList.toggle('on', n === page));
     wrap.classList.toggle('land', LAND.has(page)); wrap.classList.add('loaded');
     book.style.setProperty('--below', ((N - page) * 0.42).toFixed(1));   // pages still to come, thick edge underneath
