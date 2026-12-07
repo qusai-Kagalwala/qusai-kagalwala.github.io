@@ -207,7 +207,7 @@
           </div>
         </button>
 
-        <button class="opt opt-gallery" data-m="gallery" data-video="media/preview-gallery.mp4" type="button">
+        <button class="opt opt-gallery" data-m="gallery" data-video="media/preview-gallery.mp4?v=2" type="button">
           <svg class="opt-svg" viewBox="0 0 44 44" fill="none" stroke="#f3eee3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="6" y="8" width="32" height="28" rx="2"/><circle cx="16" cy="18" r="3"/><path d="M6 31l9-8 8 6 6-5 9 7"/></svg>
           <div class="opt-body">
             <div class="opt-head">
