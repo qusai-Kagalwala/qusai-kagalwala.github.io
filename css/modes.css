@@ -399,20 +399,17 @@ html[data-mode=gallery] #gallery{display:block;position:fixed;inset:0;overflow:h
 .g-ticks button.rc.on{height:18px;background:#f2b01e;width:8px}
 .g-ctrl{position:relative}
 .g-ctrl .rooms-btn[aria-expanded=true]{background:rgba(239,232,218,.16)}
-.g-rooms{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);z-index:7;display:flex;flex-direction:column;min-width:min(300px,88vw);background:rgba(23,19,15,.94);backdrop-filter:blur(10px);border:1px solid rgba(239,232,218,.2);border-radius:16px;padding:6px}
+.g-rooms{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);z-index:7;max-height:calc(100vh - 300px);overflow:auto;display:flex;flex-direction:column;min-width:min(300px,88vw);background:rgba(23,19,15,.94);backdrop-filter:blur(10px);border:1px solid rgba(239,232,218,.2);border-radius:16px;padding:6px}
 .g-rooms[hidden]{display:none}
 .g-rooms button{display:flex;align-items:center;gap:12px;height:42px;padding:0 12px;border:0;border-radius:10px;background:none;color:#efe8da;font:500 14px var(--sans);text-align:left;cursor:pointer}
 .g-rooms button:hover{background:rgba(239,232,218,.12)}
 .g-rooms button i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.35);flex:none}
 .g-rooms button small{margin-left:auto;color:rgba(239,232,218,.55);font-size:12px}
-/* room doodles, drifting slowly across the whole room */
-.g-bay{--tile:25vw}
-.g-deco{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.g-deco::before,.g-deco::after{content:'';position:absolute;top:0;bottom:0;left:0;background:var(--dc,rgba(0,0,0,.15))}
-.g-deco::before{width:calc(100% + var(--tile));-webkit-mask:var(--m) 0 0/var(--tile) var(--tile) repeat;mask:var(--m) 0 0/var(--tile) var(--tile) repeat;animation:gdrift 70s linear infinite}
-.g-deco::after{right:0;-webkit-mask:var(--sp) 0 0/calc(var(--tile)*.7) calc(var(--tile)*.7) repeat;mask:var(--sp) 0 0/calc(var(--tile)*.7) calc(var(--tile)*.7) repeat;animation:gtwinkle 4.2s ease-in-out infinite alternate}
-@keyframes gdrift{to{transform:translateX(calc(var(--tile)*-1))}}
-@keyframes gtwinkle{from{opacity:.25}to{opacity:1}}
+/* room botanicals: fine hand-scattered leaves and blooms, swaying very slowly */
+.g-deco{position:absolute;inset:0;overflow:hidden;pointer-events:none;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.g-deco::before{content:'';position:absolute;inset:-14px;background:var(--dc,rgba(0,0,0,.35));-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;animation:gsway 46s ease-in-out infinite alternate}
+@keyframes gsway{from{transform:translate3d(-10px,4px,0)}to{transform:translate3d(10px,-6px,0)}}
 /* text bays: keep the lamp glow soft so the words stay readable */
 .g-bay.tx .g-glow{opacity:.22!important;transition:none}
 .g-bay.tx .g-lamp::after{opacity:.35!important}
@@ -420,8 +417,8 @@ html[data-mode=gallery] #gallery{display:block;position:fixed;inset:0;overflow:h
 .g-bay.tx .g-text p{font-weight:450}
 /* wide pages get a wider frame so they hang level with the portrait ones */
 .g-frame.land img{max-width:min(78vw,880px);max-height:min(46vh,520px)}
-@media (max-width:720px){.g-bay{--tile:50vw}.g-frame.land img{max-width:84vw;max-height:36vh}}
-@media (prefers-reduced-motion:reduce){.g-deco::before,.g-deco::after{animation:none}}
+@media (max-width:720px){.g-frame.land img{max-width:84vw;max-height:36vh}}
+@media (prefers-reduced-motion:reduce){.g-deco::before{animation:none}}
 @media (max-width:720px){
   .g-frame img{max-width:72vw;max-height:42vh}
   .g-side{display:none}
@@ -780,3 +777,4 @@ html[data-mode=voyage] h2.pfx-on{color:transparent!important}
 html[data-mode=voyage] h2.pfx-on i,html[data-mode=voyage] h2.pfx-on span{color:transparent!important}
 
 .ptitle{margin:4px 0 0;font:italic 400 15px/1.2 var(--serif);color:var(--ink-soft,#6b6558);text-align:center;min-height:1.2em}
+.g-bay.tx .g-deco{opacity:.45}
