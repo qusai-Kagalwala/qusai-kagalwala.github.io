@@ -6,31 +6,59 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pad = n => String(n).padStart(2, '0');
 
-  // hung in the order they were drawn: sketchbook page 40 is the first drawing, page 1 the newest
-  const PAGES = Array.from({ length: 40 }, (_, i) => 40 - i);
+  // seven rooms; each has its own wall colour and light
+  const ROOMS = [
+    { n: 'Landmarks &amp; <i>Streets.</i>', k: 'Landmarks & Streets', line: 'Towers, lighthouses and a street that never sleeps.', p: [25, 23, 20, 1],
+      v: '--wall:#b9a688;--gl:255,236,200;--tx:#2d2416;--h:#241b0e;--hl:#8a5a12;--tp:#4a3f2d;--tk:#6b5f48' },
+    { n: 'Skies &amp; <i>Water.</i>', k: 'Skies & Water', line: 'Moons, hills, whales and one very calm sea.', p: [40, 33, 10, 39],
+      v: '--wall:#4d6d93;--gl:190,220,255;--tx:#f1f5fb;--h:#ffffff;--hl:#f2c75a;--tp:#dbe6f3;--tk:#b7c9de' },
+    { n: 'Wildlife &amp; <i>small worlds.</i>', k: 'Wildlife & Small Worlds', line: 'Birds, bees and big cats. Small lives, drawn large.', p: [35, 29, 17, 34, 15, 11, 7, 5, 36, 30],
+      v: '--wall:#6f8d66;--gl:230,250,215;--tx:#f3f6ea;--h:#ffffff;--hl:#f6d56a;--tp:#e3ecd6;--tk:#c5d6b4' },
+    { n: 'Still <i>life.</i>', k: 'Still Life', line: 'Everyday objects, looked at slowly.', p: [27, 26, 14, 13, 9, 3],
+      v: '--wall:#a47b50;--gl:255,224,170;--tx:#2a1b0d;--h:#22160a;--hl:#6b3f10;--tp:#47321b;--tk:#6a4d2d' },
+    { n: 'Pop culture, <i>reimagined.</i>', k: 'Pop Culture, Reimagined', line: 'Characters I grew up with, in my own mix of Posca, pencil colour and pen.', p: [37, 32, 31, 22, 18, 16, 4],
+      v: '--wall:#23212f;--gl:130,150,255;--tx:#eceaf6;--h:#ffffff;--hl:#7fd6ff;--tp:#c9c6dc;--tk:#9a97b8' },
+    { n: 'Hands &amp; <i>heroes.</i>', k: 'Hands & Heroes', line: 'People, craft and the tools behind all of it.', p: [28, 21, 19, 8, 2, 12],
+      v: '--wall:#3f3c39;--gl:255,214,150;--tx:#f0ebe2;--h:#ffffff;--hl:#f2b01e;--tp:#d8d1c4;--tk:#aaa190' },
+    { n: 'Sacred &amp; <i>still.</i>', k: 'Sacred & Still', line: 'A quieter room. Domes, steps and a direction to pray.', p: [38, 24, 6],
+      v: '--wall:#8f9f8a;--gl:240,250,235;--tx:#1f2a20;--h:#17211a;--hl:#3f6b45;--tp:#34423a;--tk:#4d5f52' },
+  ];
+  { const all = ROOMS.flatMap(r => r.p).sort((a, b) => a - b); if (all.length !== 40 || all.some((v, i) => v !== i + 1)) console.warn('gallery rooms do not cover all 40 pieces'); }
   const ART = window.ART || {};
+  const meta = [];                                   // per bay: { room, card, v }
   const bays = [
     `<div class="g-text"><p class="k">Qusai Kagalwala · Visual Craft</p><h2>The <i>Sketchbook</i></h2>
-       <p>Forty drawings, mixing Posca, pencil colour, water marker and sketch pen. Some from my own head, some my take on things I love. Drawing away from the screen clears creative block and develops my eye for visuals, composition, and craft.</p>
+       <p>Forty drawings in seven rooms, mixing Posca, pencil colour, water marker and sketch pen. Some from my own head, some my take on things I love. Drawing away from the screen clears creative block and develops my eye for visuals, composition, and craft.</p>
        <p class="hint">walk this way →</p></div>`,
-    ...PAGES.map((p, i) => { const a = ART[p] || ['Sketchbook study ' + pad(i + 1), '']; return `<figure class="g-frame"><img data-src="art/${pad(p)}.webp" alt="${a[0]}: ${a[1]}" decoding="async" draggable="false"></figure>
-       <div class="g-plaque"><b>${a[0]}</b>${a[1]}<br><em>Qusai Kagalwala · No. ${pad(i + 1)} / 40${i === 0 ? ' · earliest piece' : i === 39 ? ' · latest piece' : ''}</em></div>`; }),
-    `<div class="g-text"><p class="k">End of the wall</p><h2>Software &amp; <i>Code.</i></h2>
+  ]; meta.push({ room: -1 });
+  let count = 0;
+  ROOMS.forEach((r, ri) => {
+    bays.push(`<div class="g-text room-card"><p class="k">Room ${pad(ri + 1)} · ${r.p.length} ${r.p.length === 1 ? 'piece' : 'pieces'}</p><h2>${r.n}</h2><p>${r.line}</p></div>`);
+    meta.push({ room: ri, card: true, v: r.v });
+    r.p.forEach(pg => {
+      count++; const a = ART[pg] || ['Sketchbook study ' + pad(count), ''];
+      bays.push(`<figure class="g-frame"><img data-src="art/${pad(pg)}.webp" alt="${a[0]}: ${a[1]}" decoding="async" draggable="false"></figure>
+       <div class="g-plaque"><b>${a[0]}</b>${a[1]}<br><em>Qusai Kagalwala · ${r.k} · No. ${pad(count)} / 40</em></div>`);
+      meta.push({ room: ri, num: count, v: r.v });
+    });
+  });
+  bays.push(`<div class="g-text"><p class="k">End of the wall</p><h2>Software &amp; <i>Code.</i></h2>
        <p>When back at the keyboard, I build web applications, desktop utilities, and practical AI integrations. Select how you'd like to explore:</p>
-       <div class="acts"><button class="btn fill" data-go="pro">Professional</button><button class="btn" data-go="voyage">The Voyage</button><a class="btn" href="mailto:qusai.kagalwala53@gmail.com">Write to me</a></div></div>`,
-  ];
+       <div class="acts"><button class="btn fill" data-go="pro">Professional</button><button class="btn" data-go="voyage">The Voyage</button><a class="btn" href="mailto:qusai.kagalwala53@gmail.com">Write to me</a></div></div>`);
+  meta.push({ room: -1 });
   const N = bays.length;
 
   el.innerHTML = `
     <div class="g-view">
-      <div class="g-wall"><div class="g-track">${bays.map((b, i) => `<section class="g-bay" data-i="${i}" aria-hidden="${i ? 'true' : 'false'}"><div class="g-glow"></div><div class="g-lamp"></div>${b}</section>`).join('')}</div></div>
+      <div class="g-wall"><div class="g-track">${bays.map((b, i) => `<section class="g-bay${meta[i].card ? ' rc' : ''}" data-i="${i}" ${meta[i].v ? 'style="' + meta[i].v + '"' : ''} aria-hidden="${i ? 'true' : 'false'}"><div class="g-glow"></div><div class="g-lamp"></div>${b}</section>`).join('')}</div></div>
       <div class="g-skirt"></div><div class="g-floor"></div><div class="g-shine"></div>
     </div>
     <div class="g-top"><a class="mark" href="#top" aria-label="Qusai Kagalwala | Home">qusai<span>.</span></a></div>
     <button class="g-side l" aria-label="Previous drawing">←</button><button class="g-side r" aria-label="Next drawing">→</button>
     <div class="g-hud">
-      <div class="g-ticks" role="group" aria-label="Jump to a drawing">${PAGES.map((p, i) => `<button data-i="${i + 1}" aria-label="No. ${i + 1}"></button>`).join('')}</div>
-      <div class="g-ctrl"><button class="prev" aria-label="Previous">←</button><span class="n" aria-live="polite"></span><button class="next" aria-label="Next">→</button><button class="tour">Guided tour</button></div>
+      <div class="g-ticks" role="group" aria-label="Jump to a drawing">${meta.slice(1, -1).map((m, i) => `<button data-i="${i + 1}" class="${m.card ? 'rc' : ''}" aria-label="${m.card ? 'Room ' + (m.room + 1) + ': ' + ROOMS[m.room].k : 'No. ' + m.num}"></button>`).join('')}</div>
+      <div class="g-ctrl"><button class="prev" aria-label="Previous">←</button><span class="n" aria-live="polite"></span><button class="next" aria-label="Next">→</button><button class="rooms-btn" aria-expanded="false">Rooms</button><button class="tour">Guided tour</button></div>
+      <div class="g-rooms" hidden>${ROOMS.map((r, i) => `<button data-room="${i}"><i style="background:${r.v.match(/--wall:([^;]+)/)[1]}"></i>${r.k}<small>${r.p.length}</small></button>`).join("")}</div>
       <div class="modes"></div>
     </div>`;
 
@@ -55,7 +83,7 @@
     floor.style.backgroundPosition = `0 0, ${-idx * 420}px 0`;
     bayEls.forEach((b, i) => { b.classList.toggle('on', i === idx); b.setAttribute('aria-hidden', i === idx ? 'false' : 'true'); });
     ticks.forEach((t, i) => t.classList.toggle('on', i + 1 === idx));
-    label.innerHTML = idx === 0 ? 'Entrance' : idx === N - 1 ? 'Exit' : `${pad(idx)} <small>/ 40</small>`;
+    const m = meta[idx]; label.innerHTML = idx === 0 ? 'Entrance' : idx === N - 1 ? 'Exit' : m.card ? `Room ${pad(m.room + 1)}` : `${pad(m.num)} <small>/ 40</small>`;
     sideL.disabled = idx === 0; sideR.disabled = idx === N - 1;
   }
   const next = () => go(idx + 1), prev = () => go(idx - 1);
@@ -82,6 +110,13 @@
   el.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
   el.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
     if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy)) dx < 0 ? next() : prev(); });
+
+  const roomsBtn = el.querySelector('.rooms-btn'), roomsPanel = el.querySelector('.g-rooms');
+  const closeRooms = () => { roomsPanel.hidden = true; roomsBtn.setAttribute('aria-expanded', 'false'); };
+  roomsBtn.onclick = e => { e.stopPropagation(); const open = roomsPanel.hidden; roomsPanel.hidden = !open; roomsBtn.setAttribute('aria-expanded', String(open)); };
+  roomsPanel.addEventListener('click', e => { const b = e.target.closest('[data-room]'); if (!b) return; const ri = +b.dataset.room; go(meta.findIndex(m => m.room === ri && m.card)); closeRooms(); });
+  document.addEventListener('click', e => { if (!roomsPanel.hidden && !e.target.closest('.g-rooms,.rooms-btn')) closeRooms(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeRooms(); });
 
   need(1); need(2); paint();
   document.title = 'The Sketchbook | Qusai Kagalwala';
