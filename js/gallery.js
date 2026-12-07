@@ -64,7 +64,7 @@
       <div class="modes"></div>
     </div>`;
 
-  bays.forEach((_, i) => { const d = meta[i].d; if (!d) return; const b = el.querySelectorAll('.g-bay')[i]; b.style.setProperty('--m', `url("${new URL('art/deco/' + d[0] + '.svg', document.baseURI).href}")`); b.style.setProperty('--dc', d[1]); });
+  bays.forEach((_, i) => { const d = meta[i].d; if (!d) return; const b = el.querySelectorAll('.g-bay')[i]; b.style.setProperty('--m', `url("${new URL('art/deco/' + d[0] + '.svg?v=2', document.baseURI).href}")`); b.style.setProperty('--dc', d[1]); });
   const track = el.querySelector('.g-track'), floor = el.querySelector('.g-floor'), bayEls = [...el.querySelectorAll('.g-bay')];
   const ticks = [...el.querySelectorAll('.g-ticks button')], label = el.querySelector('.g-ctrl .n');
   const sideL = el.querySelector('.g-side.l'), sideR = el.querySelector('.g-side.r'), tourBtn = el.querySelector('.tour');
