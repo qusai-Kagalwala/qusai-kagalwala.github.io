@@ -406,7 +406,7 @@ html[data-mode=gallery] #gallery{display:block;position:fixed;inset:0;overflow:h
 .g-rooms button i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.35);flex:none}
 .g-rooms button small{margin-left:auto;color:rgba(239,232,218,.55);font-size:12px}
 /* room botanicals: fine hand-scattered leaves and blooms, swaying very slowly */
-.g-deco{position:absolute;inset:0;overflow:hidden;pointer-events:none;
+.g-deco{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none;
   -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .g-deco::before{content:'';position:absolute;inset:-14px;background:var(--dc,rgba(0,0,0,.35));-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;animation:gsway 46s ease-in-out infinite alternate}
 @keyframes gsway{from{transform:translate3d(-10px,4px,0)}to{transform:translate3d(10px,-6px,0)}}
@@ -778,3 +778,8 @@ html[data-mode=voyage] h2.pfx-on i,html[data-mode=voyage] h2.pfx-on span{color:t
 
 .ptitle{margin:4px 0 0;font:italic 400 15px/1.2 var(--serif);color:var(--ink-soft,#6b6558);text-align:center;min-height:1.2em}
 .g-bay.tx .g-deco{opacity:.45}
+
+#gallery.pat .g-deco{display:block}
+.g-ctrl button.pat-btn.on{background:rgba(242,176,30,.22);color:#f2b01e}
+.g-ctrl button{white-space:nowrap}
+@media (max-width:720px){.g-ctrl{gap:0;max-width:calc(100vw - 16px)}.g-ctrl button{padding:0 8px;min-width:32px;font-size:12.5px}.g-ctrl .n{min-width:46px;font-size:15px}}

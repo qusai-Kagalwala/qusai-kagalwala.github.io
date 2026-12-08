@@ -59,7 +59,7 @@
     <button class="g-side l" aria-label="Previous drawing">←</button><button class="g-side r" aria-label="Next drawing">→</button>
     <div class="g-hud">
       <div class="g-ticks" role="group" aria-label="Jump to a drawing">${meta.slice(1, -1).map((m, i) => `<button data-i="${i + 1}" class="${m.card ? 'rc' : ''}" aria-label="${m.card ? 'Room ' + (m.room + 1) + ': ' + ROOMS[m.room].k : 'No. ' + m.num}"></button>`).join('')}</div>
-      <div class="g-ctrl"><button class="prev" aria-label="Previous">←</button><span class="n" aria-live="polite"></span><button class="next" aria-label="Next">→</button><button class="rooms-btn" aria-expanded="false">Rooms</button><button class="tour">Guided tour</button></div>
+      <div class="g-ctrl"><button class="prev" aria-label="Previous">←</button><span class="n" aria-live="polite"></span><button class="next" aria-label="Next">→</button><button class="rooms-btn" aria-expanded="false">Rooms</button><button class="pat-btn" aria-pressed="false" title="Show or hide the wall patterns">Patterns</button><button class="tour">Guided tour</button></div>
       <div class="g-rooms" hidden>${ROOMS.map((r, i) => `<button data-room="${i}"><i style="background:${r.v.match(/--wall:([^;]+)/)[1]}"></i>${r.k}<small>${r.p.length}</small></button>`).join("")}</div>
       <div class="modes"></div>
     </div>`;
@@ -114,6 +114,10 @@
   el.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
     if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy)) dx < 0 ? next() : prev(); });
 
+  const patBtn = el.querySelector('.pat-btn');
+  const setPat = on => { el.classList.toggle('pat', on); patBtn.classList.toggle('on', on); patBtn.setAttribute('aria-pressed', String(on)); try { localStorage.setItem('gallery-patterns', on ? '1' : '0'); } catch (e) {} };
+  let patOn = false; try { patOn = localStorage.getItem('gallery-patterns') === '1'; } catch (e) {}
+  setPat(patOn); patBtn.onclick = () => setPat(!el.classList.contains('pat'));
   const roomsBtn = el.querySelector('.rooms-btn'), roomsPanel = el.querySelector('.g-rooms');
   const closeRooms = () => { roomsPanel.hidden = true; roomsBtn.setAttribute('aria-expanded', 'false'); };
   roomsBtn.onclick = e => { e.stopPropagation(); const open = roomsPanel.hidden; roomsPanel.hidden = !open; roomsBtn.setAttribute('aria-expanded', String(open)); };
