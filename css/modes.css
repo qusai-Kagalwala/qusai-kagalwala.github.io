@@ -783,3 +783,23 @@ html[data-mode=voyage] h2.pfx-on i,html[data-mode=voyage] h2.pfx-on span{color:t
 .g-ctrl button.pat-btn.on{background:rgba(242,176,30,.22);color:#f2b01e}
 .g-ctrl button{white-space:nowrap}
 @media (max-width:720px){.g-ctrl{gap:0;max-width:calc(100vw - 16px)}.g-ctrl button{padding:0 8px;min-width:32px;font-size:12.5px}.g-ctrl .n{min-width:46px;font-size:15px}}
+
+/* look closer */
+.g-frame{cursor:zoom-in}
+.g-zbtn{position:absolute;right:8px;bottom:8px;width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(23,19,15,.78);color:#efe8da;cursor:pointer;opacity:.85;transition:opacity .2s,transform .2s}
+.g-zbtn:hover{opacity:1;transform:scale(1.08)}
+.g-zoom{position:fixed;inset:0;z-index:2000;background:rgba(12,9,7,.985);opacity:0;transition:opacity .2s;touch-action:none}
+.g-zoom.open{opacity:1}
+.g-zoom[hidden]{display:none}
+.gz-stage{position:absolute;inset:0 0 86px 0;display:grid;place-items:center;overflow:hidden;cursor:zoom-in;touch-action:none}
+.g-zoom.zoomed .gz-stage{cursor:grab}
+.gz-stage img{max-width:94vw;max-height:calc(100vh - 110px);width:auto;height:auto;user-select:none;-webkit-user-drag:none;will-change:transform;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.g-zoom button{position:absolute;border:0;border-radius:50%;width:44px;height:44px;background:rgba(239,232,218,.12);color:#efe8da;font:400 22px/1 var(--sans);cursor:pointer;z-index:2}
+.g-zoom button:hover{background:rgba(239,232,218,.24)}
+.gz-x{top:16px;right:16px;font-size:30px!important}
+.gz-p{left:14px;top:50%;margin-top:-22px}.gz-n{right:14px;top:50%;margin-top:-22px}
+.gz-cap{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#efe8da;padding:0 70px;pointer-events:none}
+.gz-cap b{display:block;font:400 22px var(--serif)}
+.gz-cap span{font:400 13.5px var(--sans);color:rgba(239,232,218,.65)}
+.gz-hint{position:absolute;top:22px;left:0;right:0;text-align:center;font:500 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:rgba(239,232,218,.4);pointer-events:none}
+@media (max-width:720px){.gz-p,.gz-n{top:auto;bottom:70px;margin:0}.gz-cap{padding:0 64px;bottom:16px}.gz-cap b{font-size:18px}.gz-stage{inset:0 0 100px 0}.gz-stage img{max-width:100vw}.gz-hint{top:30px;padding:0 70px;font-size:10.5px}}

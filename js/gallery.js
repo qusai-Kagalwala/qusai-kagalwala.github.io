@@ -39,7 +39,7 @@
     meta.push({ room: ri, card: true, tx: 1, v: r.v, d: DECO[ri] });
     r.p.forEach(pg => {
       count++; const a = ART[pg] || ['Sketchbook study ' + pad(count), ''];
-      bays.push(`<figure class="g-frame${LAND.has(pg) ? ' land' : ''}"><img data-src="art/${pad(pg)}.webp" alt="${a[0]}: ${a[1]}" decoding="async" draggable="false"></figure>
+      bays.push(`<figure class="g-frame${LAND.has(pg) ? ' land' : ''}"><img data-src="art/${pad(pg)}.webp" alt="${a[0]}: ${a[1]}" decoding="async" draggable="false"><button class="g-zbtn" aria-label="Look closer" title="Look closer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 8v5M8 10.5h5"/></svg></button></figure>
        <div class="g-plaque"><b>${a[0]}</b>${a[1]}<br><em>Qusai Kagalwala · ${r.k} · No. ${pad(count)} / 40</em></div>`);
       meta.push({ room: ri, num: count, v: r.v, d: DECO[ri] });
     });
@@ -98,7 +98,7 @@
 
   el.querySelector('.prev').onclick = prev; el.querySelector('.next').onclick = next; sideL.onclick = prev; sideR.onclick = next;
   el.querySelector('.g-ticks').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); });
-  el.querySelector('.g-wall').addEventListener('click', e => { if (e.target.closest('a,button')) return; const x = e.clientX / innerWidth; if (x > .62) next(); else if (x < .38) prev(); });
+  el.querySelector('.g-wall').addEventListener('click', e => { const fr = e.target.closest('.g-frame'); if (fr) { openZoom(fr); return; } if (e.target.closest('a,button')) return; const x = e.clientX / innerWidth; if (x > .62) next(); else if (x < .38) prev(); });
   el.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b && window.__setMode) window.__setMode(b.dataset.go); });
   addEventListener('keydown', e => {
     if (root.classList.contains('choosing') || root.classList.contains('gaming')) return;
@@ -114,6 +114,38 @@
   el.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
     if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy)) dx < 0 ? next() : prev(); });
 
+
+  // ---- look closer: full-size view with pinch / wheel zoom and drag
+  const zoomEl = document.createElement('div'); zoomEl.className = 'g-zoom'; zoomEl.hidden = true;
+  zoomEl.innerHTML = '<div class="gz-stage"><img alt="" draggable="false"></div><button class="gz-x" aria-label="Close">×</button><button class="gz-p" aria-label="Previous piece">←</button><button class="gz-n" aria-label="Next piece">→</button><div class="gz-cap"><b></b><span></span></div><div class="gz-hint">pinch or scroll to zoom · drag to move</div>';
+  document.body.appendChild(zoomEl);
+  const zStage = zoomEl.querySelector('.gz-stage'), zImg = zStage.querySelector('img'), zCap = zoomEl.querySelector('.gz-cap');
+  const frames = () => [...el.querySelectorAll('.g-frame')];
+  let zi = 0, zs = 1, zx = 0, zy = 0; const pts = new Map(); let pinch = 0, moved = 0;
+  const zApply = () => {
+    const r = zStage.getBoundingClientRect(), w = zImg.offsetWidth * zs, h = zImg.offsetHeight * zs;
+    const mx = Math.max(0, (w - r.width) / 2), my = Math.max(0, (h - r.height) / 2);
+    zx = Math.min(mx, Math.max(-mx, zx)); zy = Math.min(my, Math.max(-my, zy));
+    zImg.style.transform = `translate(${zx}px,${zy}px) scale(${zs})`; zoomEl.classList.toggle('zoomed', zs > 1.02);
+  };
+  const zAt = (ns, px, py) => { ns = Math.min(6, Math.max(1, ns)); const r = zStage.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, k = ns / zs;
+    zx = (px - cx) - ((px - cx) - zx) * k; zy = (py - cy) - ((py - cy) - zy) * k; zs = ns; if (zs === 1) { zx = 0; zy = 0; } zApply(); };
+  const zShow = i => { const fl = frames(); zi = (i + fl.length) % fl.length; const im = fl[zi].querySelector('img'); const pg = +/(\d+)\.webp/.exec(im.dataset.src || im.src)[1]; const a = ART[pg] || ['', ''];
+    zs = 1; zx = 0; zy = 0; zImg.style.transform = ''; zImg.src = 'art/' + pad(pg) + '.webp'; zImg.alt = a[0] + ': ' + a[1]; zCap.querySelector('b').textContent = a[0]; zCap.querySelector('span').textContent = a[1]; zoomEl.classList.remove('zoomed'); };
+  const zKey = e => { if (e.key === 'Escape') closeZoom(); else if (e.key === 'ArrowRight') zShow(zi + 1); else if (e.key === 'ArrowLeft') zShow(zi - 1); else if (e.key === '+' || e.key === '=') { const r = zStage.getBoundingClientRect(); zAt(zs * 1.4, r.left + r.width / 2, r.top + r.height / 2); } else if (e.key === '-') { const r = zStage.getBoundingClientRect(); zAt(zs / 1.4, r.left + r.width / 2, r.top + r.height / 2); } else return; e.preventDefault(); e.stopImmediatePropagation(); };
+  function openZoom(fr) { if (tour) stopTour(); zShow(frames().indexOf(fr)); zoomEl.hidden = false; requestAnimationFrame(() => zoomEl.classList.add('open')); addEventListener('keydown', zKey, true); }
+  function closeZoom() { zoomEl.classList.remove('open'); removeEventListener('keydown', zKey, true); setTimeout(() => { zoomEl.hidden = true; }, 200); }
+  el.addEventListener('click', e => { const b = e.target.closest('.g-zbtn'); if (b) { e.stopPropagation(); openZoom(b.closest('.g-frame')); } }, true);
+  zoomEl.querySelector('.gz-x').onclick = closeZoom; zoomEl.querySelector('.gz-p').onclick = () => zShow(zi - 1); zoomEl.querySelector('.gz-n').onclick = () => zShow(zi + 1);
+  zStage.addEventListener('wheel', e => { e.preventDefault(); zAt(zs * Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0022)), e.clientX, e.clientY); }, { passive: false });
+  zStage.addEventListener('dblclick', e => zAt(zs > 1.02 ? 1 : 2.6, e.clientX, e.clientY));
+  zStage.addEventListener('pointerdown', e => { zStage.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+  zStage.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; const o = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zAt(zs * d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; moved = 9; }
+    else if (zs > 1.02) { zx += e.clientX - o[0]; zy += e.clientY - o[1]; moved += Math.abs(e.clientX - o[0]) + Math.abs(e.clientY - o[1]); zApply(); } });
+  const zUp = e => { pts.delete(e.pointerId); pinch = 0; };
+  zStage.addEventListener('pointerup', e => { const was = pts.size === 1 && moved < 6; zUp(e); if (was && e.target === zStage) closeZoom(); }); zStage.addEventListener('pointercancel', zUp);
+  zStage.addEventListener('touchstart', e => e.stopPropagation(), { passive: true }); zStage.addEventListener('touchend', e => e.stopPropagation(), { passive: true });
   const patBtn = el.querySelector('.pat-btn');
   const setPat = on => { el.classList.toggle('pat', on); patBtn.classList.toggle('on', on); patBtn.setAttribute('aria-pressed', String(on)); try { localStorage.setItem('gallery-patterns', on ? '1' : '0'); } catch (e) {} };
   let patOn = false; try { patOn = localStorage.getItem('gallery-patterns') === '1'; } catch (e) {}
