@@ -198,7 +198,7 @@ html[data-mode=pro] .certs .row h3{font-size:17px}
 html[data-mode=pro] .mail{font:600 clamp(22px,3.4vw,40px) var(--sans);letter-spacing:-.03em}
 /* hero: dark, confident, no decoration */
 html[data-mode=pro] #top{--ink:#fff;--mute:rgba(255,255,255,.68);--line:rgba(255,255,255,.18);--accent:#8fb0ff;background:#0a0f1c;color:#fff;min-height:0;padding:170px 0 96px;
-  background-image:var(--grain),radial-gradient(640px 420px at 84% 22%,rgba(62,104,255,.46),transparent 72%),radial-gradient(560px 380px at 10% 82%,rgba(150,90,255,.30),transparent 72%),radial-gradient(420px 300px at 60% 96%,rgba(242,176,30,.14),transparent 72%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:200px 200px,200px 200px,auto,auto,auto,56px 56px,56px 56px}
+  background-image:var(--grain-lo),radial-gradient(640px 420px at 84% 22%,rgba(62,104,255,.46),transparent 72%),radial-gradient(560px 380px at 10% 82%,rgba(150,90,255,.30),transparent 72%),radial-gradient(420px 300px at 60% 96%,rgba(242,176,30,.14),transparent 72%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:200px 200px,200px 200px,auto,auto,auto,56px 56px,56px 56px}
 html[data-mode=pro] #top .btn{border-color:rgba(255,255,255,.5)}
 html[data-mode=pro] #top .btn.fill{background:#fff;color:#0a0f1c;border-color:#fff}
 html[data-mode=pro] #top .btn:hover{background:#8fb0ff;border-color:#8fb0ff;color:#0a0f1c}
@@ -802,8 +802,9 @@ html[data-mode=voyage] h2.pfx-on i,html[data-mode=voyage] h2.pfx-on span{color:t
 .gz-hint{position:absolute;top:22px;left:0;right:0;text-align:center;font:500 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:rgba(239,232,218,.4);pointer-events:none}
 @media (max-width:720px){.gz-p,.gz-n{top:auto;bottom:70px;margin:0}.gz-cap{padding:0 64px;bottom:16px}.gz-cap b{font-size:18px}.gz-stage{inset:0 0 100px 0}.gz-stage img{max-width:100vw}.gz-hint{top:30px;padding:0 70px;font-size:10.5px}}
 
-/* grainy blurred gradient on every pill: background layers only, never over the text */
+/* grain on pills: faint and clean on light areas, full blurred glow only on dark areas and a few key pills */
 :root{--pillbg:radial-gradient(90% 170% at 8% 0%,rgba(96,140,255,.30),transparent 70%),radial-gradient(80% 160% at 100% 100%,rgba(242,176,30,.22),transparent 70%)}
-.pills span,.eyebrow .pill,.tag,.more-btn,.chip,.cap-chip,ul.caps li b,.filters button,.proj .result b,.modes,#chooser .c-links,.probar,.g-ctrl,.gm-hud,.help-badge{background-image:var(--grain),var(--pillbg)!important}
+.pills span,.tag,.more-btn,.chip,.cap-chip,ul.caps li b,.filters button,.proj .result b,.modes,.help-badge{background-image:var(--grain-lo)!important}
+.eyebrow .pill,#chooser .opt-badge,.probar,#chooser .c-links,.g-ctrl,.gm-hud{background-image:var(--grain),var(--pillbg)!important}
 .record-pill,.gm-card .record-pill{background-image:var(--grain),linear-gradient(135deg,#f2b01e,#f59e0b)!important}
-#chooser .opt-badge,#chooser .opt-pro .opt-foot em,.btn,.probar .pb-btn{background-image:var(--grain)!important}
+#chooser .opt-pro .opt-foot em,.btn,.probar .pb-btn{background-image:var(--grain-lo)!important}
