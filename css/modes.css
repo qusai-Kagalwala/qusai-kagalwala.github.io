@@ -55,9 +55,9 @@ html[data-mode=gallery] .g-hud .modes button.on{
 
 /* ---------- first-visit chooser ---------- */
 html.choosing{overflow:hidden}
-#chooser{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at 50% 12%,#192b4e 0%,#0d1629 65%,#070c18 100%);color:#f3eee3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(20px,3.8vh,36px) 20px;overflow-y:auto;animation:chin .5s ease both}
-#chooser::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.4;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#chooser{position:fixed;inset:0;z-index:200;background:radial-gradient(62% 52% at 14% 12%,rgba(61,104,255,.62),transparent 72%),radial-gradient(52% 44% at 88% 20%,rgba(242,176,30,.30),transparent 72%),radial-gradient(74% 62% at 62% 100%,rgba(104,64,214,.5),transparent 72%),#0a1226;color:#f3eee3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(20px,3.8vh,36px) 20px;overflow-y:auto;animation:chin .5s ease both}
+#chooser::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.55;mix-blend-mode:soft-light;
+  background-image:var(--grain-hi)}
 @keyframes chin{from{opacity:0;transform:scale(0.98)}}
 #chooser .hi{font-family:var(--hand);font-size:28px;font-weight:700;color:#f2b01e;margin-bottom:6px;position:relative;z-index:2}
 #chooser h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5.5vw,62px);line-height:1.02;text-align:center;margin-bottom:12px;color:#f3eee3;position:relative;z-index:2}
@@ -200,7 +200,7 @@ html[data-mode=pro] .certs .row h3{font-size:17px}
 html[data-mode=pro] .mail{font:600 clamp(22px,3.4vw,40px) var(--sans);letter-spacing:-.03em}
 /* hero: dark, confident, no decoration */
 html[data-mode=pro] #top{--ink:#fff;--mute:rgba(255,255,255,.68);--line:rgba(255,255,255,.18);--accent:#8fb0ff;background:#0a0f1c;color:#fff;min-height:0;padding:170px 0 96px;
-  background-image:radial-gradient(900px 420px at 85% -10%,rgba(60,100,255,.28),transparent 70%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:auto,56px 56px,56px 56px}
+  background-image:var(--grain),radial-gradient(640px 420px at 84% 22%,rgba(62,104,255,.46),transparent 72%),radial-gradient(560px 380px at 10% 82%,rgba(150,90,255,.30),transparent 72%),radial-gradient(420px 300px at 60% 96%,rgba(242,176,30,.14),transparent 72%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:200px 200px,200px 200px,auto,auto,auto,56px 56px,56px 56px}
 html[data-mode=pro] #top .btn{border-color:rgba(255,255,255,.5)}
 html[data-mode=pro] #top .btn.fill{background:#fff;color:#0a0f1c;border-color:#fff}
 html[data-mode=pro] #top .btn:hover{background:#8fb0ff;border-color:#8fb0ff;color:#0a0f1c}
@@ -434,11 +434,11 @@ html[data-mode=gallery] #gallery{display:block;position:fixed;inset:0;overflow:h
 html:not([data-mode=voyage]) .playrow{display:none}
 html.gaming{overflow:hidden}
 #game{position:fixed;inset:0;z-index:150;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;font-family:var(--sans);animation:chin .35s ease both}
-.gm-sky{position:absolute;inset:0 0 62% 0;background:linear-gradient(#2f6cc4,#8fc0ee 70%,#dceefa)}
+.gm-sky{position:absolute;inset:0 0 62% 0;background:var(--grain),linear-gradient(#2f6cc4,#8fc0ee 70%,#dceefa)}
 .gm-sun{position:absolute;right:14%;top:22%;width:64px;height:64px;border-radius:50%;background:#fff8de;box-shadow:0 0 60px 30px rgba(255,242,184,.55)}
 .gm-cloud{position:absolute;width:150px;height:34px;border-radius:99px;background:#fff;opacity:.9;box-shadow:34px -16px 0 4px #fff,74px -4px 0 -2px #fff;animation:drift 60s linear infinite alternate}
 .gm-cloud.c1{left:10%;top:30%}.gm-cloud.c2{left:55%;top:55%;transform:scale(.7);opacity:.7;animation-duration:90s}
-.gm-sea{position:absolute;inset:38% 0 0 0;background:linear-gradient(#5cc3d9,#2b9cc2 22%,#0d4373);cursor:crosshair;overflow:hidden}
+.gm-sea{position:absolute;inset:38% 0 0 0;background:var(--grain),linear-gradient(#5cc3d9,#2b9cc2 22%,#0d4373);cursor:crosshair;overflow:hidden}
 .gm-sea::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:rgba(255,255,255,.5)}
 .gm-w{position:absolute;left:-10%;width:120%;height:3px;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.34) 0 46px,transparent 46px 120px);animation:roll 7s ease-in-out infinite alternate}
 .gm-w.w1{top:14%}.gm-w.w2{top:40%;animation-duration:9s;opacity:.8}.gm-w.w3{top:66%;animation-duration:11s;opacity:.7}
@@ -471,7 +471,7 @@ html.gaming{overflow:hidden}
 .gm-card.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
 .gm-card .k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#f2b01e}
 .gm-card .trophy{font-size:38px;display:block;margin-bottom:8px}
-.gm-card .record-pill{display:inline-block;background:linear-gradient(135deg,#f2b01e,#f59e0b);color:#13213f;font-weight:700;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:99px;margin-bottom:8px}
+.gm-card .record-pill{display:inline-block;background:var(--grain),linear-gradient(135deg,#f2b01e,#f59e0b);color:#13213f;font-weight:700;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:99px;margin-bottom:8px}
 .gm-card h3{font:400 clamp(38px,6vw,54px)/1 var(--serif);margin:8px 0 12px}
 .gm-card h3 i{color:#f2b01e}
 .gm-card p{font-size:15px;line-height:1.55;color:rgba(243,238,227,.75)}
@@ -701,7 +701,7 @@ html[data-mode=voyage],html[data-mode=voyage] body{overflow-x:hidden}
 
 /* ---- picker: Professional is the featured choice ---- */
 #chooser .opts{grid-template-columns:repeat(2,1fr)}
-#chooser .opt-pro{grid-column:1/-1;flex-direction:row;align-items:center;gap:22px;padding:clamp(18px,3vh,28px) clamp(18px,2.4vw,30px);border-color:rgba(96,165,250,.55);background:linear-gradient(135deg,rgba(59,130,246,.16),rgba(243,238,227,.06))}
+#chooser .opt-pro{grid-column:1/-1;flex-direction:row;align-items:center;gap:22px;padding:clamp(18px,3vh,28px) clamp(18px,2.4vw,30px);border-color:rgba(96,165,250,.55);background:var(--grain),radial-gradient(70% 150% at 6% 0%,rgba(59,130,246,.46),transparent 72%),radial-gradient(60% 130% at 100% 100%,rgba(242,176,30,.20),transparent 72%),rgba(16,26,50,.72)}
 #chooser .opt-pro .opt-svg{width:56px;height:56px;flex:none}
 #chooser .opt-pro .opt-body{flex:1}
 #chooser .opt-pro .opt-head b{font-size:36px;display:inline}
