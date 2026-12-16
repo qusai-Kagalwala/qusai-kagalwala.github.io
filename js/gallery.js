@@ -157,6 +157,30 @@
   document.addEventListener('click', e => { if (!roomsPanel.hidden && !e.target.closest('.g-rooms,.rooms-btn')) closeRooms(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') closeRooms(); });
 
+  // ---- opening: a small framed drawing that grows to fill the wall on the first scroll / tap / key
+  if (!reduce && !/[?&]skipopen/.test(location.search)) {
+    const o = document.createElement('div'); o.className = 'g-open';
+    o.innerHTML = '<figure class="go-card"><img src="art/33.webp" alt="" decoding="async" draggable="false"></figure>' +
+      '<h1 class="go-name"><span><i>Qusai</i></span><span><i>Kagalwala</i></span></h1>' +
+      '<h2 class="go-title">The <em>Sketchbook</em></h2><p class="go-hint"><b></b>scroll to expand</p>';
+    el.appendChild(o); el.classList.add('opening');
+    let fired = false;
+    const open = () => {
+      if (fired) return; fired = true; o.classList.add('go');
+      setTimeout(() => { o.classList.add('done'); el.classList.remove('opening'); }, 1900);
+      setTimeout(() => o.remove(), 2500);
+    };
+    const live = () => !root.classList.contains('choosing') && !root.classList.contains('gaming');
+    o.addEventListener('wheel', e => { e.preventDefault(); e.stopPropagation(); if (live() && Math.abs(e.deltaY) + Math.abs(e.deltaX) > 6) open(); }, { passive: false });
+    o.addEventListener('click', () => { if (live()) open(); });
+    let ty = null; o.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+    o.addEventListener('touchmove', e => { if (ty !== null && live() && Math.abs(e.touches[0].clientY - ty) > 14) open(); }, { passive: true });
+    addEventListener('keydown', e => {
+      if (fired || !live() || !o.isConnected) return;
+      if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', ' ', 'Enter', 'PageDown'].includes(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); open(); }
+    }, true);
+  }
+
   need(1); need(2); paint();
   document.title = 'The Sketchbook | Qusai Kagalwala';
 })();
