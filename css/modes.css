@@ -832,7 +832,7 @@ html[data-mode=voyage] #sketchbook{padding-top:0}
 .go-title{position:relative;z-index:2;margin:0;position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:400 clamp(40px,7vw,100px)/1 var(--serif);color:#f3eee3;opacity:0;pointer-events:none;transition:opacity .7s ease .7s}
 .go-title em{color:#f2b01e}
 .go-hint{z-index:2;transition:opacity .4s}
-.g-open.go .g-open.go .g-open.go .g-open.go .go-name{opacity:0;transform:scale(1.12)}
+.g-open.go .go-name{opacity:0;transform:scale(1.12)}
 .g-open.go .go-title{opacity:1}
 .g-open.go .go-hint{opacity:0}
 @keyframes gorise{from{transform:translateY(105%) rotate(2deg);opacity:0}to{transform:none;opacity:1}}
@@ -863,7 +863,7 @@ html[data-mode=voyage]{overflow-x:clip}
   width:calc(var(--h) * var(--ar) + (100vw - var(--h) * var(--ar)) * var(--g));height:calc(var(--h) + (100vh - var(--h)) * var(--g));
   transform:translate(-50%,-50%) rotate(calc(-2deg * (1 - var(--g))))}
 .sc.hero::after{content:'';position:absolute;inset:0;background:rgba(8,10,14,.6);opacity:var(--g)}
-.ex-stick blockquote.ex-copy{display:block;position:relative;z-index:6;margin:0;padding:0;width:min(880px,86vw);text-align:center;color:#f3eee3;text-shadow:0 2px 30px rgba(0,0,0,.55);
+.ex-stick blockquote.ex-copy,.g-open blockquote.ex-copy{display:block;position:relative;z-index:6;margin:0;padding:0;width:min(880px,86vw);text-align:center;color:#f3eee3;text-shadow:0 2px 30px rgba(0,0,0,.55);
   opacity:clamp(0,calc((var(--g) - .55) * 3),1);transform:translateY(calc((1 - var(--g)) * 22px))}
 .ex-copy p{margin:0;font-family:var(--serif);font-size:clamp(26px,4.1vw,56px);line-height:1.12}
 .ex-copy footer{margin-top:22px;font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(243,238,227,.85)}
@@ -877,3 +877,6 @@ html[data-mode=voyage]{overflow-x:clip}
 .g-open .go-title{transition:opacity .7s ease 1.15s}
 
 #gallery .go-name{z-index:8}
+
+.g-open blockquote.ex-copy{position:absolute;left:50%;top:50%;margin:0;padding:0;opacity:clamp(0,calc((var(--g) - .55) * 3),1);transform:translate(-50%,-50%) translateY(calc((1 - var(--g)) * 22px));z-index:9}
+.g-open.go .go-hint{opacity:0}

@@ -2,6 +2,7 @@
 (function(){
   if (document.documentElement.dataset.mode !== 'voyage') return;
   var ex = document.getElementById('expand'); if (!ex) return;
+  var bq = ex.querySelector('.ex-copy'); if (bq && window.__quoteHTML) bq.innerHTML = window.__quoteHTML();
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, tick = 0;
   function upd(){
     tick = 0;
