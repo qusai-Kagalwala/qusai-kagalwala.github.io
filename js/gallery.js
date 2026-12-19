@@ -157,30 +157,34 @@
   document.addEventListener('click', e => { if (!roomsPanel.hidden && !e.target.closest('.g-rooms,.rooms-btn')) closeRooms(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') closeRooms(); });
 
-  // ---- opening: a small framed drawing that grows to fill the wall on the first scroll / tap / key
+  // ---- opening: a pile of paintings that fans out and grows to fill the wall, scrubbed by scroll / swipe (or just wait)
   if (!reduce && !/[?&]skipopen/.test(location.search)) {
     const o = document.createElement('div'); o.className = 'g-open';
-    o.innerHTML = '<div class="stack"><figure class="sc" style="--ar:1.487;--sx:-34;--sy:-24;--r0:-4;--r1:-12;--px:-0.6;--py:0.4"><img src="art/collage/great-wave.webp" alt="The Great Wave off Kanagawa, Hokusai" width="1000" height="672" decoding="async" draggable="false"></figure><figure class="sc" style="--ar:0.781;--sx:33;--sy:-22;--r0:3;--r1:9;--px:0.5;--py:-0.5"><img src="art/collage/wanderer.webp" alt="Wanderer above the Sea of Fog, Caspar David Friedrich" width="781" height="1000" decoding="async" draggable="false"></figure><figure class="sc" style="--ar:1.263;--sx:-38;--sy:20;--r0:5;--r1:-8;--px:0.8;--py:0.6"><img src="art/collage/starry-night.webp" alt="The Starry Night, Vincent van Gogh" width="1000" height="792" decoding="async" draggable="false"></figure><figure class="sc" style="--ar:1.448;--sx:36;--sy:24;--r0:-3;--r1:8;--px:-0.7;--py:-0.3"><img src="art/collage/red-fuji.webp" alt="Red Fuji (South Wind, Clear Sky), Hokusai" width="900" height="621" decoding="async" draggable="false"></figure><figure class="sc" style="--ar:0.656;--sx:-14;--sy:-31;--r0:4;--r1:-6;--px:0.3;--py:0.8"><img src="art/collage/shower-bridge.webp" alt="Sudden Shower over Shin-Ohashi Bridge and Atake, Hiroshige" width="656" height="1000" decoding="async" draggable="false"></figure><figure class="sc" style="--ar:1.041;--sx:15;--sy:31;--r0:-5;--r1:6;--px:-0.4;--py:0.7"><img src="art/collage/water-lilies.webp" alt="Water Lilies, Claude Monet" width="900" height="864" decoding="async" draggable="false"></figure><figure class="sc" style="--ar:1.289;--sx:-22;--sy:33;--r0:6;--r1:-5;--px:0.9;--py:-0.6"><img src="art/collage/impression-sunrise.webp" alt="Impression, Sunrise, Claude Monet" width="1000" height="775" decoding="async" draggable="false"></figure><figure class="sc" style="--ar:1.267;--sx:20;--sy:-33;--r0:-6;--r1:5;--px:-0.2;--py:0.4"><img src="art/collage/wheatfield-cypresses.webp" alt="Wheat Field with Cypresses, Vincent van Gogh" width="1000" height="789" decoding="async" draggable="false"></figure><figure class="sc" style="--ar:1.346;--sx:-45;--sy:-1;--r0:-8;--r1:-10;--px:0.5;--py:0.2"><img src="art/collage/temeraire.webp" alt="The Fighting Temeraire, J. M. W. Turner" width="1000" height="743" decoding="async" draggable="false"></figure><figure class="sc" style="--ar:1.667;--sx:45;--sy:1;--r0:7;--r1:11;--px:-0.5;--py:-0.7"><img src="art/collage/sierra-nevada.webp" alt="Among the Sierra Nevada, California, Albert Bierstadt" width="900" height="540" decoding="async" draggable="false"></figure><figure class="sc" style="--ar:1.311;--sx:28;--sy:6;--r0:2;--r1:-4;--px:0.6;--py:0.3"><img src="art/collage/poppy-field.webp" alt="Poppy Field, Claude Monet" width="1000" height="762" decoding="async" draggable="false"></figure><figure class="sc hero" style="--ar:1.572"><img src="art/collage/monk-by-the-sea.webp" alt="Monk by the Sea, Caspar David Friedrich" width="1800" height="1145" decoding="async" draggable="false"></figure></div>' +
+    o.innerHTML = '<div class="stack">' + window.__stackHTML(false) + '</div>' +
       '<h1 class="go-name"><span><i>Qusai</i></span><span><i>Kagalwala</i></span></h1>' +
-      '<blockquote class="ex-copy">' + (window.__quoteHTML ? window.__quoteHTML() : '<p>The <em>Sketchbook</em></p>') + '</blockquote><p class="go-hint"><b></b>scroll, tap or just wait</p>';
+      '<blockquote class="ex-copy">' + window.__quoteHTML() + '</blockquote><p class="go-hint"><b></b>scroll, tap or just wait</p>';
     el.appendChild(o); el.classList.add('opening');
-    let fired = false;
-    const open = () => {
-      if (fired) return; fired = true; o.classList.add('go'); setTimeout(() => o.classList.add('go2'), 500);
-      { const h = innerHeight * (innerWidth <= 700 ? .24 : .34); o.style.setProperty('--hs', Math.max(innerWidth / (h * 1.572), innerHeight / h).toFixed(3)); }
-      setTimeout(() => { o.classList.add('done'); el.classList.remove('opening'); }, 3000);
-      setTimeout(() => o.remove(), 3600);
-    };
+    o.style.setProperty('--hs', window.__heroScale().toFixed(3));
+    let cur = 0, tgt = 0, run = 0, done = false, auto = 0;
     const live = () => !root.classList.contains('choosing') && !root.classList.contains('gaming');
-    o.addEventListener('wheel', e => { e.preventDefault(); e.stopPropagation(); if (live() && Math.abs(e.deltaY) + Math.abs(e.deltaX) > 6) open(); }, { passive: false });
-    o.addEventListener('click', () => { if (live()) open(); });
-    let ty = null; o.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
-    o.addEventListener('touchmove', e => { if (ty !== null && live() && Math.abs(e.touches[0].clientY - ty) > 14) open(); }, { passive: true });
-    setTimeout(() => { if (live()) open(); }, 3200);
-    let mx = null; o.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; if (mx === null) { mx = [e.clientX, e.clientY]; return; } if (live() && Math.hypot(e.clientX - mx[0], e.clientY - mx[1]) > 160) open(); });
+    const paint = p => { o.style.setProperty('--f', (.3 + .7 * Math.min(1, p / .45)).toFixed(4)); o.style.setProperty('--g', Math.min(1, Math.max(0, (p - .5) / .5)).toFixed(4));
+      o.classList.toggle('moved', p > .02); };
+    let hold = 0; el.addEventListener('wheel', e => { if (Date.now() < hold) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+    const finish = () => { done = true; hold = Date.now() + 1100; clearTimeout(auto); o.classList.add('done'); el.classList.remove('opening'); setTimeout(() => o.remove(), 700); };
+    const step = () => { cur += (tgt - cur) * .1; if (Math.abs(tgt - cur) < .002) cur = tgt; paint(cur);
+      if (cur >= 1) { finish(); return; } run = cur !== tgt ? requestAnimationFrame(step) : 0; };
+    const push = d => { if (done || !live()) return; tgt = Math.min(1, Math.max(0, tgt + d)); if (!run) run = requestAnimationFrame(step); };
+    const play = () => { if (done || !live()) return; tgt = 1; if (!run) run = requestAnimationFrame(step); };
+    paint(0);
+    o.addEventListener('wheel', e => { e.preventDefault(); e.stopPropagation(); clearTimeout(auto); push((e.deltaY + e.deltaX) / 900); }, { passive: false });
+    o.addEventListener('click', () => { clearTimeout(auto); play(); });
+    let ty = null; o.addEventListener('touchstart', e => { ty = e.touches[0].clientY; clearTimeout(auto); }, { passive: true });
+    o.addEventListener('touchmove', e => { if (ty === null) return; const y = e.touches[0].clientY; push((ty - y) / 420); ty = y; }, { passive: true });
+    o.addEventListener('touchend', () => { ty = null; if (tgt > .55) play(); }, { passive: true });
+    auto = setTimeout(play, 6500);
     addEventListener('keydown', e => {
-      if (fired || !live() || !o.isConnected) return;
-      if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', ' ', 'Enter', 'PageDown'].includes(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); open(); }
+      if (done || !live() || !o.isConnected) return;
+      if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', ' ', 'Enter', 'PageDown'].includes(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); clearTimeout(auto); play(); }
     }, true);
   }
 
