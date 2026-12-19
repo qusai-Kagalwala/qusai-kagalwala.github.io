@@ -166,9 +166,10 @@
     el.appendChild(o); el.classList.add('opening');
     let fired = false;
     const open = () => {
-      if (fired) return; fired = true; o.classList.add('go');
-      setTimeout(() => { o.classList.add('done'); el.classList.remove('opening'); }, 2400);
-      setTimeout(() => o.remove(), 3000);
+      if (fired) return; fired = true; o.classList.add('go'); setTimeout(() => o.classList.add('go2'), 500);
+      { const h = innerHeight * (innerWidth <= 700 ? .24 : .34); o.style.setProperty('--hs', Math.max(innerWidth / (h * 1.572), innerHeight / h).toFixed(3)); }
+      setTimeout(() => { o.classList.add('done'); el.classList.remove('opening'); }, 3000);
+      setTimeout(() => o.remove(), 3600);
     };
     const live = () => !root.classList.contains('choosing') && !root.classList.contains('gaming');
     o.addEventListener('wheel', e => { e.preventDefault(); e.stopPropagation(); if (live() && Math.abs(e.deltaY) + Math.abs(e.deltaX) > 6) open(); }, { passive: false });

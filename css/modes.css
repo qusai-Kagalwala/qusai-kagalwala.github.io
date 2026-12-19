@@ -850,18 +850,15 @@ html[data-mode=voyage] body{overflow-x:clip}
 html[data-mode=voyage]{overflow-x:clip}
 
 
-/* ---- overlapped paintings: a pile that fans out, then one painting grows to fill the screen ---- */
-@property --f{syntax:'<number>';inherits:true;initial-value:0}
-@property --g{syntax:'<number>';inherits:true;initial-value:0}
-.expand{--f:0;--g:0;position:relative;height:280vh}
+/* ---- overlapped paintings: a pile that fans out, then one painting grows to fill the screen (transform/opacity only, so it stays smooth) ---- */
+.expand{--f:0;--g:0;--hs:3;position:relative;height:280vh}
 .stack{position:absolute;inset:0;pointer-events:none;--h:34vh}
-.sc{position:absolute;left:50%;top:50%;margin:0;height:var(--h);width:calc(var(--h) * var(--ar));border-radius:9px;overflow:hidden;box-shadow:0 18px 46px -12px rgba(0,0,0,.7);
+.sc{position:absolute;left:50%;top:50%;margin:0;height:var(--h);width:calc(var(--h) * var(--ar));border-radius:9px;overflow:hidden;box-shadow:0 18px 46px -12px rgba(0,0,0,.7);will-change:transform,opacity;backface-visibility:hidden;
   transform:translate(-50%,-50%) translate(calc((var(--px) + var(--sx) * var(--f) * (1 + var(--g) * .7)) * 1vw),calc((var(--py) + var(--sy) * var(--f) * (1 + var(--g) * .7)) * 1vh)) rotate(calc((var(--r0) + (var(--r1) - var(--r0)) * var(--f)) * 1deg));
   opacity:clamp(0,calc(1 - var(--g) * 1.6),1)}
 .sc img{width:100%;height:100%;object-fit:cover;display:block}
-.sc.hero{--px:0;--sx:0;--sy:0;--py:0;z-index:5;opacity:1;border-radius:calc(9px * (1 - var(--g)));
-  width:calc(var(--h) * var(--ar) + (100vw - var(--h) * var(--ar)) * var(--g));height:calc(var(--h) + (100vh - var(--h)) * var(--g));
-  transform:translate(-50%,-50%) rotate(calc(-2deg * (1 - var(--g))))}
+.sc.hero{--px:0;--sx:0;--sy:0;--py:0;z-index:5;opacity:1;will-change:auto;box-shadow:none;
+  transform:translate(-50%,-50%) rotate(calc(-2deg * (1 - var(--g)))) scale(calc(1 + (var(--hs) - 1) * var(--g)))}
 .sc.hero::after{content:'';position:absolute;inset:0;background:rgba(8,10,14,.6);opacity:var(--g)}
 .ex-stick blockquote.ex-copy,.g-open blockquote.ex-copy{display:block;position:relative;z-index:6;margin:0;padding:0;width:min(880px,86vw);text-align:center;color:#f3eee3;text-shadow:0 2px 30px rgba(0,0,0,.55);
   opacity:clamp(0,calc((var(--g) - .55) * 3),1);transform:translateY(calc((1 - var(--g)) * 22px))}
@@ -871,12 +868,14 @@ html[data-mode=voyage]{overflow-x:clip}
 .ex-credits{position:absolute;z-index:6;left:0;right:0;bottom:clamp(12px,3vh,26px);margin:0;padding:0 6vw;text-align:center;font:400 10.5px/1.5 var(--sans);color:rgba(243,238,227,.62);opacity:clamp(0,calc((var(--g) - .88) * 8),1)}
 @media (max-width:700px){.stack{--h:24vh}.ex-copy p{font-size:clamp(24px,7vw,34px)}.ex-credits{font-size:9px}}
 
-/* gallery opening uses the same pile */
-.g-open{--f:.3;--g:0;transition:--f .8s cubic-bezier(.3,.7,.2,1),--g 1.3s cubic-bezier(.76,0,.2,1) .45s,opacity .55s ease}
-.g-open.go{--f:1;--g:1}
-.g-open .go-title{transition:opacity .7s ease 1.15s}
-
-#gallery .go-name{z-index:8}
-
-.g-open blockquote.ex-copy{position:absolute;left:50%;top:50%;margin:0;padding:0;opacity:clamp(0,calc((var(--g) - .55) * 3),1);transform:translate(-50%,-50%) translateY(calc((1 - var(--g)) * 22px));z-index:9}
+/* gallery opening: same pile, driven by two class steps (fan out, then grow) with compositor transitions */
+.g-open{--f:.3;--g:0;--hs:3}
+.g-open.go{--f:1}
+.g-open.go2{--g:1}
+.g-open .sc{transition:transform 1.25s cubic-bezier(.65,0,.25,1),opacity .9s ease}
+.g-open .sc.hero::after{opacity:0;transition:opacity 1s ease}
+.g-open.go2 .sc.hero::after{opacity:1}
+.g-open blockquote.ex-copy{position:absolute;left:50%;top:50%;margin:0;padding:0;z-index:9;opacity:0;transform:translate(-50%,-50%) translateY(22px);transition:opacity .9s ease .8s,transform .9s ease .8s}
+.g-open.go2 blockquote.ex-copy{opacity:1;transform:translate(-50%,-50%)}
 .g-open.go .go-hint{opacity:0}
+#gallery .go-name{z-index:8}
